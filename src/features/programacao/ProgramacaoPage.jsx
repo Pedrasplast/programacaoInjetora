@@ -25,6 +25,8 @@ import ProgramacoesSalvas from "./ProgramacoesSalvas";
 
 import GanttProgramacao from "./GanttProgramacao";
 
+import TesteOmie from "./TesteOmie";
+
 import "./ProgramacaoPage.css";
 
 /* =========================================================
@@ -943,6 +945,9 @@ function ProgramacaoPage() {
           <Route size={24} />
         </div>
       </div>
+
+      {/* TESTE DE INTEGRAÇÃO OMIE */}
+    <TesteOmie />
 
       {/* =================================================
           CONFIGURAÇÃO
