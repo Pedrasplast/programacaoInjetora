@@ -1,0 +1,1281 @@
+/* =========================================================
+   PÁGINA DE PROGRAMAÇÃO
+========================================================= */
+
+.programacao-page {
+  width: min(100%, 1240px);
+  max-width: 1240px;
+  min-width: 0;
+
+  margin: 0 auto;
+
+  box-sizing: border-box;
+}
+
+
+.programacao-page *,
+.programacao-page *::before,
+.programacao-page *::after {
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   CABEÇALHO
+========================================================= */
+
+.programacao-header {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+
+  margin-bottom: 16px;
+
+  padding: 16px 18px;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 12px;
+
+  box-shadow:
+    0 3px 12px
+    rgba(
+      15,
+      23,
+      42,
+      0.03
+    );
+}
+
+
+.programacao-header > div:first-child {
+  min-width: 0;
+}
+
+
+.programacao-eyebrow {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: #2563eb;
+
+  font-size: 0.6rem;
+  font-weight: 800;
+
+  letter-spacing: 0.06em;
+
+  text-transform: uppercase;
+}
+
+
+.programacao-header h1 {
+  margin: 0;
+
+  color: #0f172a;
+
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+
+.programacao-header p {
+  max-width: 680px;
+
+  margin: 5px 0 0;
+
+  color: #64748b;
+
+  font-size: 0.65rem;
+  line-height: 1.45;
+}
+
+
+.programacao-header-icon {
+  flex: 0 0 auto;
+
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #eff6ff;
+
+  color: #2563eb;
+
+  border-radius: 10px;
+}
+
+
+/* =========================================================
+   CONFIGURAÇÃO
+========================================================= */
+
+.programacao-config-card {
+  width: 100%;
+
+  overflow: hidden;
+
+  margin-bottom: 16px;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 12px;
+
+  box-shadow:
+    0 3px 12px
+    rgba(
+      15,
+      23,
+      42,
+      0.025
+    );
+}
+
+
+.programacao-config-header {
+  padding: 11px 13px;
+
+  background: #f8fafc;
+
+  border-bottom: 1px solid #e2e8f0;
+}
+
+
+.programacao-config-header > div {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+}
+
+
+.programacao-config-header svg {
+  flex: 0 0 auto;
+
+  color: #2563eb;
+}
+
+
+.programacao-config-header strong {
+  display: block;
+
+  color: #334155;
+
+  font-size: 0.67rem;
+}
+
+
+.programacao-config-header span {
+  display: block;
+
+  margin-top: 2px;
+
+  color: #94a3b8;
+
+  font-size: 0.55rem;
+}
+
+
+/* =========================================================
+   GRID DA CONFIGURAÇÃO
+========================================================= */
+
+.programacao-config-grid {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(150px, 1fr)
+    minmax(110px, 0.7fr)
+    minmax(200px, 1.2fr)
+    155px;
+
+  gap: 10px;
+
+  align-items: end;
+
+  padding: 12px 13px;
+}
+
+
+/* =========================================================
+   CAMPOS
+========================================================= */
+
+.programacao-campo {
+  min-width: 0;
+}
+
+
+.programacao-campo label {
+  display: block;
+
+  margin-bottom: 4px;
+
+  color: #475569;
+
+  font-size: 0.56rem;
+  font-weight: 700;
+}
+
+
+.programacao-campo input,
+.programacao-campo select {
+  width: 100%;
+  height: 35px;
+
+  padding: 0 9px;
+
+  background: #ffffff;
+
+  color: #0f172a;
+
+  border: 1px solid #cbd5e1;
+
+  border-radius: 7px;
+
+  outline: none;
+
+  font-family: inherit;
+  font-size: 0.61rem;
+
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+
+.programacao-campo input:focus,
+.programacao-campo select:focus {
+  border-color: #60a5fa;
+
+  box-shadow:
+    0 0 0 2px
+    rgba(
+      59,
+      130,
+      246,
+      0.09
+    );
+}
+
+
+.programacao-campo input:disabled,
+.programacao-campo select:disabled {
+  background: #f8fafc;
+
+  color: #94a3b8;
+
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   INPUT COM SUFIXO
+========================================================= */
+
+.programacao-input-sufixo {
+  position: relative;
+
+  width: 100%;
+}
+
+
+.programacao-input-sufixo input {
+  padding-right: 42px;
+}
+
+
+.programacao-input-sufixo > span {
+  position: absolute;
+
+  top: 50%;
+  right: 9px;
+
+  transform: translateY(-50%);
+
+  color: #94a3b8;
+
+  font-size: 0.53rem;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   PERÍODO
+========================================================= */
+
+.programacao-periodo {
+  width: 100%;
+  height: 35px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 0 9px;
+
+  overflow: hidden;
+
+  background: #f8fafc;
+
+  color: #475569;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 7px;
+
+  font-size: 0.58rem;
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+
+.programacao-periodo svg {
+  flex: 0 0 auto;
+
+  color: #2563eb;
+}
+
+
+/* =========================================================
+   GERAR PROGRAMAÇÃO
+========================================================= */
+
+.programacao-gerar-area {
+  width: 100%;
+}
+
+
+.programacao-gerar-button {
+  width: 100%;
+  height: 35px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  padding: 0 10px;
+
+  background: #2563eb;
+
+  color: #ffffff;
+
+  border: 1px solid #2563eb;
+
+  border-radius: 7px;
+
+  font-family: inherit;
+  font-size: 0.59rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.15s ease,
+    opacity 0.15s ease;
+}
+
+
+.programacao-gerar-button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+
+.programacao-gerar-button:disabled {
+  opacity: 0.55;
+
+  cursor: not-allowed;
+}
+
+
+.programacao-spinner {
+  animation:
+    programacao-girar
+    0.8s
+    linear
+    infinite;
+}
+
+
+@keyframes programacao-girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================================
+   ERRO
+========================================================= */
+
+.programacao-erro {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  margin-bottom: 14px;
+
+  padding: 9px 11px;
+
+  background: #fef2f2;
+
+  color: #991b1b;
+
+  border: 1px solid #fecaca;
+
+  border-radius: 8px;
+
+  font-size: 0.6rem;
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   RESUMO
+========================================================= */
+
+.programacao-resumo {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      4,
+      minmax(0, 1fr)
+    );
+
+  gap: 9px;
+
+  margin-bottom: 16px;
+}
+
+
+.programacao-resumo > div {
+  min-width: 0;
+
+  display: grid;
+
+  grid-template-columns:
+    auto
+    minmax(0, 1fr);
+
+  grid-template-rows:
+    auto
+    auto;
+
+  column-gap: 8px;
+
+  align-items: center;
+
+  padding: 10px 11px;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 9px;
+}
+
+
+.programacao-resumo svg {
+  grid-row:
+    1 /
+    3;
+
+  color: #2563eb;
+}
+
+
+.programacao-resumo span {
+  color: #94a3b8;
+
+  font-size: 0.52rem;
+}
+
+
+.programacao-resumo strong {
+  min-width: 0;
+
+  margin-top: 2px;
+
+  overflow: hidden;
+
+  color: #0f172a;
+
+  font-size: 0.66rem;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   CARDS
+========================================================= */
+
+.programacao-maquinas-card,
+.programacao-nao-programados,
+.programacao-blocos-card {
+  width: 100%;
+  min-width: 0;
+
+  overflow: hidden;
+
+  margin-bottom: 16px;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 12px;
+
+  box-shadow:
+    0 3px 12px
+    rgba(
+      15,
+      23,
+      42,
+      0.025
+    );
+}
+
+
+/* =========================================================
+   CABEÇALHOS DE SEÇÃO
+========================================================= */
+
+.programacao-section-header {
+  padding: 11px 13px;
+
+  background: #f8fafc;
+
+  border-bottom: 1px solid #e2e8f0;
+}
+
+
+.programacao-section-header > div {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+}
+
+
+.programacao-section-header svg {
+  flex: 0 0 auto;
+
+  color: #2563eb;
+}
+
+
+.programacao-section-header strong {
+  display: block;
+
+  color: #334155;
+
+  font-size: 0.66rem;
+}
+
+
+.programacao-section-header span {
+  display: block;
+
+  margin-top: 2px;
+
+  color: #94a3b8;
+
+  font-size: 0.54rem;
+  line-height: 1.35;
+}
+
+
+/* =========================================================
+   PRODUTO × MÁQUINA
+========================================================= */
+
+.programacao-produtos-maquinas {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+}
+
+
+.programacao-produto-maquina {
+  width: 100%;
+  min-width: 0;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(210px, 1.45fr)
+    minmax(125px, 0.75fr)
+    minmax(130px, 0.85fr)
+    minmax(230px, 1.35fr);
+
+  gap: 11px;
+
+  align-items: center;
+
+  padding: 11px 13px;
+
+  border-bottom: 1px solid #edf2f7;
+}
+
+
+.programacao-produto-maquina:last-child {
+  border-bottom: none;
+}
+
+
+.programacao-produto-info,
+.programacao-maquina-principal {
+  min-width: 0;
+}
+
+
+.programacao-produto-info > span,
+.programacao-maquina-principal > span {
+  display: block;
+
+  margin-bottom: 2px;
+
+  color: #94a3b8;
+
+  font-size: 0.51rem;
+}
+
+
+.programacao-produto-info > strong,
+.programacao-maquina-principal > strong {
+  display: block;
+
+  overflow: hidden;
+
+  color: #334155;
+
+  font-size: 0.61rem;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+.programacao-produto-info > small,
+.programacao-maquina-principal > small {
+  display: block;
+
+  margin-top: 2px;
+
+  color: #64748b;
+
+  font-size: 0.51rem;
+}
+
+
+/* =========================================================
+   MÁQUINAS EXTRAS
+========================================================= */
+
+.programacao-extras-lista {
+  min-width: 0;
+
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 4px;
+}
+
+
+.programacao-extra-chip {
+  max-width: 100%;
+
+  display: inline-flex;
+  align-items: center;
+
+  overflow: hidden;
+
+  background: #eff6ff;
+
+  color: #1d4ed8;
+
+  border: 1px solid #bfdbfe;
+
+  border-radius: 999px;
+}
+
+
+.programacao-extra-chip > span {
+  padding: 4px 6px;
+
+  font-size: 0.51rem;
+  font-weight: 700;
+}
+
+
+.programacao-extra-chip button {
+  width: 23px;
+  height: 23px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  background: transparent;
+
+  color: #64748b;
+
+  border: none;
+  border-left: 1px solid #bfdbfe;
+
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   ADICIONAR INJETORA
+========================================================= */
+
+.programacao-adicionar-maquina {
+  min-width: 0;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    auto;
+
+  gap: 6px;
+}
+
+
+.programacao-adicionar-maquina select {
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+
+  padding: 0 8px;
+
+  background: #ffffff;
+
+  color: #334155;
+
+  border: 1px solid #cbd5e1;
+
+  border-radius: 6px;
+
+  outline: none;
+
+  font-family: inherit;
+  font-size: 0.53rem;
+}
+
+
+.programacao-adicionar-maquina button {
+  min-height: 32px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 4px;
+
+  padding: 0 8px;
+
+  background: #ffffff;
+
+  color: #2563eb;
+
+  border: 1px solid #bfdbfe;
+
+  border-radius: 6px;
+
+  font-family: inherit;
+  font-size: 0.52rem;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+
+.programacao-adicionar-maquina button:hover:not(:disabled) {
+  background: #eff6ff;
+}
+
+
+.programacao-adicionar-maquina button:disabled {
+  opacity: 0.45;
+
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   NÃO PROGRAMADOS
+========================================================= */
+
+.programacao-nao-programados .programacao-section-header {
+  background: #fffbeb;
+}
+
+
+.programacao-nao-programados .programacao-section-header svg {
+  color: #d97706;
+}
+
+
+.programacao-nao-programados-lista {
+  display: flex;
+  flex-direction: column;
+}
+
+
+.programacao-nao-programados-lista > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  padding: 9px 12px;
+
+  border-bottom: 1px solid #edf2f7;
+}
+
+
+.programacao-nao-programados-lista > div:last-child {
+  border-bottom: none;
+}
+
+
+.programacao-nao-programados-lista > div > div {
+  min-width: 0;
+}
+
+
+.programacao-nao-programados-lista strong {
+  color: #334155;
+
+  font-size: 0.6rem;
+}
+
+
+.programacao-nao-programados-lista span {
+  display: block;
+
+  margin-top: 2px;
+
+  color: #94a3b8;
+
+  font-size: 0.51rem;
+}
+
+
+/* =========================================================
+   BLOCOS POR MÁQUINA
+========================================================= */
+
+.programacao-maquinas-lista {
+  width: 100%;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  padding: 10px;
+}
+
+
+.programacao-maquina-card {
+  width: 100%;
+  min-width: 0;
+
+  overflow: hidden;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 9px;
+}
+
+
+.programacao-maquina-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  padding: 9px 11px;
+
+  background: #f8fafc;
+
+  border-bottom: 1px solid #e2e8f0;
+}
+
+
+.programacao-maquina-card-header > div:first-child {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+}
+
+
+.programacao-maquina-card-header svg {
+  flex: 0 0 auto;
+
+  color: #2563eb;
+}
+
+
+.programacao-maquina-card-header strong {
+  display: block;
+
+  color: #334155;
+
+  font-size: 0.61rem;
+}
+
+
+.programacao-maquina-card-header span {
+  display: block;
+
+  margin-top: 2px;
+
+  color: #94a3b8;
+
+  font-size: 0.5rem;
+}
+
+
+/* =========================================================
+   LISTA DE BLOCOS
+========================================================= */
+
+.programacao-blocos-lista {
+  width: 100%;
+  min-width: 0;
+
+  overflow-x: auto;
+}
+
+
+.programacao-bloco {
+  width: 100%;
+  min-width: 760px;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(170px, 1.45fr)
+    minmax(75px, 0.55fr)
+    minmax(135px, 0.95fr)
+    minmax(135px, 0.95fr)
+    minmax(90px, 0.65fr);
+
+  gap: 9px;
+
+  align-items: center;
+
+  padding: 9px 11px;
+
+  border-bottom: 1px solid #edf2f7;
+}
+
+
+.programacao-bloco:last-child {
+  border-bottom: none;
+}
+
+
+.programacao-bloco:hover {
+  background: #fafcff;
+}
+
+
+.programacao-bloco > div {
+  min-width: 0;
+}
+
+
+.programacao-bloco span {
+  display: block;
+
+  margin-bottom: 2px;
+
+  color: #94a3b8;
+
+  font-size: 0.48rem;
+}
+
+
+.programacao-bloco strong {
+  display: block;
+
+  overflow: hidden;
+
+  color: #334155;
+
+  font-size: 0.57rem;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+.programacao-bloco > div:first-child strong {
+  color: #1d4ed8;
+}
+
+
+.programacao-bloco small {
+  display: block;
+
+  margin-top: 2px;
+
+  overflow: hidden;
+
+  color: #94a3b8;
+
+  font-size: 0.48rem;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   GANTT
+========================================================= */
+
+.programacao-page > .gantt-programacao {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  margin-top: 0;
+  margin-bottom: 16px;
+
+  overflow: hidden;
+}
+
+
+.programacao-page .gantt-programacao-scroll {
+  width: 100%;
+  max-width: 100%;
+
+  overflow-x: auto;
+}
+
+
+/*
+ * IMPORTANTE:
+ * o grid interno pode ser largo,
+ * mas não aumenta a largura da página.
+ */
+
+.programacao-page .gantt-programacao-grid {
+  width: max-content;
+  min-width: 100%;
+}
+
+
+/* =========================================================
+   APROVAÇÃO
+========================================================= */
+
+.programacao-page > .aprovacao-programacao {
+  width: 100%;
+  max-width: 100%;
+
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+
+
+/* =========================================================
+   PROGRAMAÇÕES SALVAS
+========================================================= */
+
+.programacao-page > .programacoes-salvas {
+  width: 100%;
+  max-width: 100%;
+
+  margin-top: 20px;
+}
+
+
+/* =========================================================
+   RESPONSIVO
+========================================================= */
+
+@media (
+  max-width: 1180px
+) {
+  .programacao-page {
+    width: 100%;
+    max-width: 100%;
+  }
+
+
+  .programacao-config-grid {
+    grid-template-columns:
+      repeat(
+        3,
+        minmax(0, 1fr)
+      );
+  }
+
+
+  .programacao-gerar-area {
+    grid-column:
+      1 /
+      -1;
+  }
+
+
+  .programacao-produto-maquina {
+    grid-template-columns:
+      minmax(190px, 1.3fr)
+      minmax(120px, 0.7fr)
+      minmax(210px, 1.2fr);
+  }
+
+
+  .programacao-extras-lista {
+    grid-column:
+      1 /
+      -1;
+  }
+}
+
+
+@media (
+  max-width: 900px
+) {
+  .programacao-resumo {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+
+
+  .programacao-config-grid {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+
+
+  .programacao-produto-maquina {
+    grid-template-columns:
+      1fr
+      1fr;
+  }
+
+
+  .programacao-adicionar-maquina {
+    grid-column:
+      1 /
+      -1;
+  }
+}
+
+
+@media (
+  max-width: 650px
+) {
+  .programacao-header {
+    padding: 13px 14px;
+  }
+
+
+  .programacao-header-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+
+  .programacao-header h1 {
+    font-size: 0.98rem;
+  }
+
+
+  .programacao-config-grid {
+    grid-template-columns:
+      1fr;
+  }
+
+
+  .programacao-gerar-area {
+    grid-column: auto;
+  }
+
+
+  .programacao-resumo {
+    grid-template-columns:
+      1fr;
+  }
+
+
+  .programacao-produto-maquina {
+    grid-template-columns:
+      1fr;
+  }
+
+
+  .programacao-extras-lista,
+  .programacao-adicionar-maquina {
+    grid-column: auto;
+  }
+
+
+  .programacao-adicionar-maquina {
+    grid-template-columns:
+      1fr;
+  }
+
+
+  .programacao-adicionar-maquina button {
+    width: 100%;
+  }
+
+
+  .programacao-maquina-card-header {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+}
