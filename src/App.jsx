@@ -17,6 +17,7 @@ import {
   Route,
   Settings2,
   ShoppingCart,
+  Users,
   Warehouse,
 } from "lucide-react";
 
@@ -51,7 +52,65 @@ import ProgramacaoPage
 import IntegracaoOmiePage
   from "./features/integracao/IntegracaoOmiePage";
 
+import UsuariosPage
+  from "./features/usuarios/UsuariosPage";
+
 import "./App.css";
+
+
+/* =========================================================
+   PERMISSÕES DE ACESSO POR PERFIL
+========================================================= */
+
+const PERMISSOES_TELAS = {
+  administrador: [
+    "injetoras",
+    "produtos",
+    "produto-injetora",
+    "turnos",
+    "calendario",
+    "estoque",
+    "pedidos",
+    "necessidades",
+    "programacao",
+    "integracao-omie",
+    "usuarios",
+  ],
+
+  programador: [
+    "injetoras",
+    "produtos",
+    "produto-injetora",
+    "turnos",
+    "calendario",
+    "estoque",
+    "pedidos",
+    "necessidades",
+    "programacao",
+  ],
+
+  producao: [
+    "injetoras",
+    "turnos",
+    "calendario",
+    "estoque",
+    "pedidos",
+    "necessidades",
+    "programacao",
+  ],
+
+  consulta: [
+    "injetoras",
+    "produtos",
+    "produto-injetora",
+    "turnos",
+    "calendario",
+    "estoque",
+    "pedidos",
+    "necessidades",
+    "programacao",
+  ],
+};
 
 
 function App() {
@@ -99,6 +158,55 @@ function App() {
 
 
   const [
+    usuario,
+    setUsuario,
+  ] =
+    useState(null);
+
+
+  const [
+    usuarioLoading,
+    setUsuarioLoading,
+  ] =
+    useState(false);
+
+
+  const [
+    usuarioError,
+    setUsuarioError,
+  ] =
+    useState("");
+
+
+  const [
+    novaSenha,
+    setNovaSenha,
+  ] =
+    useState("");
+
+
+  const [
+    confirmarSenha,
+    setConfirmarSenha,
+  ] =
+    useState("");
+
+
+  const [
+    primeiroAcessoLoading,
+    setPrimeiroAcessoLoading,
+  ] =
+    useState(false);
+
+
+  const [
+    primeiroAcessoError,
+    setPrimeiroAcessoError,
+  ] =
+    useState("");
+
+
+  const [
     injetoras,
     setInjetoras,
   ] =
@@ -126,6 +234,62 @@ function App() {
     useState(
       "injetoras",
     );
+
+
+  /* =====================================================
+     CONTROLE DE ACESSO ÀS TELAS
+  ===================================================== */
+
+  const podeAcessarTela =
+    useCallback(
+      (
+        tela,
+      ) => {
+        const perfil =
+          usuario?.perfil;
+
+
+        if (
+          !perfil
+        ) {
+          return false;
+        }
+
+
+        return (
+          PERMISSOES_TELAS[
+            perfil
+          ] ||
+          []
+        ).includes(
+          tela,
+        );
+      },
+      [
+        usuario,
+      ],
+    );
+
+
+  useEffect(
+    () => {
+      if (
+        usuario &&
+        !podeAcessarTela(
+          telaAtiva,
+        )
+      ) {
+        setTelaAtiva(
+          "injetoras",
+        );
+      }
+    },
+    [
+      usuario,
+      telaAtiva,
+      podeAcessarTela,
+    ],
+  );
 
 
   /* =====================================================
@@ -209,6 +373,31 @@ function App() {
                 event ===
                 "SIGNED_OUT"
               ) {
+                setUsuario(
+                  null,
+                );
+
+
+                setUsuarioError(
+                  "",
+                );
+
+
+                setNovaSenha(
+                  "",
+                );
+
+
+                setConfirmarSenha(
+                  "",
+                );
+
+
+                setPrimeiroAcessoError(
+                  "",
+                );
+
+
                 setInjetoras(
                   [],
                 );
@@ -234,6 +423,149 @@ function App() {
       };
     },
     [],
+  );
+
+
+  /* =====================================================
+     CARREGAR PERFIL DO USUÁRIO
+  ===================================================== */
+
+  const carregarUsuario =
+    useCallback(
+      async () => {
+
+        if (
+          !session?.user?.id
+        ) {
+          setUsuario(
+            null,
+          );
+
+
+          setUsuarioLoading(
+            false,
+          );
+
+
+          return;
+        }
+
+
+        setUsuarioLoading(
+          true,
+        );
+
+
+        setUsuarioError(
+          "",
+        );
+
+
+        try {
+          const {
+            data,
+            error,
+          } =
+            await supabase
+              .from(
+                "usuarios",
+              )
+              .select(
+                `
+                  id,
+                  nome,
+                  email,
+                  perfil,
+                  ativo,
+                  primeiro_acesso
+                `,
+              )
+              .eq(
+                "id",
+                session.user.id,
+              )
+              .maybeSingle();
+
+
+          if (error) {
+            throw error;
+          }
+
+
+          if (
+            !data
+          ) {
+            setUsuario(
+              null,
+            );
+
+
+            setUsuarioError(
+              "Seu acesso ainda não foi liberado para este sistema. Procure o administrador.",
+            );
+
+
+            return;
+          }
+
+
+          setUsuario(
+            data,
+          );
+
+        } catch (
+          error
+        ) {
+          console.error(
+            "Erro ao carregar perfil do usuário:",
+            error,
+          );
+
+
+          setUsuario(
+            null,
+          );
+
+
+          setUsuarioError(
+            "Não foi possível validar seu usuário no sistema.",
+          );
+
+        } finally {
+          setUsuarioLoading(
+            false,
+          );
+        }
+      },
+      [
+        session,
+      ],
+    );
+
+
+  useEffect(
+    () => {
+
+      if (
+        session?.user
+      ) {
+        carregarUsuario();
+      } else {
+        setUsuario(
+          null,
+        );
+
+
+        setUsuarioLoading(
+          false,
+        );
+      }
+
+    },
+    [
+      session,
+      carregarUsuario,
+    ],
   );
 
 
@@ -310,6 +642,150 @@ function App() {
 
 
   /* =====================================================
+     PRIMEIRO ACESSO / CRIAR SENHA
+  ===================================================== */
+
+  const handlePrimeiroAcesso =
+    useCallback(
+      async (
+        event,
+      ) => {
+
+        event.preventDefault();
+
+
+        setPrimeiroAcessoLoading(
+          true,
+        );
+
+
+        setPrimeiroAcessoError(
+          "",
+        );
+
+
+        try {
+          if (
+            novaSenha.length <
+            8
+          ) {
+            throw new Error(
+              "A senha deve ter pelo menos 8 caracteres.",
+            );
+          }
+
+
+          if (
+            novaSenha !==
+            confirmarSenha
+          ) {
+            throw new Error(
+              "As senhas informadas não são iguais.",
+            );
+          }
+
+
+          const {
+            error:
+              senhaError,
+          } =
+            await supabase
+              .auth
+              .updateUser({
+                password:
+                  novaSenha,
+              });
+
+
+          if (
+            senhaError
+          ) {
+            throw senhaError;
+          }
+
+
+          const {
+            data:
+              concluido,
+            error:
+              concluirError,
+          } =
+            await supabase
+              .rpc(
+                "concluir_primeiro_acesso",
+              );
+
+
+          if (
+            concluirError
+          ) {
+            throw concluirError;
+          }
+
+
+          if (
+            concluido !==
+            true
+          ) {
+            throw new Error(
+              "A senha foi definida, mas não foi possível concluir o primeiro acesso.",
+            );
+          }
+
+
+          setUsuario(
+            (
+              atual,
+            ) => ({
+              ...atual,
+              primeiro_acesso:
+                false,
+            }),
+          );
+
+
+          setNovaSenha(
+            "",
+          );
+
+
+          setConfirmarSenha(
+            "",
+          );
+
+
+          setTelaAtiva(
+            "injetoras",
+          );
+
+        } catch (
+          error
+        ) {
+          console.error(
+            "Erro ao concluir primeiro acesso:",
+            error,
+          );
+
+
+          setPrimeiroAcessoError(
+            error?.message ||
+            "Não foi possível criar sua senha.",
+          );
+
+        } finally {
+          setPrimeiroAcessoLoading(
+            false,
+          );
+        }
+      },
+      [
+        novaSenha,
+        confirmarSenha,
+      ],
+    );
+
+
+  /* =====================================================
      LOGOUT
   ===================================================== */
 
@@ -352,7 +828,9 @@ function App() {
       async () => {
 
         if (
-          !session?.user
+          !session?.user ||
+          !usuario?.ativo ||
+          usuario?.primeiro_acesso
         ) {
           return;
         }
@@ -425,6 +903,7 @@ function App() {
       },
       [
         session,
+        usuario,
       ],
     );
 
@@ -433,7 +912,9 @@ function App() {
     () => {
 
       if (
-        session?.user
+        session?.user &&
+        usuario?.ativo &&
+        !usuario?.primeiro_acesso
       ) {
         carregarInjetoras();
       }
@@ -441,6 +922,7 @@ function App() {
     },
     [
       session,
+      usuario,
       carregarInjetoras,
     ],
   );
@@ -463,6 +945,31 @@ function App() {
 
         <span>
           Carregando sistema...
+        </span>
+
+      </div>
+    );
+  }
+
+
+  /* =====================================================
+     VALIDANDO PERFIL
+  ===================================================== */
+
+  if (
+    session &&
+    usuarioLoading
+  ) {
+    return (
+      <div className="app-loading">
+
+        <LoaderCircle
+          size={34}
+          className="app-spinner"
+        />
+
+        <span>
+          Validando seu acesso...
         </span>
 
       </div>
@@ -659,6 +1166,433 @@ function App() {
 
 
   /* =====================================================
+     USUÁRIO SEM PERFIL LIBERADO
+  ===================================================== */
+
+  if (
+    session &&
+    (
+      usuarioError ||
+      !usuario
+    )
+  ) {
+    return (
+      <div className="login-page">
+
+        <div className="login-panel">
+
+          <div className="login-brand">
+
+            <div className="login-brand-icon">
+
+              <Factory
+                size={34}
+              />
+
+            </div>
+
+
+            <div>
+
+              <span>
+                Gestão Industrial
+              </span>
+
+              <h1>
+                Programação de Produção
+              </h1>
+
+              <p>
+                Controle de acesso ao sistema.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div className="login-card">
+
+            <div className="login-card-icon">
+
+              <LockKeyhole
+                size={25}
+              />
+
+            </div>
+
+
+            <h2>
+              Acesso não liberado
+            </h2>
+
+
+            <p className="login-subtitle">
+              {
+                usuarioError ||
+                "Seu usuário não possui um perfil cadastrado no sistema."
+              }
+            </p>
+
+
+            <button
+              type="button"
+              className="login-button"
+              onClick={
+                handleLogout
+              }
+            >
+              Sair
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+    );
+  }
+
+
+  /* =====================================================
+     USUÁRIO INATIVO
+  ===================================================== */
+
+  if (
+    session &&
+    usuario &&
+    !usuario.ativo
+  ) {
+    return (
+      <div className="login-page">
+
+        <div className="login-panel">
+
+          <div className="login-brand">
+
+            <div className="login-brand-icon">
+
+              <Factory
+                size={34}
+              />
+
+            </div>
+
+
+            <div>
+
+              <span>
+                Gestão Industrial
+              </span>
+
+              <h1>
+                Programação de Produção
+              </h1>
+
+              <p>
+                Controle de acesso ao sistema.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div className="login-card">
+
+            <div className="login-card-icon">
+
+              <LockKeyhole
+                size={25}
+              />
+
+            </div>
+
+
+            <h2>
+              Usuário desativado
+            </h2>
+
+
+            <p className="login-subtitle">
+              Seu acesso está desativado.
+              Procure o administrador do sistema.
+            </p>
+
+
+            <button
+              type="button"
+              className="login-button"
+              onClick={
+                handleLogout
+              }
+            >
+              Sair
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+    );
+  }
+
+
+  /* =====================================================
+     PRIMEIRO ACESSO
+  ===================================================== */
+
+  if (
+    session &&
+    usuario?.ativo &&
+    usuario?.primeiro_acesso
+  ) {
+    return (
+      <div className="login-page">
+
+        <div className="login-panel">
+
+          <div className="login-brand">
+
+            <div className="login-brand-icon">
+
+              <Factory
+                size={34}
+              />
+
+            </div>
+
+
+            <div>
+
+              <span>
+                Gestão Industrial
+              </span>
+
+              <h1>
+                Programação de Produção
+              </h1>
+
+              <p>
+                Primeiro acesso ao sistema.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div className="login-card">
+
+            <div className="login-card-icon">
+
+              <LockKeyhole
+                size={25}
+              />
+
+            </div>
+
+
+            <span
+              style={{
+                display:
+                  "block",
+                marginBottom:
+                  "8px",
+                color:
+                  "#2563eb",
+                fontSize:
+                  "0.72rem",
+                fontWeight:
+                  800,
+              }}
+            >
+              Bem-vindo, {
+                usuario.nome
+              }
+            </span>
+
+
+            <h2>
+              Crie sua senha
+            </h2>
+
+
+            <p className="login-subtitle">
+              Para concluir seu cadastro,
+              defina a senha que será usada
+              nos próximos acessos.
+            </p>
+
+
+            {primeiroAcessoError && (
+              <div className="login-error">
+
+                {
+                  primeiroAcessoError
+                }
+
+              </div>
+            )}
+
+
+            <form
+              onSubmit={
+                handlePrimeiroAcesso
+              }
+            >
+
+              <div className="form-group">
+
+                <label htmlFor="nova-senha">
+                  Nova senha
+                </label>
+
+
+                <input
+                  id="nova-senha"
+
+                  type="password"
+
+                  value={
+                    novaSenha
+                  }
+
+                  onChange={
+                    (
+                      event,
+                    ) =>
+                      setNovaSenha(
+                        event.target.value,
+                      )
+                  }
+
+                  placeholder="Mínimo de 8 caracteres"
+
+                  autoComplete="new-password"
+
+                  minLength={8}
+
+                  required
+
+                  autoFocus
+                />
+
+              </div>
+
+
+              <div className="form-group">
+
+                <label htmlFor="confirmar-senha">
+                  Confirmar senha
+                </label>
+
+
+                <input
+                  id="confirmar-senha"
+
+                  type="password"
+
+                  value={
+                    confirmarSenha
+                  }
+
+                  onChange={
+                    (
+                      event,
+                    ) =>
+                      setConfirmarSenha(
+                        event.target.value,
+                      )
+                  }
+
+                  placeholder="Digite a senha novamente"
+
+                  autoComplete="new-password"
+
+                  minLength={8}
+
+                  required
+                />
+
+              </div>
+
+
+              <button
+                type="submit"
+
+                className="login-button"
+
+                disabled={
+                  primeiroAcessoLoading
+                }
+              >
+
+                {
+                  primeiroAcessoLoading
+                    ? (
+                      <>
+
+                        <LoaderCircle
+                          size={18}
+                          className="app-spinner"
+                        />
+
+                        Criando senha...
+
+                      </>
+                    )
+                    : (
+                      "Criar senha e entrar"
+                    )
+                }
+
+              </button>
+
+            </form>
+
+
+            <button
+              type="button"
+              onClick={
+                handleLogout
+              }
+              disabled={
+                primeiroAcessoLoading
+              }
+              style={{
+                width:
+                  "100%",
+                marginTop:
+                  "10px",
+                padding:
+                  "10px",
+                background:
+                  "transparent",
+                color:
+                  "#64748b",
+                border:
+                  "none",
+                cursor:
+                  "pointer",
+                fontWeight:
+                  700,
+              }}
+            >
+              Sair
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+    );
+  }
+
+
+  /* =====================================================
      SISTEMA
   ===================================================== */
 
@@ -705,6 +1639,10 @@ function App() {
 
           {/* INJETORAS */}
 
+          {podeAcessarTela(
+            "injetoras",
+          ) && (
+
           <button
             type="button"
 
@@ -733,8 +1671,14 @@ function App() {
 
           </button>
 
+          )}
+
 
           {/* PRODUTOS */}
+
+          {podeAcessarTela(
+            "produtos",
+          ) && (
 
           <button
             type="button"
@@ -764,8 +1708,14 @@ function App() {
 
           </button>
 
+          )}
+
 
           {/* PRODUTO × INJETORA */}
+
+          {podeAcessarTela(
+            "produto-injetora",
+          ) && (
 
           <button
             type="button"
@@ -795,8 +1745,14 @@ function App() {
 
           </button>
 
+          )}
+
 
           {/* TURNOS */}
+
+          {podeAcessarTela(
+            "turnos",
+          ) && (
 
           <button
             type="button"
@@ -826,8 +1782,14 @@ function App() {
 
           </button>
 
+          )}
+
 
           {/* CALENDÁRIO */}
+
+          {podeAcessarTela(
+            "calendario",
+          ) && (
 
           <button
             type="button"
@@ -857,8 +1819,14 @@ function App() {
 
           </button>
 
+          )}
+
 
           {/* ESTOQUE */}
+
+          {podeAcessarTela(
+            "estoque",
+          ) && (
 
           <button
             type="button"
@@ -888,8 +1856,14 @@ function App() {
 
           </button>
 
+          )}
+
 
           {/* PEDIDOS */}
+
+          {podeAcessarTela(
+            "pedidos",
+          ) && (
 
           <button
             type="button"
@@ -919,8 +1893,14 @@ function App() {
 
           </button>
 
+          )}
+
 
           {/* NECESSIDADES */}
+
+          {podeAcessarTela(
+            "necessidades",
+          ) && (
 
           <button
             type="button"
@@ -950,8 +1930,14 @@ function App() {
 
           </button>
 
+          )}
+
 
           {/* PROGRAMAÇÃO */}
+
+          {podeAcessarTela(
+            "programacao",
+          ) && (
 
           <button
             type="button"
@@ -981,8 +1967,14 @@ function App() {
 
           </button>
 
+          )}
+
 
           {/* INTEGRAÇÃO OMIE */}
+
+          {podeAcessarTela(
+            "integracao-omie",
+          ) && (
 
           <button
             type="button"
@@ -1012,6 +2004,45 @@ function App() {
 
           </button>
 
+          )}
+
+
+          {/* USUÁRIOS - SOMENTE ADMINISTRADOR */}
+
+          {podeAcessarTela(
+            "usuarios",
+          ) && (
+
+            <button
+              type="button"
+
+              className={
+                telaAtiva ===
+                "usuarios"
+                  ? "system-nav-button active"
+                  : "system-nav-button"
+              }
+
+              onClick={
+                () =>
+                  setTelaAtiva(
+                    "usuarios",
+                  )
+              }
+            >
+
+              <Users
+                size={18}
+              />
+
+              <span>
+                Usuários
+              </span>
+
+            </button>
+
+          )}
+
         </nav>
 
 
@@ -1023,6 +2054,8 @@ function App() {
 
           <span>
             {
+              usuario
+                ?.nome ||
               session
                 ?.user
                 ?.email
@@ -1056,7 +2089,10 @@ function App() {
       ================================================= */}
 
       {telaAtiva ===
-        "injetoras" && (
+        "injetoras" &&
+        podeAcessarTela(
+          "injetoras",
+        ) && (
 
         <main className="system-content">
 
@@ -1190,7 +2226,10 @@ function App() {
       ================================================= */}
 
       {telaAtiva ===
-        "produtos" && (
+        "produtos" &&
+        podeAcessarTela(
+          "produtos",
+        ) && (
 
         <ProdutosPage />
 
@@ -1202,7 +2241,10 @@ function App() {
       ================================================= */}
 
       {telaAtiva ===
-        "produto-injetora" && (
+        "produto-injetora" &&
+        podeAcessarTela(
+          "produto-injetora",
+        ) && (
 
         <ProdutoInjetoraPage />
 
@@ -1214,7 +2256,10 @@ function App() {
       ================================================= */}
 
       {telaAtiva ===
-        "turnos" && (
+        "turnos" &&
+        podeAcessarTela(
+          "turnos",
+        ) && (
 
         <TurnosPage />
 
@@ -1226,7 +2271,10 @@ function App() {
       ================================================= */}
 
       {telaAtiva ===
-        "calendario" && (
+        "calendario" &&
+        podeAcessarTela(
+          "calendario",
+        ) && (
 
         <CalendarioPage />
 
@@ -1238,7 +2286,10 @@ function App() {
       ================================================= */}
 
       {telaAtiva ===
-        "estoque" && (
+        "estoque" &&
+        podeAcessarTela(
+          "estoque",
+        ) && (
 
         <EstoquePage />
 
@@ -1250,7 +2301,10 @@ function App() {
       ================================================= */}
 
       {telaAtiva ===
-        "pedidos" && (
+        "pedidos" &&
+        podeAcessarTela(
+          "pedidos",
+        ) && (
 
         <PedidosPage />
 
@@ -1262,7 +2316,10 @@ function App() {
       ================================================= */}
 
       {telaAtiva ===
-        "necessidades" && (
+        "necessidades" &&
+        podeAcessarTela(
+          "necessidades",
+        ) && (
 
         <NecessidadesPage />
 
@@ -1274,9 +2331,16 @@ function App() {
       ================================================= */}
 
       {telaAtiva ===
-        "programacao" && (
+        "programacao" &&
+        podeAcessarTela(
+          "programacao",
+        ) && (
 
-        <ProgramacaoPage />
+        <ProgramacaoPage
+          perfilUsuario={
+            usuario?.perfil
+          }
+        />
 
       )}
 
@@ -1286,9 +2350,31 @@ function App() {
       ================================================= */}
 
       {telaAtiva ===
-        "integracao-omie" && (
+        "integracao-omie" &&
+        podeAcessarTela(
+          "integracao-omie",
+        ) && (
 
         <IntegracaoOmiePage />
+
+      )}
+
+
+      {/* =================================================
+          USUÁRIOS - SOMENTE ADMINISTRADOR
+      ================================================= */}
+
+      {telaAtiva ===
+        "usuarios" &&
+        podeAcessarTela(
+          "usuarios",
+        ) && (
+
+        <UsuariosPage
+          usuarioAtual={
+            usuario
+          }
+        />
 
       )}
 

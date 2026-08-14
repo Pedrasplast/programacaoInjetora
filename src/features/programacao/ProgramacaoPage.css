@@ -1279,3 +1279,761 @@
     flex-direction: column;
   }
 }
+
+/* =========================================================
+   AJUSTE VISUAL FINAL - HIERARQUIA E ORGANIZAÇÃO
+========================================================= */
+
+.programacao-page {
+  width: 100%;
+  max-width: 1420px;
+
+  padding:
+    2px
+    0
+    42px;
+}
+
+
+/* =========================================================
+   CABEÇALHO PRINCIPAL
+========================================================= */
+
+.programacao-header {
+  margin-bottom: 22px;
+
+  padding:
+    20px
+    22px;
+
+  border: 1px solid #d7dee8;
+  border-left: 5px solid #2563eb;
+
+  border-radius: 14px;
+
+  box-shadow:
+    0 4px 12px rgba(15, 23, 42, 0.055),
+    0 12px 28px rgba(15, 23, 42, 0.035);
+}
+
+
+.programacao-eyebrow {
+  margin-bottom: 6px;
+
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+}
+
+
+.programacao-header h1 {
+  font-size: 1.22rem;
+  font-weight: 850;
+}
+
+
+.programacao-header p {
+  margin-top: 7px;
+
+  color: #64748b;
+
+  font-size: 0.68rem;
+  line-height: 1.55;
+}
+
+
+.programacao-header-icon {
+  width: 46px;
+  height: 46px;
+
+  background: #dbeafe;
+
+  color: #1d4ed8;
+
+  border: 1px solid #bfdbfe;
+
+  box-shadow:
+    0 2px 6px rgba(37, 99, 235, 0.08);
+}
+
+
+/* =========================================================
+   PARÂMETROS DA SIMULAÇÃO
+========================================================= */
+
+.programacao-config-card {
+  margin-bottom: 24px;
+
+  border: 1px solid #d7dee8;
+
+  border-radius: 14px;
+
+  box-shadow:
+    0 4px 12px rgba(15, 23, 42, 0.045);
+}
+
+
+.programacao-config-header {
+  padding:
+    14px
+    16px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #f8fafc 0%,
+      #f3f6fa 100%
+    );
+
+  border-bottom: 1px solid #dfe6ee;
+}
+
+
+.programacao-config-header strong {
+  color: #0f172a;
+
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+
+.programacao-config-header span {
+  margin-top: 3px;
+
+  color: #64748b;
+
+  font-size: 0.58rem;
+}
+
+
+.programacao-config-grid {
+  gap: 14px;
+
+  padding:
+    16px;
+}
+
+
+.programacao-campo label {
+  margin-bottom: 6px;
+
+  color: #475569;
+
+  font-size: 0.6rem;
+  font-weight: 750;
+}
+
+
+.programacao-campo input,
+.programacao-campo select,
+.programacao-periodo {
+  height: 39px;
+
+  border-color: #cbd5e1;
+
+  border-radius: 8px;
+
+  font-size: 0.64rem;
+}
+
+
+.programacao-periodo {
+  background: #f8fafc;
+
+  color: #334155;
+
+  border-color: #dbe3ec;
+}
+
+
+.programacao-gerar-button {
+  height: 39px;
+
+  border-radius: 8px;
+
+  font-size: 0.64rem;
+  font-weight: 800;
+
+  box-shadow:
+    0 3px 8px rgba(37, 99, 235, 0.16);
+
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+
+.programacao-gerar-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+
+  background: #1d4ed8;
+
+  box-shadow:
+    0 5px 12px rgba(37, 99, 235, 0.2);
+}
+
+
+/* =========================================================
+   RESUMO DA SIMULAÇÃO
+========================================================= */
+
+.programacao-resumo {
+  gap: 14px;
+
+  margin-bottom: 24px;
+}
+
+
+.programacao-resumo > div {
+  position: relative;
+
+  overflow: hidden;
+
+  min-height: 70px;
+
+  padding:
+    14px
+    15px;
+
+  border: 1px solid #dfe6ee;
+
+  border-radius: 11px;
+
+  box-shadow:
+    0 2px 7px rgba(15, 23, 42, 0.035);
+}
+
+
+.programacao-resumo > div::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 4px;
+  height: 100%;
+
+  background: #2563eb;
+}
+
+
+.programacao-resumo svg {
+  margin-left: 2px;
+
+  color: #2563eb;
+}
+
+
+.programacao-resumo span {
+  color: #64748b;
+
+  font-size: 0.56rem;
+  font-weight: 650;
+}
+
+
+.programacao-resumo strong {
+  margin-top: 4px;
+
+  color: #0f172a;
+
+  font-size: 0.72rem;
+  font-weight: 850;
+}
+
+
+/* =========================================================
+   CARDS DE SEÇÃO
+========================================================= */
+
+.programacao-maquinas-card,
+.programacao-nao-programados,
+.programacao-blocos-card {
+  margin-bottom: 24px;
+
+  border: 1px solid #d7dee8;
+
+  border-radius: 14px;
+
+  box-shadow:
+    0 4px 12px rgba(15, 23, 42, 0.045);
+}
+
+
+.programacao-section-header {
+  padding:
+    14px
+    16px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #f8fafc 0%,
+      #f4f7fb 100%
+    );
+
+  border-bottom: 1px solid #dfe6ee;
+}
+
+
+.programacao-section-header strong {
+  color: #0f172a;
+
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+
+.programacao-section-header span {
+  margin-top: 3px;
+
+  color: #64748b;
+
+  font-size: 0.57rem;
+  line-height: 1.45;
+}
+
+
+/* =========================================================
+   PRODUTO × INJETORA
+========================================================= */
+
+.programacao-produto-maquina {
+  gap: 14px;
+
+  padding:
+    14px
+    16px;
+
+  background: #ffffff;
+
+  border-bottom: 1px solid #e2e8f0;
+
+  transition:
+    background 0.15s ease;
+}
+
+
+.programacao-produto-maquina:nth-child(even) {
+  background: #fbfcfe;
+}
+
+
+.programacao-produto-maquina:hover {
+  background: #f8fafc;
+}
+
+
+.programacao-produto-info > span,
+.programacao-maquina-principal > span {
+  margin-bottom: 4px;
+
+  color: #64748b;
+
+  font-size: 0.54rem;
+  font-weight: 650;
+}
+
+
+.programacao-produto-info > strong,
+.programacao-maquina-principal > strong {
+  color: #0f172a;
+
+  font-size: 0.64rem;
+  font-weight: 800;
+}
+
+
+.programacao-produto-info > small,
+.programacao-maquina-principal > small {
+  margin-top: 3px;
+
+  color: #64748b;
+
+  font-size: 0.53rem;
+}
+
+
+/* =========================================================
+   CHIPS / MÁQUINAS EXTRAS
+========================================================= */
+
+.programacao-extras-lista {
+  gap: 6px;
+}
+
+
+.programacao-extra-chip {
+  background: #eff6ff;
+
+  border-color: #bfdbfe;
+
+  box-shadow:
+    0 1px 2px rgba(37, 99, 235, 0.04);
+}
+
+
+.programacao-extra-chip > span {
+  padding:
+    5px
+    7px;
+
+  font-size: 0.53rem;
+  font-weight: 750;
+}
+
+
+.programacao-adicionar-maquina {
+  gap: 8px;
+}
+
+
+.programacao-adicionar-maquina select,
+.programacao-adicionar-maquina button {
+  min-height: 35px;
+
+  border-radius: 7px;
+}
+
+
+.programacao-adicionar-maquina button {
+  font-weight: 750;
+}
+
+
+/* =========================================================
+   NÃO PROGRAMADOS
+========================================================= */
+
+.programacao-nao-programados {
+  border-left: 5px solid #f59e0b;
+}
+
+
+.programacao-nao-programados .programacao-section-header {
+  background:
+    linear-gradient(
+      180deg,
+      #fffbeb 0%,
+      #fff8dc 100%
+    );
+}
+
+
+.programacao-nao-programados-lista > div {
+  padding:
+    12px
+    15px;
+
+  transition:
+    background 0.15s ease;
+}
+
+
+.programacao-nao-programados-lista > div:hover {
+  background: #fffbeb;
+}
+
+
+.programacao-nao-programados-lista strong {
+  color: #0f172a;
+
+  font-size: 0.63rem;
+  font-weight: 800;
+}
+
+
+.programacao-nao-programados-lista span {
+  margin-top: 3px;
+
+  color: #64748b;
+
+  font-size: 0.53rem;
+}
+
+
+/* =========================================================
+   BLOCOS POR INJETORA
+========================================================= */
+
+.programacao-maquinas-lista {
+  gap: 16px;
+
+  padding:
+    16px;
+}
+
+
+.programacao-maquina-card {
+  border: 1px solid #d7dee8;
+
+  border-left: 4px solid #2563eb;
+
+  border-radius: 11px;
+
+  box-shadow:
+    0 2px 7px rgba(15, 23, 42, 0.035);
+}
+
+
+.programacao-maquina-card-header {
+  padding:
+    12px
+    14px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #f8fafc 0%,
+      #f4f7fb 100%
+    );
+
+  border-bottom: 1px solid #dfe6ee;
+}
+
+
+.programacao-maquina-card-header strong {
+  color: #0f172a;
+
+  font-size: 0.65rem;
+  font-weight: 850;
+}
+
+
+.programacao-maquina-card-header span {
+  color: #64748b;
+
+  font-size: 0.52rem;
+}
+
+
+/* =========================================================
+   BLOCOS DE PRODUÇÃO
+========================================================= */
+
+.programacao-bloco {
+  gap: 12px;
+
+  padding:
+    11px
+    14px;
+
+  background: #ffffff;
+
+  border-bottom: 1px solid #e2e8f0;
+
+  transition:
+    background 0.15s ease;
+}
+
+
+.programacao-bloco:nth-child(even) {
+  background: #fbfcfe;
+}
+
+
+.programacao-bloco:hover {
+  background: #f1f5f9;
+}
+
+
+.programacao-bloco span {
+  margin-bottom: 3px;
+
+  color: #64748b;
+
+  font-size: 0.51rem;
+  font-weight: 650;
+}
+
+
+.programacao-bloco strong {
+  color: #1e293b;
+
+  font-size: 0.59rem;
+  font-weight: 750;
+}
+
+
+.programacao-bloco > div:first-child strong {
+  color: #1d4ed8;
+
+  font-weight: 850;
+}
+
+
+/* =========================================================
+   GANTT
+========================================================= */
+
+.programacao-page > .gantt-programacao {
+  margin-bottom: 24px;
+
+  border: 1px solid #d7dee8;
+
+  border-radius: 14px;
+
+  box-shadow:
+    0 4px 12px rgba(15, 23, 42, 0.045);
+}
+
+
+/* =========================================================
+   APROVAÇÃO
+========================================================= */
+
+.programacao-page > .aprovacao-programacao {
+  margin-bottom: 28px;
+}
+
+
+/* =========================================================
+   PROGRAMAÇÕES SALVAS
+========================================================= */
+
+.programacao-page > .programacoes-salvas {
+  position: relative;
+
+  margin-top: 34px;
+
+  padding-top: 24px;
+
+  border-top: 2px solid #e2e8f0;
+}
+
+
+.programacao-page > .programacoes-salvas::before {
+  content: "HISTÓRICO E ACOMPANHAMENTO";
+
+  position: absolute;
+
+  top: -9px;
+  left: 0;
+
+  padding-right: 12px;
+
+  background: #ffffff;
+
+  color: #2563eb;
+
+  font-size: 0.6rem;
+  font-weight: 850;
+
+  letter-spacing: 0.08em;
+}
+
+
+/* =========================================================
+   ERRO
+========================================================= */
+
+.programacao-erro {
+  margin-bottom: 18px;
+
+  padding:
+    11px
+    13px;
+
+  border-left: 4px solid #dc2626;
+
+  border-radius: 9px;
+
+  font-size: 0.63rem;
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE DOS AJUSTES
+========================================================= */
+
+@media (
+  max-width: 1180px
+) {
+  .programacao-page {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+
+@media (
+  max-width: 900px
+) {
+  .programacao-header {
+    padding:
+      17px
+      18px;
+  }
+
+
+  .programacao-resumo {
+    gap: 10px;
+  }
+
+
+  .programacao-maquinas-lista {
+    padding:
+      12px;
+  }
+}
+
+
+@media (
+  max-width: 650px
+) {
+  .programacao-page {
+    padding-bottom: 28px;
+  }
+
+
+  .programacao-header {
+    padding:
+      15px;
+  }
+
+
+  .programacao-header-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+
+  .programacao-header h1 {
+    font-size: 1.05rem;
+  }
+
+
+  .programacao-config-grid {
+    padding:
+      13px;
+  }
+
+
+  .programacao-resumo > div {
+    min-height: 62px;
+  }
+
+
+  .programacao-produto-maquina {
+    padding:
+      12px
+      13px;
+  }
+
+
+  .programacao-maquinas-lista {
+    gap: 12px;
+
+    padding:
+      10px;
+  }
+
+
+  .programacao-page > .programacoes-salvas {
+    margin-top: 26px;
+
+    padding-top: 20px;
+  }
+}

@@ -224,7 +224,12 @@ function obterStatus(
    COMPONENTE
 ========================================================= */
 
-function ProgramacoesSalvas() {
+function ProgramacoesSalvas({
+  perfilUsuario = "consulta",
+  podeIniciar = false,
+  podeCancelar = false,
+  somenteConsulta = false,
+}) {
   const [
     programacoes,
     setProgramacoes,
@@ -576,6 +581,33 @@ function ProgramacoesSalvas() {
         programacao,
         novoStatus,
       ) => {
+
+        if (
+          novoStatus ===
+            "em_execucao" &&
+          !podeIniciar
+        ) {
+          setErro(
+            "Seu perfil não possui permissão para iniciar uma programação.",
+          );
+
+          return;
+        }
+
+
+        if (
+          novoStatus ===
+            "cancelada" &&
+          !podeCancelar
+        ) {
+          setErro(
+            "Seu perfil não possui permissão para cancelar uma programação.",
+          );
+
+          return;
+        }
+
+
         setErro("");
         setMensagem("");
 
@@ -711,6 +743,8 @@ function ProgramacoesSalvas() {
       },
       [
         carregarDados,
+        podeIniciar,
+        podeCancelar,
       ],
     );
 
@@ -1056,6 +1090,9 @@ function ProgramacoesSalvas() {
             Pedidos, estoque e produção
             realizada permanecem
             controlados pelo Omie.
+            {somenteConsulta
+              ? " Seu perfil está em modo somente consulta."
+              : ""}
           </p>
 
         </div>
@@ -1457,100 +1494,110 @@ function ProgramacoesSalvas() {
                         </strong>
 
                         <span>
-                          Escolha a próxima ação.
+                          {podeIniciar ||
+                          podeCancelar
+                            ? "Ações disponíveis conforme seu perfil."
+                            : `Perfil ${perfilUsuario}: acesso somente para consulta.`}
                         </span>
 
                       </div>
 
 
-                      <div>
+                      {(podeIniciar ||
+                        podeCancelar) && (
+                        <div>
 
-                        <button
-                          type="button"
+                          {podeIniciar && (
+                            <button
+                              type="button"
 
-                          className="programacao-acao-iniciar"
+                              className="programacao-acao-iniciar"
 
-                          disabled={
-                            Boolean(
-                              alterandoId,
-                            )
-                          }
+                              disabled={
+                                Boolean(
+                                  alterandoId,
+                                )
+                              }
 
-                          onClick={
-                            () =>
-                              alterarStatus(
-                                programacao,
-                                "em_execucao",
-                              )
-                          }
-                        >
-                          {alterandoEsta &&
-                          acaoEmAndamento ===
-                            "em_execucao"
-                            ? (
-                              <LoaderCircle
-                                size={16}
-                                className="programacoes-salvas-spinner"
-                              />
-                            )
-                            : (
-                              <Play
-                                size={16}
-                              />
-                            )}
-
-
-                          {alterandoEsta &&
-                          acaoEmAndamento ===
-                            "em_execucao"
-                            ? "Iniciando..."
-                            : "Iniciar produção"}
-                        </button>
+                              onClick={
+                                () =>
+                                  alterarStatus(
+                                    programacao,
+                                    "em_execucao",
+                                  )
+                              }
+                            >
+                              {alterandoEsta &&
+                              acaoEmAndamento ===
+                                "em_execucao"
+                                ? (
+                                  <LoaderCircle
+                                    size={16}
+                                    className="programacoes-salvas-spinner"
+                                  />
+                                )
+                                : (
+                                  <Play
+                                    size={16}
+                                  />
+                                )}
 
 
-                        <button
-                          type="button"
-
-                          className="programacao-acao-cancelar"
-
-                          disabled={
-                            Boolean(
-                              alterandoId,
-                            )
-                          }
-
-                          onClick={
-                            () =>
-                              alterarStatus(
-                                programacao,
-                                "cancelada",
-                              )
-                          }
-                        >
-                          {alterandoEsta &&
-                          acaoEmAndamento ===
-                            "cancelada"
-                            ? (
-                              <LoaderCircle
-                                size={16}
-                                className="programacoes-salvas-spinner"
-                              />
-                            )
-                            : (
-                              <Ban
-                                size={16}
-                              />
-                            )}
+                              {alterandoEsta &&
+                              acaoEmAndamento ===
+                                "em_execucao"
+                                ? "Iniciando..."
+                                : "Iniciar produção"}
+                            </button>
+                          )}
 
 
-                          {alterandoEsta &&
-                          acaoEmAndamento ===
-                            "cancelada"
-                            ? "Cancelando..."
-                            : "Cancelar programação"}
-                        </button>
+                          {podeCancelar && (
+                            <button
+                              type="button"
 
-                      </div>
+                              className="programacao-acao-cancelar"
+
+                              disabled={
+                                Boolean(
+                                  alterandoId,
+                                )
+                              }
+
+                              onClick={
+                                () =>
+                                  alterarStatus(
+                                    programacao,
+                                    "cancelada",
+                                  )
+                              }
+                            >
+                              {alterandoEsta &&
+                              acaoEmAndamento ===
+                                "cancelada"
+                                ? (
+                                  <LoaderCircle
+                                    size={16}
+                                    className="programacoes-salvas-spinner"
+                                  />
+                                )
+                                : (
+                                  <Ban
+                                    size={16}
+                                  />
+                                )}
+
+
+                              {alterandoEsta &&
+                              acaoEmAndamento ===
+                                "cancelada"
+                                ? "Cancelando..."
+                                : "Cancelar programação"}
+                            </button>
+                          )}
+
+                        </div>
+                      )}
 
                     </div>
                   )}

@@ -118,6 +118,8 @@ function normalizarPrioridade(
 function AprovacaoProgramacao({
   simulacao,
   simulando = false,
+  perfilUsuario = "consulta",
+  podeAprovar = false,
 }) {
   const [
     nome,
@@ -197,8 +199,9 @@ function AprovacaoProgramacao({
     [];
 
 
-  const podeAprovar =
+  const aprovacaoPermitida =
     Boolean(
+      podeAprovar &&
       simulacao &&
       blocos.length > 0 &&
       quantidadeNaoProgramada <= 0 &&
@@ -266,6 +269,18 @@ function AprovacaoProgramacao({
   ===================================================== */
 
   async function aprovarProgramacao() {
+
+    if (
+      !podeAprovar
+    ) {
+      setErro(
+        "Seu perfil não possui permissão para aprovar programações.",
+      );
+
+      return;
+    }
+
+
     setErro(
       "",
     );
@@ -578,6 +593,22 @@ function AprovacaoProgramacao({
       </div>
 
 
+      {!podeAprovar && (
+        <div className="aprovacao-bloqueada">
+
+          <LockKeyhole
+            size={18}
+          />
+
+          <span>
+            Seu perfil ({perfilUsuario}) pode consultar esta simulação,
+            mas não possui permissão para aprovar e gravar programações.
+          </span>
+
+        </div>
+      )}
+
+
       {quantidadeNaoProgramada >
         0 && (
         <div className="aprovacao-bloqueada">
@@ -680,6 +711,10 @@ function AprovacaoProgramacao({
 
             maxLength={120}
 
+            disabled={
+              !podeAprovar
+            }
+
             onChange={(
               event,
             ) =>
@@ -717,6 +752,10 @@ function AprovacaoProgramacao({
 
             maxLength={250}
 
+            disabled={
+              !podeAprovar
+            }
+
             onChange={(
               event,
             ) =>
@@ -738,12 +777,15 @@ function AprovacaoProgramacao({
         <div>
 
           <span>
-            Ao aprovar, a programação
-            passará para o status
+            {podeAprovar
+              ? "Ao aprovar, a programação passará para o status"
+              : "Aprovação disponível somente para Administrador e Programador"}
           </span>
 
           <strong>
-            APROVADA
+            {podeAprovar
+              ? "APROVADA"
+              : "SOMENTE CONSULTA"}
           </strong>
 
         </div>
@@ -753,7 +795,7 @@ function AprovacaoProgramacao({
           type="button"
 
           disabled={
-            !podeAprovar
+            !aprovacaoPermitida
           }
 
           onClick={

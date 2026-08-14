@@ -203,7 +203,49 @@ function agruparBlocos(blocos) {
    COMPONENTE
 ========================================================= */
 
-function ProgramacaoPage() {
+function ProgramacaoPage({
+  perfilUsuario = "consulta",
+}) {
+
+  const podePlanejar =
+    [
+      "administrador",
+      "programador",
+    ].includes(
+      perfilUsuario,
+    );
+
+
+  const podeAlterarMaquinas =
+    podePlanejar;
+
+
+  const podeAprovar =
+    podePlanejar;
+
+
+  const podeCancelar =
+    [
+      "administrador",
+      "programador",
+    ].includes(
+      perfilUsuario,
+    );
+
+
+  const podeIniciar =
+    [
+      "administrador",
+      "producao",
+    ].includes(
+      perfilUsuario,
+    );
+
+
+  const somenteConsulta =
+    perfilUsuario ===
+    "consulta";
+
   const [dataInicio, setDataInicio] = useState(obterDataHojeLocal());
 
   const [horizonteDias, setHorizonteDias] = useState(30);
@@ -432,6 +474,18 @@ function ProgramacaoPage() {
   ===================================================== */
 
   const gerarProgramacao = useCallback(async () => {
+
+    if (
+      !podePlanejar
+    ) {
+      setErro(
+        "Seu perfil não possui permissão para gerar uma nova programação.",
+      );
+
+      return;
+    }
+
+
     setErro("");
     setSimulacao(null);
     setNecessidadesPendentesConfiguracao([]);
@@ -750,6 +804,7 @@ function ProgramacaoPage() {
     enriquecerNecessidades,
     executarMotor,
     injetorasExtrasPorProduto,
+    podePlanejar,
   ]);
 
   /* =====================================================
@@ -874,6 +929,14 @@ function ProgramacaoPage() {
   ===================================================== */
 
   function adicionarInjetoraExtra(produtoId) {
+
+    if (
+      !podeAlterarMaquinas
+    ) {
+      return;
+    }
+
+
     const injetoraId = selecaoExtraPorProduto[produtoId];
 
     if (!injetoraId) {
@@ -912,6 +975,14 @@ function ProgramacaoPage() {
   ===================================================== */
 
   function removerInjetoraExtra(produtoId, injetoraId) {
+
+    if (
+      !podeAlterarMaquinas
+    ) {
+      return;
+    }
+
+
     setInjetorasExtrasPorProduto((anterior) => {
       const restantes = (anterior[produtoId] || []).filter(
         (id) => id !== injetoraId,
@@ -1019,7 +1090,8 @@ function ProgramacaoPage() {
           CONFIGURAÇÃO
       ================================================= */}
 
-      <section className="programacao-config-card">
+      {podePlanejar ? (
+        <section className="programacao-config-card">
         <div className="programacao-config-header">
           <div>
             <Settings2 size={18} />
@@ -1104,7 +1176,36 @@ function ProgramacaoPage() {
             </button>
           </div>
         </div>
-      </section>
+        </section>
+      ) : (
+        <section className="programacao-config-card">
+
+          <div className="programacao-config-header">
+
+            <div>
+
+              <Settings2 size={18} />
+
+              <div>
+
+                <strong>
+                  Programação em modo de consulta
+                </strong>
+
+                <span>
+                  Seu perfil pode acompanhar as programações salvas,
+                  mas não pode gerar uma nova simulação nem alterar
+                  a distribuição de máquinas.
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+      )}
 
       {/* =================================================
           ERRO
@@ -1308,15 +1409,20 @@ function ProgramacaoPage() {
                               >
                                 <span>{maquina?.codigo || "Injetora"}</span>
 
-                                <button
-                                  type="button"
-                                  title="Remover injetora extra"
-                                  onClick={() =>
-                                    removerInjetoraExtra(produtoId, injetoraId)
-                                  }
-                                >
-                                  <Trash2 size={13} />
-                                </button>
+                                {podeAlterarMaquinas && (
+                                  <button
+                                    type="button"
+                                    title="Remover injetora extra"
+                                    onClick={() =>
+                                      removerInjetoraExtra(
+                                        produtoId,
+                                        injetoraId,
+                                      )
+                                    }
+                                  >
+                                    <Trash2 size={13} />
+                                  </button>
+                                )}
                               </div>
                             );
                           })}
@@ -1327,52 +1433,96 @@ function ProgramacaoPage() {
                             ADICIONAR OUTRA
                         ================================= */}
 
-                      <div className="programacao-adicionar-maquina">
-                        <select
-                          value={selecaoExtraPorProduto[produtoId] || ""}
-                          onChange={(event) =>
-                            setSelecaoExtraPorProduto((anterior) => ({
-                              ...anterior,
+                      {podeAlterarMaquinas && (
+                        <div className="programacao-adicionar-maquina">
 
-                              [produtoId]: event.target.value,
-                            }))
-                          }
-                        >
-                          <option value="">Adicionar outra injetora...</option>
+                          <select
+                            value={
+                              selecaoExtraPorProduto[
+                                produtoId
+                              ] ||
+                              ""
+                            }
+                            onChange={(
+                              event,
+                            ) =>
+                              setSelecaoExtraPorProduto(
+                                (
+                                  anterior,
+                                ) => ({
+                                  ...anterior,
 
-                          {disponiveis.map((capacidade) => {
-                            const maquina = mapaInjetoras.get(
-                              capacidade.injetora_id,
-                            );
+                                  [produtoId]:
+                                    event.target.value,
+                                }),
+                              )
+                            }
+                          >
 
-                            return (
-                              <option
-                                key={capacidade.injetora_id}
-                                value={capacidade.injetora_id}
-                              >
-                                {maquina?.codigo ||
-                                  capacidade.injetora_codigo ||
-                                  "Injetora"}
-                                {" • "}
-                                {formatarNumero(
-                                  capacidade.capacidade_un_hora,
-                                  1,
-                                )}
-                                {" UN/h"}
-                              </option>
-                            );
-                          })}
-                        </select>
+                            <option value="">
+                              Adicionar outra injetora...
+                            </option>
 
-                        <button
-                          type="button"
-                          disabled={!selecaoExtraPorProduto[produtoId]}
-                          onClick={() => adicionarInjetoraExtra(produtoId)}
-                        >
-                          <Plus size={15} />
-                          Adicionar
-                        </button>
-                      </div>
+                            {disponiveis.map(
+                              (
+                                capacidade,
+                              ) => {
+                                const maquina =
+                                  mapaInjetoras.get(
+                                    capacidade.injetora_id,
+                                  );
+
+
+                                return (
+                                  <option
+                                    key={
+                                      capacidade.injetora_id
+                                    }
+                                    value={
+                                      capacidade.injetora_id
+                                    }
+                                  >
+                                    {
+                                      maquina?.codigo ||
+                                      capacidade.injetora_codigo ||
+                                      "Injetora"
+                                    }
+                                    {" • "}
+                                    {
+                                      formatarNumero(
+                                        capacidade.capacidade_un_hora,
+                                        1,
+                                      )
+                                    }
+                                    {" UN/h"}
+                                  </option>
+                                );
+                              },
+                            )}
+
+                          </select>
+
+
+                          <button
+                            type="button"
+                            disabled={
+                              !selecaoExtraPorProduto[
+                                produtoId
+                              ]
+                            }
+                            onClick={
+                              () =>
+                                adicionarInjetoraExtra(
+                                  produtoId,
+                                )
+                            }
+                          >
+                            <Plus size={15} />
+                            Adicionar
+                          </button>
+
+                        </div>
+                      )}
                     </article>
                   );
                 })}
@@ -1584,7 +1734,20 @@ function ProgramacaoPage() {
               APROVAÇÃO
           ================================================= */}
 
-          <AprovacaoProgramacao simulacao={simulacao} simulando={simulando} />
+          <AprovacaoProgramacao
+            simulacao={
+              simulacao
+            }
+            simulando={
+              simulando
+            }
+            perfilUsuario={
+              perfilUsuario
+            }
+            podeAprovar={
+              podeAprovar
+            }
+          />
         </>
       )}
 
@@ -1595,7 +1758,20 @@ function ProgramacaoPage() {
           aparecer sempre.
       ================================================= */}
 
-      <ProgramacoesSalvas />
+      <ProgramacoesSalvas
+        perfilUsuario={
+          perfilUsuario
+        }
+        podeIniciar={
+          podeIniciar
+        }
+        podeCancelar={
+          podeCancelar
+        }
+        somenteConsulta={
+          somenteConsulta
+        }
+      />
     </div>
   );
 }
