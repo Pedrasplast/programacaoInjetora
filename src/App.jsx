@@ -8,6 +8,7 @@ import {
   CalendarDays,
   ClipboardList,
   Clock3,
+  CloudCog,
   Factory,
   LoaderCircle,
   LockKeyhole,
@@ -47,15 +48,20 @@ import NecessidadesPage
 import ProgramacaoPage
   from "./features/programacao/ProgramacaoPage";
 
+import IntegracaoOmiePage
+  from "./features/integracao/IntegracaoOmiePage";
+
 import "./App.css";
 
 
 function App() {
+
   const [
     session,
     setSession,
   ] =
     useState(null);
+
 
   const [
     authLoading,
@@ -63,11 +69,13 @@ function App() {
   ] =
     useState(true);
 
+
   const [
     email,
     setEmail,
   ] =
     useState("");
+
 
   const [
     password,
@@ -75,11 +83,13 @@ function App() {
   ] =
     useState("");
 
+
   const [
     loginLoading,
     setLoginLoading,
   ] =
     useState(false);
+
 
   const [
     loginError,
@@ -87,11 +97,13 @@ function App() {
   ] =
     useState("");
 
+
   const [
     injetoras,
     setInjetoras,
   ] =
     useState([]);
+
 
   const [
     dadosLoading,
@@ -99,11 +111,13 @@ function App() {
   ] =
     useState(false);
 
+
   const [
     dadosError,
     setDadosError,
   ] =
     useState("");
+
 
   const [
     telaAtiva,
@@ -118,103 +132,109 @@ function App() {
      SESSÃO
   ===================================================== */
 
-  useEffect(() => {
-    let mounted =
-      true;
+  useEffect(
+    () => {
+
+      let mounted =
+        true;
 
 
-    async function carregarSessao() {
-      try {
-        const {
-          data,
-          error,
-        } =
-          await supabase
-            .auth
-            .getSession();
+      async function carregarSessao() {
+
+        try {
+          const {
+            data,
+            error,
+          } =
+            await supabase
+              .auth
+              .getSession();
 
 
-        if (
+          if (error) {
+            throw error;
+          }
+
+
+          if (mounted) {
+            setSession(
+              data.session,
+            );
+          }
+
+        } catch (
           error
         ) {
-          throw error;
-        }
-
-
-        if (
-          mounted
-        ) {
-          setSession(
-            data.session,
+          console.error(
+            "Erro ao carregar sessão:",
+            error,
           );
-        }
-      } catch (
-        error
-      ) {
-        console.error(
-          "Erro ao carregar sessão:",
-          error,
-        );
-      } finally {
-        if (
-          mounted
-        ) {
-          setAuthLoading(
-            false,
-          );
-        }
-      }
-    }
 
-
-    carregarSessao();
-
-
-    const {
-      data:
-        authListener,
-    } =
-      supabase
-        .auth
-        .onAuthStateChange(
-          (
-            event,
-            novaSessao,
-          ) => {
-            setSession(
-              novaSessao,
-            );
-
+        } finally {
+          if (mounted) {
             setAuthLoading(
               false,
             );
+          }
+        }
+      }
 
 
-            if (
-              event ===
-              "SIGNED_OUT"
-            ) {
-              setInjetoras(
-                [],
+      carregarSessao();
+
+
+      const {
+        data:
+          authListener,
+      } =
+        supabase
+          .auth
+          .onAuthStateChange(
+            (
+              event,
+              novaSessao,
+            ) => {
+
+              setSession(
+                novaSessao,
               );
 
-              setTelaAtiva(
-                "injetoras",
+
+              setAuthLoading(
+                false,
               );
-            }
-          },
-        );
 
 
-    return () => {
-      mounted =
-        false;
+              if (
+                event ===
+                "SIGNED_OUT"
+              ) {
+                setInjetoras(
+                  [],
+                );
 
-      authListener
-        ?.subscription
-        ?.unsubscribe();
-    };
-  }, []);
+
+                setTelaAtiva(
+                  "injetoras",
+                );
+              }
+            },
+          );
+
+
+      return () => {
+
+        mounted =
+          false;
+
+
+        authListener
+          ?.subscription
+          ?.unsubscribe();
+      };
+    },
+    [],
+  );
 
 
   /* =====================================================
@@ -226,11 +246,14 @@ function App() {
       async (
         event,
       ) => {
+
         event.preventDefault();
+
 
         setLoginLoading(
           true,
         );
+
 
         setLoginError(
           "",
@@ -251,9 +274,7 @@ function App() {
               });
 
 
-          if (
-            error
-          ) {
+          if (error) {
             throw error;
           }
 
@@ -261,6 +282,7 @@ function App() {
           setPassword(
             "",
           );
+
         } catch (
           error
         ) {
@@ -269,9 +291,11 @@ function App() {
             error,
           );
 
+
           setLoginError(
             "Não foi possível entrar. Verifique o e-mail e a senha.",
           );
+
         } finally {
           setLoginLoading(
             false,
@@ -292,6 +316,7 @@ function App() {
   const handleLogout =
     useCallback(
       async () => {
+
         try {
           const {
             error,
@@ -301,11 +326,10 @@ function App() {
               .signOut();
 
 
-          if (
-            error
-          ) {
+          if (error) {
             throw error;
           }
+
         } catch (
           error
         ) {
@@ -326,6 +350,7 @@ function App() {
   const carregarInjetoras =
     useCallback(
       async () => {
+
         if (
           !session?.user
         ) {
@@ -336,6 +361,7 @@ function App() {
         setDadosLoading(
           true,
         );
+
 
         setDadosError(
           "",
@@ -368,17 +394,16 @@ function App() {
               );
 
 
-          if (
-            error
-          ) {
+          if (error) {
             throw error;
           }
 
 
           setInjetoras(
             data ||
-              [],
+            [],
           );
+
         } catch (
           error
         ) {
@@ -387,9 +412,11 @@ function App() {
             error,
           );
 
+
           setDadosError(
             "Não foi possível carregar as injetoras do banco.",
           );
+
         } finally {
           setDadosLoading(
             false,
@@ -402,16 +429,21 @@ function App() {
     );
 
 
-  useEffect(() => {
-    if (
-      session?.user
-    ) {
-      carregarInjetoras();
-    }
-  }, [
-    session,
-    carregarInjetoras,
-  ]);
+  useEffect(
+    () => {
+
+      if (
+        session?.user
+      ) {
+        carregarInjetoras();
+      }
+
+    },
+    [
+      session,
+      carregarInjetoras,
+    ],
+  );
 
 
   /* =====================================================
@@ -472,8 +504,7 @@ function App() {
               </h1>
 
               <p>
-                Planejamento inteligente
-                das 11 injetoras.
+                Planejamento inteligente das 11 injetoras.
               </p>
 
             </div>
@@ -498,14 +529,15 @@ function App() {
 
 
             <p className="login-subtitle">
-              Entre com seu e-mail
-              e senha cadastrados.
+              Entre com seu e-mail e senha cadastrados.
             </p>
 
 
             {loginError && (
               <div className="login-error">
+
                 {loginError}
+
               </div>
             )}
 
@@ -518,11 +550,10 @@ function App() {
 
               <div className="form-group">
 
-                <label
-                  htmlFor="email"
-                >
+                <label htmlFor="email">
                   E-mail
                 </label>
+
 
                 <input
                   id="email"
@@ -533,12 +564,13 @@ function App() {
                     email
                   }
 
-                  onChange={(
-                    event,
-                  ) =>
-                    setEmail(
-                      event.target.value,
-                    )
+                  onChange={
+                    (
+                      event,
+                    ) =>
+                      setEmail(
+                        event.target.value,
+                      )
                   }
 
                   placeholder="nome@empresa.com"
@@ -553,11 +585,10 @@ function App() {
 
               <div className="form-group">
 
-                <label
-                  htmlFor="password"
-                >
+                <label htmlFor="password">
                   Senha
                 </label>
+
 
                 <input
                   id="password"
@@ -568,12 +599,13 @@ function App() {
                     password
                   }
 
-                  onChange={(
-                    event,
-                  ) =>
-                    setPassword(
-                      event.target.value,
-                    )
+                  onChange={
+                    (
+                      event,
+                    ) =>
+                      setPassword(
+                        event.target.value,
+                      )
                   }
 
                   placeholder="••••••••"
@@ -595,18 +627,24 @@ function App() {
                   loginLoading
                 }
               >
+
                 {loginLoading
                   ? (
                     <>
+
                       <LoaderCircle
                         size={18}
                         className="app-spinner"
                       />
 
                       Entrando...
+
                     </>
                   )
-                  : "Entrar"}
+                  : (
+                    "Entrar"
+                  )}
+
               </button>
 
             </form>
@@ -665,6 +703,8 @@ function App() {
 
         <nav className="system-navigation">
 
+          {/* INJETORAS */}
+
           <button
             type="button"
 
@@ -682,6 +722,7 @@ function App() {
                 )
             }
           >
+
             <Factory
               size={18}
             />
@@ -689,8 +730,11 @@ function App() {
             <span>
               Injetoras
             </span>
+
           </button>
 
+
+          {/* PRODUTOS */}
 
           <button
             type="button"
@@ -709,6 +753,7 @@ function App() {
                 )
             }
           >
+
             <Package
               size={18}
             />
@@ -716,8 +761,11 @@ function App() {
             <span>
               Produtos
             </span>
+
           </button>
 
+
+          {/* PRODUTO × INJETORA */}
 
           <button
             type="button"
@@ -736,6 +784,7 @@ function App() {
                 )
             }
           >
+
             <Settings2
               size={18}
             />
@@ -743,8 +792,11 @@ function App() {
             <span>
               Produto × Injetora
             </span>
+
           </button>
 
+
+          {/* TURNOS */}
 
           <button
             type="button"
@@ -763,6 +815,7 @@ function App() {
                 )
             }
           >
+
             <Clock3
               size={18}
             />
@@ -770,8 +823,11 @@ function App() {
             <span>
               Turnos
             </span>
+
           </button>
 
+
+          {/* CALENDÁRIO */}
 
           <button
             type="button"
@@ -790,6 +846,7 @@ function App() {
                 )
             }
           >
+
             <CalendarDays
               size={18}
             />
@@ -797,8 +854,11 @@ function App() {
             <span>
               Calendário
             </span>
+
           </button>
 
+
+          {/* ESTOQUE */}
 
           <button
             type="button"
@@ -817,6 +877,7 @@ function App() {
                 )
             }
           >
+
             <Warehouse
               size={18}
             />
@@ -824,8 +885,11 @@ function App() {
             <span>
               Estoque
             </span>
+
           </button>
 
+
+          {/* PEDIDOS */}
 
           <button
             type="button"
@@ -844,6 +908,7 @@ function App() {
                 )
             }
           >
+
             <ShoppingCart
               size={18}
             />
@@ -851,8 +916,11 @@ function App() {
             <span>
               Pedidos
             </span>
+
           </button>
 
+
+          {/* NECESSIDADES */}
 
           <button
             type="button"
@@ -871,6 +939,7 @@ function App() {
                 )
             }
           >
+
             <ClipboardList
               size={18}
             />
@@ -878,8 +947,11 @@ function App() {
             <span>
               Necessidades
             </span>
+
           </button>
 
+
+          {/* PROGRAMAÇÃO */}
 
           <button
             type="button"
@@ -898,6 +970,7 @@ function App() {
                 )
             }
           >
+
             <Route
               size={18}
             />
@@ -905,6 +978,38 @@ function App() {
             <span>
               Programação
             </span>
+
+          </button>
+
+
+          {/* INTEGRAÇÃO OMIE */}
+
+          <button
+            type="button"
+
+            className={
+              telaAtiva ===
+              "integracao-omie"
+                ? "system-nav-button active"
+                : "system-nav-button"
+            }
+
+            onClick={
+              () =>
+                setTelaAtiva(
+                  "integracao-omie",
+                )
+            }
+          >
+
+            <CloudCog
+              size={18}
+            />
+
+            <span>
+              Integração Omie
+            </span>
+
           </button>
 
         </nav>
@@ -932,11 +1037,13 @@ function App() {
               handleLogout
             }
           >
+
             <LogOut
               size={17}
             />
 
             Sair
+
           </button>
 
         </div>
@@ -950,6 +1057,7 @@ function App() {
 
       {telaAtiva ===
         "injetoras" && (
+
         <main className="system-content">
 
           <section className="system-title">
@@ -963,15 +1071,14 @@ function App() {
             </h1>
 
             <p>
-              Máquinas disponíveis
-              para a programação
-              de produção.
+              Máquinas disponíveis para a programação de produção.
             </p>
 
           </section>
 
 
           {dadosLoading && (
+
             <div className="status-card">
 
               <LoaderCircle
@@ -986,86 +1093,93 @@ function App() {
 
 
           {dadosError && (
+
             <div className="status-card status-error">
+
               {dadosError}
+
             </div>
           )}
 
 
           {!dadosLoading &&
             !dadosError && (
-              <div className="machines-grid">
 
-                {injetoras.map(
-                  (
-                    injetora,
-                  ) => (
-                    <article
-                      key={
-                        injetora.id
-                      }
+            <div className="machines-grid">
 
-                      className="machine-card"
-                    >
+              {injetoras.map(
+                (
+                  injetora,
+                ) => (
 
-                      <div className="machine-card-top">
+                  <article
+                    key={
+                      injetora.id
+                    }
 
-                        <div className="machine-icon">
+                    className="machine-card"
+                  >
 
-                          <Factory
-                            size={22}
-                          />
+                    <div className="machine-card-top">
 
-                        </div>
+                      <div className="machine-icon">
 
-
-                        <span
-                          className={
-                            injetora.ativa
-                              ? "machine-status active"
-                              : "machine-status inactive"
-                          }
-                        >
-                          {
-                            injetora.ativa
-                              ? "Ativa"
-                              : "Inativa"
-                          }
-                        </span>
+                        <Factory
+                          size={22}
+                        />
 
                       </div>
 
 
-                      <span className="machine-code">
-                        {
-                          injetora.codigo
+                      <span
+                        className={
+                          injetora.ativa
+                            ? "machine-status active"
+                            : "machine-status inactive"
                         }
+                      >
+
+                        {
+                          injetora.ativa
+                            ? "Ativa"
+                            : "Inativa"
+                        }
+
                       </span>
 
+                    </div>
 
-                      <h2>
-                        {
-                          injetora.nome
-                        }
-                      </h2>
 
-                    </article>
-                  ),
-                )}
+                    <span className="machine-code">
 
-              </div>
-            )}
+                      {injetora.codigo}
+
+                    </span>
+
+
+                    <h2>
+                      {injetora.nome}
+                    </h2>
+
+                  </article>
+                ),
+              )}
+
+            </div>
+          )}
 
 
           {!dadosLoading &&
             !dadosError &&
             injetoras.length ===
               11 && (
-              <div className="success-message">
-                11 injetoras disponíveis
-                para programação.
-              </div>
-            )}
+
+            <div className="success-message">
+
+              11 injetoras disponíveis para programação.
+
+            </div>
+          )}
 
         </main>
       )}
@@ -1077,7 +1191,9 @@ function App() {
 
       {telaAtiva ===
         "produtos" && (
+
         <ProdutosPage />
+
       )}
 
 
@@ -1087,7 +1203,9 @@ function App() {
 
       {telaAtiva ===
         "produto-injetora" && (
+
         <ProdutoInjetoraPage />
+
       )}
 
 
@@ -1097,7 +1215,9 @@ function App() {
 
       {telaAtiva ===
         "turnos" && (
+
         <TurnosPage />
+
       )}
 
 
@@ -1107,7 +1227,9 @@ function App() {
 
       {telaAtiva ===
         "calendario" && (
+
         <CalendarioPage />
+
       )}
 
 
@@ -1117,7 +1239,9 @@ function App() {
 
       {telaAtiva ===
         "estoque" && (
+
         <EstoquePage />
+
       )}
 
 
@@ -1127,7 +1251,9 @@ function App() {
 
       {telaAtiva ===
         "pedidos" && (
+
         <PedidosPage />
+
       )}
 
 
@@ -1137,7 +1263,9 @@ function App() {
 
       {telaAtiva ===
         "necessidades" && (
+
         <NecessidadesPage />
+
       )}
 
 
@@ -1147,7 +1275,21 @@ function App() {
 
       {telaAtiva ===
         "programacao" && (
+
         <ProgramacaoPage />
+
+      )}
+
+
+      {/* =================================================
+          INTEGRAÇÃO OMIE
+      ================================================= */}
+
+      {telaAtiva ===
+        "integracao-omie" && (
+
+        <IntegracaoOmiePage />
+
       )}
 
     </div>

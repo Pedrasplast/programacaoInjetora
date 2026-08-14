@@ -8,10 +8,11 @@ import React, {
 import {
   AlertCircle,
   CheckCircle2,
+  Clock3,
+  Database,
   LoaderCircle,
   PackageSearch,
   RefreshCw,
-  Save,
   Search,
 } from "lucide-react";
 
@@ -21,6 +22,84 @@ import {
 
 import "./EstoquePage.css";
 
+
+/* =========================================================
+   FORMATAR NÚMERO
+========================================================= */
+
+function formatarNumero(
+  valor,
+  casas = 0,
+) {
+  return Number(
+    valor || 0,
+  ).toLocaleString(
+    "pt-BR",
+    {
+      minimumFractionDigits:
+        casas,
+
+      maximumFractionDigits:
+        casas,
+    },
+  );
+}
+
+
+/* =========================================================
+   FORMATAR DATA / HORA
+========================================================= */
+
+function formatarDataHora(
+  valor,
+) {
+  if (!valor) {
+    return "-";
+  }
+
+  const data =
+    new Date(
+      valor,
+    );
+
+  if (
+    Number.isNaN(
+      data.getTime(),
+    )
+  ) {
+    return "-";
+  }
+
+  return new Intl.DateTimeFormat(
+    "pt-BR",
+    {
+      day:
+        "2-digit",
+
+      month:
+        "2-digit",
+
+      year:
+        "numeric",
+
+      hour:
+        "2-digit",
+
+      minute:
+        "2-digit",
+
+      second:
+        "2-digit",
+    },
+  ).format(
+    data,
+  );
+}
+
+
+/* =========================================================
+   COMPONENTE
+========================================================= */
 
 function EstoquePage() {
   const [
@@ -48,26 +127,25 @@ function EstoquePage() {
     useState(true);
 
   const [
-    salvando,
-    setSalvando,
-  ] =
-    useState(false);
-
-  const [
     erro,
     setErro,
   ] =
     useState("");
 
   const [
-    mensagem,
-    setMensagem,
+    ultimaSincronizacao,
+    setUltimaSincronizacao,
   ] =
-    useState("");
+    useState(null);
 
 
   /* =====================================================
      CARREGAR PRODUTOS + ESTOQUE
+
+     Esta tela é somente leitura.
+
+     O estoque operacional vem do Omie e é gravado
+     automaticamente em estoque_produto.
   ===================================================== */
 
   const carregarDados =
@@ -81,14 +159,11 @@ function EstoquePage() {
           "",
         );
 
-        setMensagem(
-          "",
-        );
-
         try {
           const [
             resultadoProdutos,
             resultadoEstoque,
+            resultadoUltimaSync,
           ] =
             await Promise.all([
               supabase
@@ -99,10 +174,13 @@ function EstoquePage() {
                   `
                     id,
                     codigo,
+                    codigo_omie,
+                    omie_produto_id,
                     descricao,
                     unidade,
                     estoque_minimo,
-                    ativo
+                    ativo,
+                    configuracao_producao_pendente
                   `,
                 )
                 .eq(
@@ -127,10 +205,49 @@ function EstoquePage() {
                     quantidade_disponivel,
                     quantidade_reservada,
                     origem,
-                    sincronizado_em
+                    sincronizado_em,
+                    updated_at
                   `,
                 ),
+
+              supabase
+                .from(
+                  "integracao_execucoes",
+                )
+                .select(
+                  `
+                    finalizado_em
+                  `,
+                )
+                .eq(
+                  "integracao",
+                  "omie",
+                )
+                .eq(
+                  "tipo",
+                  "sincronizacao_completa",
+                )
+                .eq(
+                  "status",
+                  "concluido",
+                )
+                .not(
+                  "finalizado_em",
+                  "is",
+                  null,
+                )
+                .order(
+                  "finalizado_em",
+                  {
+                    ascending:
+                      false,
+                  },
+                )
+                .limit(
+                  1,
+                ),
             ]);
+
 
           if (
             resultadoProdutos.error
@@ -138,22 +255,34 @@ function EstoquePage() {
             throw resultadoProdutos.error;
           }
 
+
           if (
             resultadoEstoque.error
           ) {
             throw resultadoEstoque.error;
           }
 
+
+          if (
+            resultadoUltimaSync.error
+          ) {
+            throw resultadoUltimaSync.error;
+          }
+
+
           const listaProdutos =
             resultadoProdutos.data ||
             [];
+
 
           const listaEstoque =
             resultadoEstoque.data ||
             [];
 
+
           const mapaEstoque =
             {};
+
 
           listaEstoque.forEach(
             (
@@ -163,26 +292,33 @@ function EstoquePage() {
                 item.produto_id
               ] = {
                 quantidade_disponivel:
-                  item.quantidade_disponivel ??
-                  0,
+                  Number(
+                    item.quantidade_disponivel ??
+                    0,
+                  ),
 
                 quantidade_reservada:
-                  item.quantidade_reservada ??
-                  0,
+                  Number(
+                    item.quantidade_reservada ??
+                    0,
+                  ),
 
                 origem:
                   item.origem ||
-                  "manual",
+                  "omie",
 
                 sincronizado_em:
+                  item.updated_at ||
                   item.sincronizado_em ||
                   null,
               };
             },
           );
 
+
           const estadoEstoque =
             {};
+
 
           listaProdutos.forEach(
             (
@@ -193,23 +329,24 @@ function EstoquePage() {
                   produto.id
                 ];
 
+
               estadoEstoque[
                 produto.id
               ] = {
                 quantidade_disponivel:
                   existente
                     ?.quantidade_disponivel ??
-                  "",
+                  0,
 
                 quantidade_reservada:
                   existente
                     ?.quantidade_reservada ??
-                  "",
+                  0,
 
                 origem:
                   existente
                     ?.origem ||
-                  "manual",
+                  "omie",
 
                 sincronizado_em:
                   existente
@@ -219,13 +356,24 @@ function EstoquePage() {
             },
           );
 
+
           setProdutos(
             listaProdutos,
           );
 
+
           setEstoques(
             estadoEstoque,
           );
+
+
+          setUltimaSincronizacao(
+            resultadoUltimaSync
+              .data?.[0]
+              ?.finalizado_em ||
+            null,
+          );
+
         } catch (
           error
         ) {
@@ -235,8 +383,10 @@ function EstoquePage() {
           );
 
           setErro(
+            error?.message ||
             "Não foi possível carregar o estoque.",
           );
+
         } finally {
           setCarregando(
             false,
@@ -247,225 +397,14 @@ function EstoquePage() {
     );
 
 
-  useEffect(() => {
-    carregarDados();
-  }, [
-    carregarDados,
-  ]);
-
-
-  /* =====================================================
-     ALTERAR ESTOQUE
-  ===================================================== */
-
-  const alterarEstoque =
-    useCallback(
-      (
-        produtoId,
-        campo,
-        valor,
-      ) => {
-        setEstoques(
-          (
-            atuais,
-          ) => ({
-            ...atuais,
-
-            [produtoId]: {
-              ...(
-                atuais[
-                  produtoId
-                ] ||
-                {}
-              ),
-
-              [campo]:
-                valor,
-            },
-          }),
-        );
-
-        setErro(
-          "",
-        );
-
-        setMensagem(
-          "",
-        );
-      },
-      [],
-    );
-
-
-  /* =====================================================
-     SALVAR ESTOQUE
-  ===================================================== */
-
-  const salvarEstoque =
-    useCallback(
-      async () => {
-        setErro(
-          "",
-        );
-
-        setMensagem(
-          "",
-        );
-
-        const registros =
-          [];
-
-        for (
-          const produto
-          of produtos
-        ) {
-          const item =
-            estoques[
-              produto.id
-            ] ||
-            {};
-
-          const quantidadeDisponivel =
-            Number(
-              item.quantidade_disponivel ||
-              0,
-            );
-
-          const quantidadeReservada =
-            Number(
-              item.quantidade_reservada ||
-              0,
-            );
-
-
-          if (
-            !Number.isFinite(
-              quantidadeDisponivel,
-            )
-          ) {
-            setErro(
-              `Estoque disponível inválido para ${produto.codigo}.`,
-            );
-
-            return;
-          }
-
-
-          if (
-            !Number.isFinite(
-              quantidadeReservada,
-            )
-          ) {
-            setErro(
-              `Estoque reservado inválido para ${produto.codigo}.`,
-            );
-
-            return;
-          }
-
-
-          if (
-            quantidadeDisponivel <
-            0
-          ) {
-            setErro(
-              `O estoque disponível de ${produto.codigo} não pode ser negativo.`,
-            );
-
-            return;
-          }
-
-
-          if (
-            quantidadeReservada <
-            0
-          ) {
-            setErro(
-              `O estoque reservado de ${produto.codigo} não pode ser negativo.`,
-            );
-
-            return;
-          }
-
-
-          registros.push({
-            produto_id:
-              produto.id,
-
-            quantidade_disponivel:
-              quantidadeDisponivel,
-
-            quantidade_reservada:
-              quantidadeReservada,
-
-            origem:
-              "manual",
-
-            sincronizado_em:
-              new Date()
-                .toISOString(),
-          });
-        }
-
-
-        setSalvando(
-          true,
-        );
-
-
-        try {
-          const {
-            error,
-          } =
-            await supabase
-              .from(
-                "estoque_produto",
-              )
-              .upsert(
-                registros,
-                {
-                  onConflict:
-                    "produto_id",
-                },
-              );
-
-
-          if (
-            error
-          ) {
-            throw error;
-          }
-
-
-          setMensagem(
-            "Estoque salvo com sucesso.",
-          );
-
-
-          await carregarDados();
-        } catch (
-          error
-        ) {
-          console.error(
-            "Erro ao salvar estoque:",
-            error,
-          );
-
-          setErro(
-            "Não foi possível salvar o estoque.",
-          );
-        } finally {
-          setSalvando(
-            false,
-          );
-        }
-      },
-      [
-        produtos,
-        estoques,
-        carregarDados,
-      ],
-    );
+  useEffect(
+    () => {
+      carregarDados();
+    },
+    [
+      carregarDados,
+    ],
+  );
 
 
   /* =====================================================
@@ -480,19 +419,33 @@ function EstoquePage() {
             .trim()
             .toLowerCase();
 
+
         if (
           !termo
         ) {
           return produtos;
         }
 
+
         return produtos.filter(
           (
             produto,
           ) => {
             const texto =
-              `${produto.codigo} ${produto.descricao}`
+              [
+                produto.codigo,
+                produto.codigo_omie,
+                produto.descricao,
+                produto.unidade,
+              ]
+                .filter(
+                  Boolean,
+                )
+                .join(
+                  " ",
+                )
                 .toLowerCase();
+
 
             return texto.includes(
               termo,
@@ -520,8 +473,12 @@ function EstoquePage() {
         let semEstoque =
           0;
 
-        let estoqueTotal =
+        let saldoNegativo =
           0;
+
+        let configuracaoPendente =
+          0;
+
 
         produtos.forEach(
           (
@@ -533,11 +490,13 @@ function EstoquePage() {
               ] ||
               {};
 
+
             const disponivel =
               Number(
                 item.quantidade_disponivel ||
                 0,
               );
+
 
             const minimo =
               Number(
@@ -545,12 +504,18 @@ function EstoquePage() {
                 0,
               );
 
-            estoqueTotal +=
-              disponivel;
+
+            if (
+              disponivel <
+              0
+            ) {
+              saldoNegativo +=
+                1;
+            }
 
 
             if (
-              disponivel <=
+              disponivel ===
               0
             ) {
               semEstoque +=
@@ -565,6 +530,16 @@ function EstoquePage() {
               abaixoMinimo +=
                 1;
             }
+
+
+            if (
+              produto
+                .configuracao_producao_pendente ===
+              true
+            ) {
+              configuracaoPendente +=
+                1;
+            }
           },
         );
 
@@ -572,7 +547,8 @@ function EstoquePage() {
         return {
           abaixoMinimo,
           semEstoque,
-          estoqueTotal,
+          saldoNegativo,
+          configuracaoPendente,
         };
       },
       [
@@ -597,11 +573,13 @@ function EstoquePage() {
           ] ||
           {};
 
+
         const disponivel =
           Number(
             item.quantidade_disponivel ||
             0,
           );
+
 
         const minimo =
           Number(
@@ -611,7 +589,21 @@ function EstoquePage() {
 
 
         if (
-          disponivel <=
+          disponivel <
+          0
+        ) {
+          return {
+            texto:
+              "Saldo negativo",
+
+            classe:
+              "critico",
+          };
+        }
+
+
+        if (
+          disponivel ===
           0
         ) {
           return {
@@ -668,7 +660,7 @@ function EstoquePage() {
         />
 
         <span>
-          Carregando estoque...
+          Carregando estoque do Omie...
         </span>
 
       </div>
@@ -692,7 +684,7 @@ function EstoquePage() {
         <div>
 
           <span className="estoque-eyebrow">
-            Demanda e disponibilidade
+            Integração Omie
           </span>
 
           <h1>
@@ -700,11 +692,9 @@ function EstoquePage() {
           </h1>
 
           <p>
-            Informe temporariamente o
-            estoque disponível dos
-            produtos. Depois estes dados
-            serão sincronizados
-            automaticamente com o Omie.
+            O estoque físico e o reservado são
+            sincronizados automaticamente com o Omie.
+            Esta tela é somente para consulta.
           </p>
 
         </div>
@@ -716,12 +706,15 @@ function EstoquePage() {
           onClick={
             carregarDados
           }
+          disabled={
+            carregando
+          }
         >
           <RefreshCw
             size={17}
           />
 
-          Atualizar
+          Atualizar tela
         </button>
 
       </section>
@@ -746,7 +739,7 @@ function EstoquePage() {
           </strong>
 
           <small>
-            Produtos ativos
+            Produtos ativos sincronizados
           </small>
 
         </div>
@@ -784,7 +777,7 @@ function EstoquePage() {
           </strong>
 
           <small>
-            Quantidade igual a zero
+            Saldo físico igual a zero
           </small>
 
         </div>
@@ -793,25 +786,70 @@ function EstoquePage() {
         <div className="estoque-resumo-card">
 
           <span>
-            Estoque total
+            Saldo negativo
           </span>
 
           <strong>
             {
-              resumo.estoqueTotal
-                .toLocaleString(
-                  "pt-BR",
-                )
+              resumo.saldoNegativo
             }
           </strong>
 
           <small>
-            Soma das quantidades
+            Saldo físico abaixo de zero
           </small>
 
         </div>
 
       </section>
+
+
+      {/* =================================================
+          INFORMAÇÃO DA SINCRONIZAÇÃO
+      ================================================= */}
+
+      <div className="estoque-alert estoque-alert-success">
+
+        <Database
+          size={18}
+        />
+
+        <div>
+          <strong>
+            Estoque controlado pelo Omie
+          </strong>
+
+          <span>
+            Não é necessário informar ou salvar estoque manualmente.
+            A sincronização automática atualiza os saldos utilizados
+            pela Programação.
+          </span>
+        </div>
+
+      </div>
+
+
+      <div className="estoque-alert estoque-alert-success">
+
+        <Clock3
+          size={18}
+        />
+
+        <div>
+          <strong>
+            Última sincronização completa
+          </strong>
+
+          <span>
+            {
+              formatarDataHora(
+                ultimaSincronizacao,
+              )
+            }
+          </span>
+        </div>
+
+      </div>
 
 
       {/* =================================================
@@ -827,21 +865,6 @@ function EstoquePage() {
 
           <span>
             {erro}
-          </span>
-
-        </div>
-      )}
-
-
-      {mensagem && (
-        <div className="estoque-alert estoque-alert-success">
-
-          <CheckCircle2
-            size={18}
-          />
-
-          <span>
-            {mensagem}
           </span>
 
         </div>
@@ -914,8 +937,9 @@ function EstoquePage() {
             </strong>
 
             <span>
-              Cadastre produtos antes de
-              informar o estoque.
+              Os produtos aparecerão automaticamente
+              após a sincronização dos pedidos e estoques
+              do Omie.
             </span>
 
           </div>
@@ -937,7 +961,7 @@ function EstoquePage() {
                   </th>
 
                   <th>
-                    Estoque disponível
+                    Estoque físico
                   </th>
 
                   <th>
@@ -968,6 +992,7 @@ function EstoquePage() {
                         produto.id
                       ] ||
                       {};
+
 
                     const situacao =
                       obterSituacao(
@@ -1007,74 +1032,36 @@ function EstoquePage() {
 
 
                         <td>
-
-                          <input
-                            className="estoque-quantity-input"
-
-                            type="number"
-
-                            min="0"
-
-                            step="0.001"
-
-                            value={
-                              item.quantidade_disponivel ??
-                              ""
-                            }
-
-                            onChange={(
-                              event,
-                            ) =>
-                              alterarEstoque(
-                                produto.id,
-                                "quantidade_disponivel",
-                                event.target.value,
+                          <strong>
+                            {
+                              formatarNumero(
+                                item.quantidade_disponivel,
+                                3,
                               )
                             }
-                          />
-
+                          </strong>
                         </td>
 
 
                         <td>
-
-                          <input
-                            className="estoque-quantity-input"
-
-                            type="number"
-
-                            min="0"
-
-                            step="0.001"
-
-                            value={
-                              item.quantidade_reservada ??
-                              ""
-                            }
-
-                            onChange={(
-                              event,
-                            ) =>
-                              alterarEstoque(
-                                produto.id,
-                                "quantidade_reservada",
-                                event.target.value,
-                              )
-                            }
-                          />
-
+                          {
+                            formatarNumero(
+                              item.quantidade_reservada,
+                              3,
+                            )
+                          }
                         </td>
 
 
                         <td>
 
                           <strong>
-                            {Number(
-                              produto.estoque_minimo ||
-                                0,
-                            ).toLocaleString(
-                              "pt-BR",
-                            )}
+                            {
+                              formatarNumero(
+                                produto.estoque_minimo,
+                                3,
+                              )
+                            }
                           </strong>
 
                         </td>
@@ -1108,61 +1095,7 @@ function EstoquePage() {
 
       </section>
 
-
-      {/* =================================================
-          SALVAR
-      ================================================= */}
-
-      <section className="estoque-footer">
-
-        <div>
-
-          <strong>
-            Estoque manual
-          </strong>
-
-          <span>
-            Estes dados serão
-            substituídos pela integração
-            com o Omie posteriormente.
-          </span>
-
-        </div>
-
-
-        <button
-          type="button"
-
-          className="estoque-save"
-
-          disabled={
-            salvando
-          }
-
-          onClick={
-            salvarEstoque
-          }
-        >
-          {salvando
-            ? (
-              <LoaderCircle
-                size={18}
-                className="estoque-spinner"
-              />
-            )
-            : (
-              <Save
-                size={18}
-              />
-            )}
-
-
-          {salvando
-            ? "Salvando..."
-            : "Salvar estoque"}
-        </button>
-
-      </section>
+   
 
     </div>
   );

@@ -1,0 +1,350 @@
+/* =========================================================
+   PÁGINA
+========================================================= */
+
+.integracao-omie-page {
+  width: calc(100% - 40px);
+  max-width: 1450px;
+
+  margin: 0 auto;
+  padding: 20px 0 40px;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   CABEÇALHO
+========================================================= */
+
+.integracao-omie-page-header {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  margin-bottom: 16px;
+  padding: 16px 18px;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+
+  box-sizing: border-box;
+}
+
+
+.integracao-omie-page-header-icon {
+  width: 46px;
+  height: 46px;
+
+  flex: 0 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #2563eb;
+  background: #eff6ff;
+
+  border-radius: 10px;
+}
+
+
+.integracao-omie-page-header > div:last-child {
+  min-width: 0;
+}
+
+
+.integracao-omie-page-kicker {
+  display: block;
+
+  color: #2563eb;
+
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+
+.integracao-omie-page-header h1 {
+  margin: 2px 0 0;
+
+  color: #0f172a;
+
+  font-size: 1rem;
+}
+
+
+.integracao-omie-page-header p {
+  margin: 4px 0 0;
+
+  color: #94a3b8;
+
+  font-size: 0.59rem;
+}
+
+
+/* =========================================================
+   FLUXO
+========================================================= */
+
+.integracao-omie-fluxo {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    28px
+    minmax(0, 1fr)
+    28px
+    minmax(0, 1fr);
+
+  align-items: stretch;
+
+  gap: 8px;
+
+  margin-bottom: 20px;
+}
+
+
+.integracao-omie-fluxo-item {
+  min-width: 0;
+
+  display: flex;
+  align-items: flex-start;
+
+  gap: 9px;
+
+  padding: 12px;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+
+  box-sizing: border-box;
+}
+
+
+.integracao-omie-fluxo-icon {
+  width: 34px;
+  height: 34px;
+
+  flex: 0 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 8px;
+}
+
+
+.integracao-omie-fluxo-icon.produto {
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+
+.integracao-omie-fluxo-icon.estoque {
+  color: #059669;
+  background: #ecfdf5;
+}
+
+
+.integracao-omie-fluxo-icon.pedido {
+  color: #d97706;
+  background: #fffbeb;
+}
+
+
+.integracao-omie-fluxo-item > div:last-child {
+  min-width: 0;
+}
+
+
+.integracao-omie-fluxo-item span {
+  display: block;
+
+  color: #94a3b8;
+
+  font-size: 0.48rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+
+.integracao-omie-fluxo-item strong {
+  display: block;
+
+  margin-top: 2px;
+
+  color: #334155;
+
+  font-size: 0.64rem;
+}
+
+
+.integracao-omie-fluxo-item p {
+  margin: 3px 0 0;
+
+  color: #94a3b8;
+
+  font-size: 0.53rem;
+  line-height: 1.45;
+}
+
+
+.integracao-omie-fluxo-seta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #cbd5e1;
+
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   SEÇÕES
+========================================================= */
+
+.integracao-omie-secao {
+  width: 100%;
+
+  margin-bottom: 22px;
+
+  box-sizing: border-box;
+}
+
+
+.integracao-omie-secao-titulo {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  margin-bottom: 8px;
+}
+
+
+.integracao-omie-secao-titulo > span {
+  width: 29px;
+  height: 29px;
+
+  flex: 0 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #475569;
+  background: #f1f5f9;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+
+  font-size: 0.56rem;
+  font-weight: 800;
+}
+
+
+.integracao-omie-secao-titulo h2 {
+  margin: 0;
+
+  color: #334155;
+
+  font-size: 0.72rem;
+}
+
+
+.integracao-omie-secao-titulo p {
+  margin: 2px 0 0;
+
+  color: #94a3b8;
+
+  font-size: 0.53rem;
+}
+
+
+/* =========================================================
+   CARDS INTERNOS
+========================================================= */
+
+.integracao-omie-secao .importar-omie,
+.integracao-omie-secao .sync-estoque-omie,
+.integracao-omie-secao .sync-pedidos-omie {
+  width: 100%;
+
+  margin-bottom: 0;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   TELAS GRANDES
+========================================================= */
+
+@media (min-width: 1600px) {
+  .integracao-omie-page {
+    max-width: 1500px;
+  }
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+  .integracao-omie-page {
+    width: calc(100% - 28px);
+  }
+
+
+  .integracao-omie-fluxo {
+    grid-template-columns: 1fr;
+  }
+
+
+  .integracao-omie-fluxo-seta {
+    height: 18px;
+
+    transform: rotate(90deg);
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 600px) {
+  .integracao-omie-page {
+    width: calc(100% - 20px);
+
+    padding-top: 12px;
+  }
+
+
+  .integracao-omie-page-header {
+    align-items: flex-start;
+
+    padding: 13px;
+  }
+
+
+  .integracao-omie-page-header-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+
+  .integracao-omie-fluxo-item {
+    padding: 10px;
+  }
+}

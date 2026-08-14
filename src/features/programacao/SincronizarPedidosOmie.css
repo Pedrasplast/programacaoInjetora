@@ -1,0 +1,430 @@
+.sync-pedidos-omie {
+  width: 100%;
+
+  margin-bottom: 16px;
+
+  overflow: hidden;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+
+/* =========================================================
+   CABEÇALHO
+========================================================= */
+
+.sync-pedidos-omie-header {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 13px 14px;
+
+  background: #f8fafc;
+
+  border-bottom: 1px solid #e2e8f0;
+}
+
+
+.sync-pedidos-omie-icon {
+  width: 40px;
+  height: 40px;
+
+  flex: 0 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #d97706;
+  background: #fffbeb;
+
+  border-radius: 9px;
+}
+
+
+.sync-pedidos-omie-titulo {
+  min-width: 0;
+  flex: 1;
+}
+
+
+.sync-pedidos-omie-titulo > span {
+  display: block;
+
+  color: #d97706;
+
+  font-size: 0.54rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+
+.sync-pedidos-omie-titulo h2 {
+  margin: 2px 0 0;
+
+  color: #0f172a;
+
+  font-size: 0.88rem;
+}
+
+
+.sync-pedidos-omie-titulo p {
+  margin: 3px 0 0;
+
+  color: #94a3b8;
+
+  font-size: 0.57rem;
+}
+
+
+.sync-pedidos-omie-header button {
+  min-height: 36px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  padding: 0 14px;
+
+  color: #ffffff;
+  background: #d97706;
+
+  border: none;
+  border-radius: 7px;
+
+  cursor: pointer;
+
+  font-size: 0.61rem;
+  font-weight: 700;
+}
+
+
+.sync-pedidos-omie-header button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   ALERTAS
+========================================================= */
+
+.sync-pedidos-alerta {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 8px;
+
+  margin: 12px;
+  padding: 10px;
+
+  border-radius: 8px;
+}
+
+
+.sync-pedidos-alerta > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 2px;
+}
+
+
+.sync-pedidos-alerta strong {
+  font-size: 0.62rem;
+}
+
+
+.sync-pedidos-alerta span {
+  font-size: 0.55rem;
+}
+
+
+.sync-pedidos-erro {
+  color: #b91c1c;
+  background: #fef2f2;
+
+  border: 1px solid #fecaca;
+}
+
+
+.sync-pedidos-sucesso {
+  color: #15803d;
+  background: #f0fdf4;
+
+  border: 1px solid #bbf7d0;
+}
+
+
+/* =========================================================
+   RESUMO
+========================================================= */
+
+.sync-pedidos-resumo {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      6,
+      minmax(0, 1fr)
+    );
+
+  margin: 12px;
+
+  overflow: hidden;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+
+.sync-pedidos-resumo > div {
+  padding: 9px;
+
+  border-right: 1px solid #e2e8f0;
+}
+
+
+.sync-pedidos-resumo > div:last-child {
+  border-right: none;
+}
+
+
+.sync-pedidos-resumo span {
+  display: block;
+
+  color: #94a3b8;
+
+  font-size: 0.49rem;
+}
+
+
+.sync-pedidos-resumo strong {
+  display: block;
+
+  margin-top: 3px;
+
+  color: #0f172a;
+
+  font-size: 0.68rem;
+}
+
+
+/* =========================================================
+   LISTA
+========================================================= */
+
+.sync-pedidos-lista {
+  margin: 12px;
+
+  overflow: hidden;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+
+.sync-pedidos-lista-header,
+.sync-pedidos-item {
+  display: grid;
+
+  grid-template-columns:
+    80px
+    minmax(0, 1fr)
+    100px
+    110px
+    120px;
+
+  gap: 10px;
+
+  align-items: center;
+
+  padding: 8px 10px;
+}
+
+
+.sync-pedidos-lista-header {
+  color: #64748b;
+  background: #f8fafc;
+
+  border-bottom: 1px solid #e2e8f0;
+
+  font-size: 0.5rem;
+  font-weight: 700;
+}
+
+
+.sync-pedidos-item {
+  border-bottom: 1px solid #edf2f7;
+
+  font-size: 0.56rem;
+}
+
+
+.sync-pedidos-item:last-child {
+  border-bottom: none;
+}
+
+
+.sync-pedidos-item > span {
+  overflow: hidden;
+
+  color: #64748b;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+.sync-pedidos-item > strong {
+  color: #334155;
+}
+
+
+/* =========================================================
+   RODAPÉ
+========================================================= */
+
+.sync-pedidos-rodape {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  margin: 12px;
+
+  color: #94a3b8;
+
+  font-size: 0.52rem;
+}
+
+
+.sync-pedidos-rodape strong {
+  color: #64748b;
+}
+
+
+/* =========================================================
+   RESPOSTA TÉCNICA
+========================================================= */
+
+.sync-pedidos-tecnico {
+  margin: 12px;
+
+  padding: 9px 10px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+}
+
+
+.sync-pedidos-tecnico summary {
+  color: #64748b;
+
+  cursor: pointer;
+
+  font-size: 0.54rem;
+  font-weight: 700;
+}
+
+
+.sync-pedidos-tecnico pre {
+  max-height: 300px;
+
+  margin: 8px 0 0;
+  padding: 10px;
+
+  overflow: auto;
+
+  color: #e2e8f0;
+  background: #0f172a;
+
+  border-radius: 6px;
+
+  font-size: 0.53rem;
+}
+
+
+/* =========================================================
+   SPINNER
+========================================================= */
+
+.sync-pedidos-spinner {
+  animation:
+    sync-pedidos-girar
+    0.85s
+    linear
+    infinite;
+}
+
+
+@keyframes sync-pedidos-girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVO
+========================================================= */
+
+@media (
+  max-width: 950px
+) {
+  .sync-pedidos-resumo {
+    grid-template-columns:
+      repeat(
+        3,
+        minmax(0, 1fr)
+      );
+  }
+}
+
+
+@media (
+  max-width: 750px
+) {
+  .sync-pedidos-omie-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+
+  .sync-pedidos-omie-header button {
+    width: 100%;
+  }
+
+
+  .sync-pedidos-lista-header {
+    display: none;
+  }
+
+
+  .sync-pedidos-item {
+    grid-template-columns:
+      1fr;
+  }
+}
+
+
+@media (
+  max-width: 550px
+) {
+  .sync-pedidos-resumo {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+}

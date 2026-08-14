@@ -10,11 +10,9 @@ import {
   CheckCircle2,
   Edit3,
   Package,
-  Plus,
   RefreshCw,
   Save,
   Search,
-  Trash2,
   X,
 } from "lucide-react";
 
@@ -26,13 +24,8 @@ import "./ProdutosPage.css";
 
 
 const FORMULARIO_INICIAL = {
-  codigo: "",
-  codigo_omie: "",
-  descricao: "",
-  unidade: "UN",
   estoque_minimo: "",
   lote_minimo: "",
-  ativo: true,
 };
 
 
@@ -50,8 +43,8 @@ function ProdutosPage() {
   );
 
   const [
-    produtoEditandoId,
-    setProdutoEditandoId,
+    produtoEditando,
+    setProdutoEditando,
   ] = useState(null);
 
   const [
@@ -82,6 +75,12 @@ function ProdutosPage() {
 
   /* =====================================================
      CARREGAR PRODUTOS
+
+     Os produtos são criados/vinculados automaticamente
+     pela integração com o Omie.
+
+     Nesta tela editamos somente parâmetros internos
+     do planejamento.
   ===================================================== */
 
   const carregarProdutos =
@@ -109,11 +108,13 @@ function ProdutosPage() {
                   id,
                   codigo,
                   codigo_omie,
+                  omie_produto_id,
                   descricao,
                   unidade,
                   estoque_minimo,
                   lote_minimo,
                   ativo,
+                  configuracao_producao_pendente,
                   created_at,
                   updated_at
                 `,
@@ -121,7 +122,8 @@ function ProdutosPage() {
               .order(
                 "codigo",
                 {
-                  ascending: true,
+                  ascending:
+                    true,
                 },
               );
 
@@ -172,8 +174,6 @@ function ProdutosPage() {
         const {
           name,
           value,
-          type,
-          checked,
         } =
           event.target;
 
@@ -184,10 +184,7 @@ function ProdutosPage() {
             ...atual,
 
             [name]:
-              type ===
-              "checkbox"
-                ? checked
-                : value,
+              value,
           }),
         );
       },
@@ -196,25 +193,21 @@ function ProdutosPage() {
 
 
   /* =====================================================
-     LIMPAR FORMULÁRIO
+     CANCELAR EDIÇÃO
   ===================================================== */
 
-  const limparFormulario =
+  const cancelarEdicao =
     useCallback(
       () => {
         setFormulario(
           FORMULARIO_INICIAL,
         );
 
-        setProdutoEditandoId(
+        setProdutoEditando(
           null,
         );
 
         setErro(
-          "",
-        );
-
-        setMensagem(
           "",
         );
       },
@@ -223,224 +216,10 @@ function ProdutosPage() {
 
 
   /* =====================================================
-     SALVAR PRODUTO
-  ===================================================== */
+     EDITAR PARÂMETROS
 
-  const handleSalvar =
-    useCallback(
-      async (
-        event,
-      ) => {
-        event.preventDefault();
-
-        setErro(
-          "",
-        );
-
-        setMensagem(
-          "",
-        );
-
-
-        const codigo =
-          formulario.codigo
-            .trim();
-
-        const descricao =
-          formulario.descricao
-            .trim();
-
-
-        if (
-          !codigo
-        ) {
-          setErro(
-            "Informe o código do produto.",
-          );
-
-          return;
-        }
-
-
-        if (
-          !descricao
-        ) {
-          setErro(
-            "Informe a descrição do produto.",
-          );
-
-          return;
-        }
-
-
-        const estoqueMinimo =
-          Number(
-            formulario
-              .estoque_minimo ||
-              0,
-          );
-
-        const loteMinimo =
-          Number(
-            formulario
-              .lote_minimo ||
-              0,
-          );
-
-
-        if (
-          estoqueMinimo <
-          0
-        ) {
-          setErro(
-            "O estoque mínimo não pode ser negativo.",
-          );
-
-          return;
-        }
-
-
-        if (
-          loteMinimo <
-          0
-        ) {
-          setErro(
-            "O lote mínimo não pode ser negativo.",
-          );
-
-          return;
-        }
-
-
-        setSalvando(
-          true,
-        );
-
-
-        try {
-          const dadosProduto = {
-            codigo,
-
-            codigo_omie:
-              formulario
-                .codigo_omie
-                .trim() ||
-              null,
-
-            descricao,
-
-            unidade:
-              formulario
-                .unidade
-                .trim()
-                .toUpperCase() ||
-              "UN",
-
-            estoque_minimo:
-              estoqueMinimo,
-
-            lote_minimo:
-              loteMinimo,
-
-            ativo:
-              formulario
-                .ativo,
-          };
-
-
-          if (
-            produtoEditandoId
-          ) {
-            const {
-              error,
-            } =
-              await supabase
-                .from(
-                  "produtos",
-                )
-                .update(
-                  dadosProduto,
-                )
-                .eq(
-                  "id",
-                  produtoEditandoId,
-                );
-
-            if (error) {
-              throw error;
-            }
-
-            setMensagem(
-              "Produto atualizado com sucesso.",
-            );
-          } else {
-            const {
-              error,
-            } =
-              await supabase
-                .from(
-                  "produtos",
-                )
-                .insert(
-                  dadosProduto,
-                );
-
-            if (error) {
-              throw error;
-            }
-
-            setMensagem(
-              "Produto cadastrado com sucesso.",
-            );
-          }
-
-
-          setFormulario(
-            FORMULARIO_INICIAL,
-          );
-
-          setProdutoEditandoId(
-            null,
-          );
-
-          await carregarProdutos();
-        } catch (
-          error
-        ) {
-          console.error(
-            "Erro ao salvar produto:",
-            error,
-          );
-
-
-          if (
-            error?.code ===
-            "23505"
-          ) {
-            setErro(
-              "Já existe um produto com este código ou código Omie.",
-            );
-          } else {
-            setErro(
-              "Não foi possível salvar o produto.",
-            );
-          }
-        } finally {
-          setSalvando(
-            false,
-          );
-        }
-      },
-      [
-        formulario,
-        produtoEditandoId,
-        carregarProdutos,
-      ],
-    );
-
-
-  /* =====================================================
-     EDITAR
+     Código, descrição, unidade e vínculo Omie NÃO são
+     alterados manualmente nesta tela.
   ===================================================== */
 
   const editarProduto =
@@ -448,27 +227,11 @@ function ProdutosPage() {
       (
         produto,
       ) => {
-        setProdutoEditandoId(
-          produto.id,
+        setProdutoEditando(
+          produto,
         );
 
         setFormulario({
-          codigo:
-            produto.codigo ||
-            "",
-
-          codigo_omie:
-            produto.codigo_omie ||
-            "",
-
-          descricao:
-            produto.descricao ||
-            "",
-
-          unidade:
-            produto.unidade ||
-            "UN",
-
           estoque_minimo:
             produto.estoque_minimo ??
             "",
@@ -476,10 +239,6 @@ function ProdutosPage() {
           lote_minimo:
             produto.lote_minimo ??
             "",
-
-          ativo:
-            produto.ativo ??
-            true,
         });
 
         setMensagem(
@@ -501,26 +260,21 @@ function ProdutosPage() {
 
 
   /* =====================================================
-     EXCLUIR
+     SALVAR PARÂMETROS INTERNOS
   ===================================================== */
 
-  const excluirProduto =
+  const handleSalvar =
     useCallback(
       async (
-        produto,
+        event,
       ) => {
-        const confirmar =
-          window.confirm(
-            `Deseja realmente excluir o produto ${produto.codigo} - ${produto.descricao}?`,
-          );
-
+        event.preventDefault();
 
         if (
-          !confirmar
+          !produtoEditando?.id
         ) {
           return;
         }
-
 
         setErro(
           "",
@@ -528,6 +282,56 @@ function ProdutosPage() {
 
         setMensagem(
           "",
+        );
+
+
+        const estoqueMinimo =
+          Number(
+            formulario
+              .estoque_minimo ||
+              0,
+          );
+
+        const loteMinimo =
+          Number(
+            formulario
+              .lote_minimo ||
+              0,
+          );
+
+
+        if (
+          !Number.isFinite(
+            estoqueMinimo,
+          ) ||
+          estoqueMinimo <
+            0
+        ) {
+          setErro(
+            "O estoque mínimo deve ser um número maior ou igual a zero.",
+          );
+
+          return;
+        }
+
+
+        if (
+          !Number.isFinite(
+            loteMinimo,
+          ) ||
+          loteMinimo <
+            0
+        ) {
+          setErro(
+            "O lote mínimo deve ser um número maior ou igual a zero.",
+          );
+
+          return;
+        }
+
+
+        setSalvando(
+          true,
         );
 
 
@@ -539,35 +343,62 @@ function ProdutosPage() {
               .from(
                 "produtos",
               )
-              .delete()
+              .update({
+                estoque_minimo:
+                  estoqueMinimo,
+
+                lote_minimo:
+                  loteMinimo,
+
+                updated_at:
+                  new Date()
+                    .toISOString(),
+              })
               .eq(
                 "id",
-                produto.id,
+                produtoEditando.id,
               );
 
           if (error) {
             throw error;
           }
 
+
           setMensagem(
-            "Produto excluído com sucesso.",
+            `Parâmetros do produto ${produtoEditando.codigo} atualizados com sucesso.`,
+          );
+
+          setFormulario(
+            FORMULARIO_INICIAL,
+          );
+
+          setProdutoEditando(
+            null,
           );
 
           await carregarProdutos();
+
         } catch (
           error
         ) {
           console.error(
-            "Erro ao excluir produto:",
+            "Erro ao atualizar parâmetros do produto:",
             error,
           );
 
           setErro(
-            "Não foi possível excluir o produto. Ele pode estar sendo utilizado em outra parte do sistema.",
+            "Não foi possível atualizar os parâmetros do produto.",
+          );
+
+        } finally {
+          setSalvando(
+            false,
           );
         }
       },
       [
+        formulario,
+        produtoEditando,
         carregarProdutos,
       ],
     );
@@ -600,6 +431,7 @@ function ProdutosPage() {
             const texto = [
               produto.codigo,
               produto.codigo_omie,
+              produto.omie_produto_id,
               produto.descricao,
               produto.unidade,
             ]
@@ -629,14 +461,16 @@ function ProdutosPage() {
      INDICADORES
   ===================================================== */
 
-  const totalAtivos =
+  const totalPendentes =
     useMemo(
       () =>
         produtos.filter(
           (
             produto,
           ) =>
-            produto.ativo,
+            produto
+              .configuracao_producao_pendente ===
+            true,
         ).length,
       [
         produtos,
@@ -644,9 +478,9 @@ function ProdutosPage() {
     );
 
 
-  const totalInativos =
+  const totalConfigurados =
     produtos.length -
-    totalAtivos;
+    totalPendentes;
 
 
   /* =====================================================
@@ -664,17 +498,18 @@ function ProdutosPage() {
 
         <div>
           <span className="produtos-eyebrow">
-            Parâmetros de produção
+            Integração Omie
           </span>
 
           <h1>
-            Cadastro de Produtos
+            Produtos
           </h1>
 
           <p>
-            Cadastre os produtos que
-            poderão ser utilizados na
-            programação das injetoras.
+            Os produtos são cadastrados automaticamente
+            a partir dos pedidos abertos do Omie.
+            Nesta tela você mantém somente os parâmetros
+            internos utilizados no planejamento.
           </p>
         </div>
 
@@ -707,7 +542,7 @@ function ProdutosPage() {
 
         <div className="produto-resumo-card">
           <span>
-            Produtos cadastrados
+            Produtos sincronizados
           </span>
 
           <strong>
@@ -720,12 +555,12 @@ function ProdutosPage() {
 
         <div className="produto-resumo-card">
           <span>
-            Produtos ativos
+            Configuração pendente
           </span>
 
           <strong>
             {
-              totalAtivos
+              totalPendentes
             }
           </strong>
         </div>
@@ -733,12 +568,12 @@ function ProdutosPage() {
 
         <div className="produto-resumo-card">
           <span>
-            Produtos inativos
+            Configurados
           </span>
 
           <strong>
             {
-              totalInativos
+              totalConfigurados
             }
           </strong>
         </div>
@@ -747,311 +582,242 @@ function ProdutosPage() {
 
 
       {/* =================================================
-          FORMULÁRIO
+          AVISO DE ORIGEM
       ================================================= */}
 
-      <section className="produto-form-card">
+      <div className="produto-alert produto-alert-success">
 
-        <div className="produto-form-header">
+        <CheckCircle2
+          size={18}
+        />
 
-          <div className="produto-form-icon">
-            {
-              produtoEditandoId
-                ? (
-                  <Edit3
-                    size={22}
-                  />
-                )
-                : (
-                  <Plus
-                    size={22}
-                  />
-                )
-            }
-          </div>
+        <span>
+          Código, descrição, unidade e vínculo com o Omie
+          são controlados automaticamente pela integração.
+          Não é necessário cadastrar produtos manualmente.
+        </span>
+
+      </div>
 
 
-          <div>
-            <h2>
-              {
-                produtoEditandoId
-                  ? "Editar produto"
-                  : "Novo produto"
-              }
-            </h2>
+      {/* =================================================
+          ERRO / MENSAGEM
+      ================================================= */}
 
-            <p>
-              Informe os dados básicos
-              utilizados no planejamento
-              de produção.
-            </p>
-          </div>
+      {erro && (
+        <div className="produto-alert produto-alert-error">
+
+          <AlertCircle
+            size={18}
+          />
+
+          <span>
+            {erro}
+          </span>
 
         </div>
+      )}
 
 
-        {erro && (
-          <div className="produto-alert produto-alert-error">
+      {mensagem && (
+        <div className="produto-alert produto-alert-success">
 
-            <AlertCircle
-              size={18}
-            />
+          <CheckCircle2
+            size={18}
+          />
 
-            <span>
-              {erro}
-            </span>
+          <span>
+            {mensagem}
+          </span>
+
+        </div>
+      )}
+
+
+      {/* =================================================
+          EDIÇÃO DE PARÂMETROS
+
+          Só aparece quando o usuário clicar em editar.
+      ================================================= */}
+
+      {produtoEditando && (
+        <section className="produto-form-card">
+
+          <div className="produto-form-header">
+
+            <div className="produto-form-icon">
+              <Edit3
+                size={22}
+              />
+            </div>
+
+
+            <div>
+              <h2>
+                Parâmetros do produto
+              </h2>
+
+              <p>
+                {produtoEditando.codigo}
+                {" - "}
+                {produtoEditando.descricao}
+              </p>
+            </div>
 
           </div>
-        )}
 
 
-        {mensagem && (
-          <div className="produto-alert produto-alert-success">
+          <form
+            className="produto-form"
+            onSubmit={
+              handleSalvar
+            }
+          >
 
-            <CheckCircle2
-              size={18}
-            />
+            <div className="produto-form-grid">
 
-            <span>
-              {mensagem}
-            </span>
-
-          </div>
-        )}
-
-
-        <form
-          className="produto-form"
-          onSubmit={
-            handleSalvar
-          }
-        >
-
-          <div className="produto-form-grid">
-
-            <div className="produto-field">
-              <label
-                htmlFor="codigo"
-              >
-                Código do produto *
-              </label>
-
-              <input
-                id="codigo"
-                name="codigo"
-                type="text"
-                value={
-                  formulario.codigo
-                }
-                onChange={
-                  handleChange
-                }
-                placeholder="Ex.: 8456"
-                autoComplete="off"
-              />
-            </div>
-
-
-            <div className="produto-field">
-              <label
-                htmlFor="codigo_omie"
-              >
-                Código Omie
-              </label>
-
-              <input
-                id="codigo_omie"
-                name="codigo_omie"
-                type="text"
-                value={
-                  formulario.codigo_omie
-                }
-                onChange={
-                  handleChange
-                }
-                placeholder="Integração futura"
-                autoComplete="off"
-              />
-            </div>
-
-
-            <div className="produto-field produto-field-description">
-              <label
-                htmlFor="descricao"
-              >
-                Descrição *
-              </label>
-
-              <input
-                id="descricao"
-                name="descricao"
-                type="text"
-                value={
-                  formulario.descricao
-                }
-                onChange={
-                  handleChange
-                }
-                placeholder="Descrição completa do produto"
-                autoComplete="off"
-              />
-            </div>
-
-
-            <div className="produto-field">
-              <label
-                htmlFor="unidade"
-              >
-                Unidade
-              </label>
-
-              <select
-                id="unidade"
-                name="unidade"
-                value={
-                  formulario.unidade
-                }
-                onChange={
-                  handleChange
-                }
-              >
-                <option value="UN">
-                  UN
-                </option>
-
-                <option value="KG">
-                  KG
-                </option>
-
-                <option value="M">
-                  M
-                </option>
-
-                <option value="PC">
-                  PC
-                </option>
-              </select>
-            </div>
-
-
-            <div className="produto-field">
-              <label
-                htmlFor="estoque_minimo"
-              >
-                Estoque mínimo
-              </label>
-
-              <input
-                id="estoque_minimo"
-                name="estoque_minimo"
-                type="number"
-                min="0"
-                step="0.001"
-                value={
-                  formulario.estoque_minimo
-                }
-                onChange={
-                  handleChange
-                }
-                placeholder="0"
-              />
-            </div>
-
-
-            <div className="produto-field">
-              <label
-                htmlFor="lote_minimo"
-              >
-                Lote mínimo
-              </label>
-
-              <input
-                id="lote_minimo"
-                name="lote_minimo"
-                type="number"
-                min="0"
-                step="0.001"
-                value={
-                  formulario.lote_minimo
-                }
-                onChange={
-                  handleChange
-                }
-                placeholder="0"
-              />
-            </div>
-
-
-            <div className="produto-field produto-field-status">
-
-              <label className="produto-checkbox">
+              <div className="produto-field">
+                <label>
+                  Código
+                </label>
 
                 <input
-                  name="ativo"
-                  type="checkbox"
-                  checked={
-                    formulario.ativo
+                  type="text"
+                  value={
+                    produtoEditando.codigo ||
+                    ""
+                  }
+                  disabled
+                  readOnly
+                />
+              </div>
+
+
+              <div className="produto-field produto-field-description">
+                <label>
+                  Descrição
+                </label>
+
+                <input
+                  type="text"
+                  value={
+                    produtoEditando.descricao ||
+                    ""
+                  }
+                  disabled
+                  readOnly
+                />
+              </div>
+
+
+              <div className="produto-field">
+                <label>
+                  Unidade
+                </label>
+
+                <input
+                  type="text"
+                  value={
+                    produtoEditando.unidade ||
+                    "UN"
+                  }
+                  disabled
+                  readOnly
+                />
+              </div>
+
+
+              <div className="produto-field">
+                <label
+                  htmlFor="estoque_minimo"
+                >
+                  Estoque mínimo
+                </label>
+
+                <input
+                  id="estoque_minimo"
+                  name="estoque_minimo"
+                  type="number"
+                  min="0"
+                  step="0.001"
+                  value={
+                    formulario.estoque_minimo
                   }
                   onChange={
                     handleChange
                   }
+                  placeholder="0"
                 />
+              </div>
 
-                <span>
-                  Produto ativo
-                </span>
 
-              </label>
+              <div className="produto-field">
+                <label
+                  htmlFor="lote_minimo"
+                >
+                  Lote mínimo
+                </label>
+
+                <input
+                  id="lote_minimo"
+                  name="lote_minimo"
+                  type="number"
+                  min="0"
+                  step="0.001"
+                  value={
+                    formulario.lote_minimo
+                  }
+                  onChange={
+                    handleChange
+                  }
+                  placeholder="0"
+                />
+              </div>
 
             </div>
 
-          </div>
 
+            <div className="produto-form-actions">
 
-          <div className="produto-form-actions">
-
-            {produtoEditandoId && (
               <button
                 type="button"
                 className="produto-button-secondary"
                 onClick={
-                  limparFormulario
+                  cancelarEdicao
                 }
               >
                 <X
                   size={17}
                 />
 
-                Cancelar edição
+                Cancelar
               </button>
-            )}
 
 
-            <button
-              type="submit"
-              className="produto-button-primary"
-              disabled={
-                salvando
-              }
-            >
-              <Save
-                size={17}
-              />
+              <button
+                type="submit"
+                className="produto-button-primary"
+                disabled={
+                  salvando
+                }
+              >
+                <Save
+                  size={17}
+                />
 
-              {
-                salvando
-                  ? "Salvando..."
-                  : produtoEditandoId
-                    ? "Salvar alterações"
-                    : "Cadastrar produto"
-              }
-            </button>
+                {
+                  salvando
+                    ? "Salvando..."
+                    : "Salvar parâmetros"
+                }
+              </button>
 
-          </div>
+            </div>
 
-        </form>
+          </form>
 
-      </section>
+        </section>
+      )}
 
 
       {/* =================================================
@@ -1064,7 +830,7 @@ function ProdutosPage() {
 
           <div>
             <h2>
-              Produtos cadastrados
+              Produtos sincronizados
             </h2>
 
             <p>
@@ -1107,6 +873,7 @@ function ProdutosPage() {
 
         {carregando ? (
           <div className="produtos-empty">
+
             <RefreshCw
               size={25}
               className="produto-loading-icon"
@@ -1115,6 +882,7 @@ function ProdutosPage() {
             <span>
               Carregando produtos...
             </span>
+
           </div>
         ) : produtosFiltrados.length ===
           0 ? (
@@ -1125,12 +893,13 @@ function ProdutosPage() {
             />
 
             <strong>
-              Nenhum produto encontrado
+              Nenhum produto sincronizado
             </strong>
 
             <span>
-              Cadastre o primeiro produto
-              para começar.
+              Os produtos aparecerão automaticamente
+              quando forem encontrados em pedidos
+              abertos do Omie.
             </span>
 
           </div>
@@ -1162,7 +931,7 @@ function ProdutosPage() {
                   </th>
 
                   <th>
-                    Status
+                    Configuração
                   </th>
 
                   <th>
@@ -1238,15 +1007,17 @@ function ProdutosPage() {
                       <td>
                         <span
                           className={
-                            produto.ativo
-                              ? "produto-status ativo"
-                              : "produto-status inativo"
+                            produto
+                              .configuracao_producao_pendente
+                              ? "produto-status inativo"
+                              : "produto-status ativo"
                           }
                         >
                           {
-                            produto.ativo
-                              ? "Ativo"
-                              : "Inativo"
+                            produto
+                              .configuracao_producao_pendente
+                              ? "Pendente"
+                              : "Configurado"
                           }
                         </span>
                       </td>
@@ -1258,7 +1029,7 @@ function ProdutosPage() {
                           <button
                             type="button"
                             className="produto-action-edit"
-                            title="Editar produto"
+                            title="Editar parâmetros de planejamento"
                             onClick={
                               () =>
                                 editarProduto(
@@ -1267,23 +1038,6 @@ function ProdutosPage() {
                             }
                           >
                             <Edit3
-                              size={16}
-                            />
-                          </button>
-
-
-                          <button
-                            type="button"
-                            className="produto-action-delete"
-                            title="Excluir produto"
-                            onClick={
-                              () =>
-                                excluirProduto(
-                                  produto,
-                                )
-                            }
-                          >
-                            <Trash2
                               size={16}
                             />
                           </button>

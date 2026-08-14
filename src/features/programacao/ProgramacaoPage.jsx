@@ -25,8 +25,6 @@ import ProgramacoesSalvas from "./ProgramacoesSalvas";
 
 import GanttProgramacao from "./GanttProgramacao";
 
-import TesteOmie from "./TesteOmie";
-
 import "./ProgramacaoPage.css";
 
 /* =========================================================
@@ -222,6 +220,9 @@ function ProgramacaoPage() {
 
   const [necessidades, setNecessidades] = useState([]);
 
+  const [necessidadesPendentesConfiguracao, setNecessidadesPendentesConfiguracao] =
+    useState([]);
+
   const [capacidades, setCapacidades] = useState([]);
 
   /*
@@ -291,6 +292,23 @@ function ProgramacaoPage() {
       })),
     [necessidades],
   );
+
+  /* =====================================================
+     RESUMO DAS CONFIGURAÇÕES PENDENTES
+  ===================================================== */
+
+  const resumoPendentesConfiguracao = useMemo(() => {
+    const quantidade = necessidadesPendentesConfiguracao.reduce(
+      (total, item) => total + Number(item.necessidade_producao || 0),
+      0,
+    );
+
+    return {
+      produtos: necessidadesPendentesConfiguracao.length,
+
+      quantidade,
+    };
+  }, [necessidadesPendentesConfiguracao]);
 
   /* =====================================================
      DATA FINAL
@@ -416,6 +434,7 @@ function ProgramacaoPage() {
   const gerarProgramacao = useCallback(async () => {
     setErro("");
     setSimulacao(null);
+    setNecessidadesPendentesConfiguracao([]);
 
     if (!dataInicio) {
       setErro("Informe a data inicial da programação.");
@@ -464,6 +483,54 @@ function ProgramacaoPage() {
 
           quantidade_programada: Number(item.quantidade_programada || 0),
         }),
+      );
+
+      /* =============================================
+             CONFIGURAÇÃO INDUSTRIAL DOS PRODUTOS
+
+             Produto com configuração pendente pode
+             aparecer como necessidade, mas NÃO entra
+             no motor de programação.
+          ============================================= */
+
+      let mapaConfiguracaoPendente = new Map();
+
+      if (listaNecessidades.length > 0) {
+        const idsProdutos = listaNecessidades
+          .map((item) => item.produto_id)
+          .filter(Boolean);
+
+        const resultadoConfiguracao = await supabase
+          .from("produtos")
+          .select("id, configuracao_producao_pendente")
+          .in("id", idsProdutos);
+
+        if (resultadoConfiguracao.error) {
+          throw resultadoConfiguracao.error;
+        }
+
+        mapaConfiguracaoPendente = new Map(
+          (resultadoConfiguracao.data || []).map((produto) => [
+            produto.id,
+            Boolean(produto.configuracao_producao_pendente),
+          ]),
+        );
+      }
+
+      const necessidadesComConfiguracao = listaNecessidades.map((item) => ({
+        ...item,
+
+        configuracao_producao_pendente: Boolean(
+          mapaConfiguracaoPendente.get(item.produto_id),
+        ),
+      }));
+
+      const necessidadesPendentes = necessidadesComConfiguracao.filter(
+        (item) => item.configuracao_producao_pendente,
+      );
+
+      const listaNecessidadesProgramaveis = necessidadesComConfiguracao.filter(
+        (item) => !item.configuracao_producao_pendente,
       );
 
       /* =============================================
@@ -607,7 +674,7 @@ function ProgramacaoPage() {
           ============================================= */
 
       const necessidadesEnriquecidas = enriquecerNecessidades(
-        listaNecessidades,
+        listaNecessidadesProgramaveis,
         listaPedidos,
         listaPedidoItens,
       );
@@ -635,6 +702,8 @@ function ProgramacaoPage() {
       setDadosBase(base);
 
       setNecessidades(necessidadesEnriquecidas);
+
+      setNecessidadesPendentesConfiguracao(necessidadesPendentes);
 
       setCapacidades(listaCapacidades);
 
@@ -946,9 +1015,6 @@ function ProgramacaoPage() {
         </div>
       </div>
 
-      {/* TESTE DE INTEGRAÇÃO OMIE */}
-    <TesteOmie />
-
       {/* =================================================
           CONFIGURAÇÃO
       ================================================= */}
@@ -1050,6 +1116,52 @@ function ProgramacaoPage() {
 
           <span>{erro}</span>
         </div>
+      )}
+
+      {/* =================================================
+          CONFIGURAÇÕES DE PRODUÇÃO PENDENTES
+
+          Esses produtos continuam visíveis como demanda,
+          mas são bloqueados antes de chegar ao motor.
+      ================================================= */}
+
+      {necessidadesPendentesConfiguracao.length > 0 && (
+        <section className="programacao-nao-programados">
+          <div className="programacao-section-header">
+            <div>
+              <TriangleAlert size={18} />
+
+              <div>
+                <strong>Configuração de produção pendente</strong>
+
+                <span>
+                  {resumoPendentesConfiguracao.produtos} produto(s) com
+                  necessidade, totalizando {" "}
+                  {formatarNumero(resumoPendentesConfiguracao.quantidade)} UN,
+                  não entraram no motor porque ainda precisam de parâmetros
+                  industriais.
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="programacao-nao-programados-lista">
+            {necessidadesPendentesConfiguracao.map((item) => (
+              <div key={item.produto_id}>
+                <div>
+                  <strong>{item.codigo || "Produto"}</strong>
+
+                  <span>{item.descricao || "-"}</span>
+                </div>
+
+                <strong>
+                  {formatarNumero(item.necessidade_producao)}{" "}
+                  {item.unidade || "UN"}
+                </strong>
+              </div>
+            ))}
+          </div>
+        </section>
       )}
 
       {/* =================================================

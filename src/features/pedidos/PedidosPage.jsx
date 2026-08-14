@@ -8,16 +8,13 @@ import React, {
 import {
   AlertCircle,
   CheckCircle2,
-  ChevronDown,
-  CirclePlus,
+  Clock3,
   Edit3,
   LoaderCircle,
-  PackagePlus,
   RefreshCw,
   Save,
   Search,
   ShoppingCart,
-  Trash2,
   X,
 } from "lucide-react";
 
@@ -28,8 +25,11 @@ import {
 import "./PedidosPage.css";
 
 
+const PEDIDOS_POR_PAGINA = 10;
+
+
 /* =========================================================
-   FORMULÁRIO INICIAL
+   DATA LOCAL
 ========================================================= */
 
 function obterHojeLocal() {
@@ -59,45 +59,6 @@ function obterHojeLocal() {
 }
 
 
-function criarItemVazio() {
-  return {
-    id: null,
-    produto_id: "",
-    quantidade: "",
-    quantidade_atendida: "0",
-    observacao: "",
-  };
-}
-
-
-function criarFormularioInicial() {
-  return {
-    id: null,
-
-    numero_pedido: "",
-
-    cliente_codigo_omie: "",
-
-    cliente_nome: "",
-
-    data_pedido:
-      obterHojeLocal(),
-
-    data_entrega: "",
-
-    status: "aberto",
-
-    prioridade: 3,
-
-    observacao: "",
-
-    itens: [
-      criarItemVazio(),
-    ],
-  };
-}
-
-
 /* =========================================================
    FORMATAÇÃO
 ========================================================= */
@@ -110,7 +71,8 @@ function formatarNumero(
   ).toLocaleString(
     "pt-BR",
     {
-      maximumFractionDigits: 3,
+      maximumFractionDigits:
+        3,
     },
   );
 }
@@ -158,30 +120,65 @@ function formatarData(
 }
 
 
+function formatarDataHora(
+  valor,
+) {
+  if (
+    !valor
+  ) {
+    return "-";
+  }
+
+  const data =
+    new Date(
+      valor,
+    );
+
+  if (
+    Number.isNaN(
+      data.getTime(),
+    )
+  ) {
+    return "-";
+  }
+
+  return new Intl.DateTimeFormat(
+    "pt-BR",
+    {
+      day:
+        "2-digit",
+
+      month:
+        "2-digit",
+
+      year:
+        "numeric",
+
+      hour:
+        "2-digit",
+
+      minute:
+        "2-digit",
+
+      second:
+        "2-digit",
+    },
+  ).format(
+    data,
+  );
+}
+
+
 /* =========================================================
    PÁGINA
 ========================================================= */
 
 function PedidosPage() {
   const [
-    produtos,
-    setProdutos,
-  ] =
-    useState([]);
-
-  const [
     pedidos,
     setPedidos,
   ] =
     useState([]);
-
-  const [
-    formulario,
-    setFormulario,
-  ] =
-    useState(
-      criarFormularioInicial(),
-    );
 
   const [
     busca,
@@ -193,7 +190,13 @@ function PedidosPage() {
     filtroStatus,
     setFiltroStatus,
   ] =
-    useState("todos");
+    useState("aberto");
+
+  const [
+    paginaAtual,
+    setPaginaAtual,
+  ] =
+    useState(1);
 
   const [
     carregando,
@@ -208,12 +211,6 @@ function PedidosPage() {
     useState(false);
 
   const [
-    excluindoId,
-    setExcluindoId,
-  ] =
-    useState(null);
-
-  const [
     erro,
     setErro,
   ] =
@@ -225,9 +222,33 @@ function PedidosPage() {
   ] =
     useState("");
 
+  const [
+    ultimaSincronizacao,
+    setUltimaSincronizacao,
+  ] =
+    useState(null);
+
+  const [
+    pedidoEditando,
+    setPedidoEditando,
+  ] =
+    useState(null);
+
+  const [
+    prioridadeEdicao,
+    setPrioridadeEdicao,
+  ] =
+    useState(3);
+
+  const [
+    observacaoEdicao,
+    setObservacaoEdicao,
+  ] =
+    useState("");
+
 
   /* =====================================================
-     CARREGAR PRODUTOS E PEDIDOS
+     CARREGAR PEDIDOS DO OMIE
   ===================================================== */
 
   const carregarDados =
@@ -246,6 +267,7 @@ function PedidosPage() {
             resultadoProdutos,
             resultadoPedidos,
             resultadoItens,
+            resultadoUltimaSync,
           ] =
             await Promise.all([
               supabase
@@ -257,20 +279,8 @@ function PedidosPage() {
                     id,
                     codigo,
                     descricao,
-                    unidade,
-                    ativo
+                    unidade
                   `,
-                )
-                .eq(
-                  "ativo",
-                  true,
-                )
-                .order(
-                  "codigo",
-                  {
-                    ascending:
-                      true,
-                  },
                 ),
 
               supabase
@@ -293,6 +303,10 @@ function PedidosPage() {
                     created_at,
                     updated_at
                   `,
+                )
+                .eq(
+                  "origem",
+                  "omie",
                 )
                 .order(
                   "data_entrega",
@@ -335,6 +349,41 @@ function PedidosPage() {
                       true,
                   },
                 ),
+
+              supabase
+                .from(
+                  "integracao_execucoes",
+                )
+                .select(
+                  "finalizado_em",
+                )
+                .eq(
+                  "integracao",
+                  "omie",
+                )
+                .eq(
+                  "tipo",
+                  "sincronizacao_completa",
+                )
+                .eq(
+                  "status",
+                  "concluido",
+                )
+                .not(
+                  "finalizado_em",
+                  "is",
+                  null,
+                )
+                .order(
+                  "finalizado_em",
+                  {
+                    ascending:
+                      false,
+                  },
+                )
+                .limit(
+                  1,
+                ),
             ]);
 
 
@@ -359,13 +408,22 @@ function PedidosPage() {
           }
 
 
+          if (
+            resultadoUltimaSync.error
+          ) {
+            throw resultadoUltimaSync.error;
+          }
+
+
           const listaProdutos =
             resultadoProdutos.data ||
             [];
 
+
           const listaPedidos =
             resultadoPedidos.data ||
             [];
+
 
           const listaItens =
             resultadoItens.data ||
@@ -390,6 +448,13 @@ function PedidosPage() {
               (
                 pedido,
               ) => {
+                const pedidoAtivo =
+                  pedido.status ===
+                    "aberto" ||
+                  pedido.status ===
+                    "parcial";
+
+
                 const itensPedido =
                   listaItens
                     .filter(
@@ -402,28 +467,40 @@ function PedidosPage() {
                     .map(
                       (
                         item,
-                      ) => ({
-                        ...item,
-
-                        produto:
-                          mapaProdutos.get(
-                            item.produto_id,
-                          ) ||
-                          null,
-
-                        quantidade_pendente:
-                          Math.max(
-                            Number(
-                              item.quantidade ||
-                              0,
-                            ) -
-                            Number(
-                              item.quantidade_atendida ||
-                              0,
-                            ),
+                      ) => {
+                        const quantidade =
+                          Number(
+                            item.quantidade ||
                             0,
-                          ),
-                      }),
+                          );
+
+
+                        const atendida =
+                          Number(
+                            item.quantidade_atendida ||
+                            0,
+                          );
+
+
+                        return {
+                          ...item,
+
+                          produto:
+                            mapaProdutos.get(
+                              item.produto_id,
+                            ) ||
+                            null,
+
+                          quantidade_pendente:
+                            pedidoAtivo
+                              ? Math.max(
+                                  quantidade -
+                                  atendida,
+                                  0,
+                                )
+                              : 0,
+                        };
+                      },
                     );
 
 
@@ -473,13 +550,18 @@ function PedidosPage() {
             );
 
 
-          setProdutos(
-            listaProdutos,
-          );
-
           setPedidos(
             pedidosMontados,
           );
+
+
+          setUltimaSincronizacao(
+            resultadoUltimaSync
+              .data?.[0]
+              ?.finalizado_em ||
+            null,
+          );
+
         } catch (
           error
         ) {
@@ -489,8 +571,10 @@ function PedidosPage() {
           );
 
           setErro(
+            error?.message ||
             "Não foi possível carregar os pedidos.",
           );
+
         } finally {
           setCarregando(
             false,
@@ -501,274 +585,45 @@ function PedidosPage() {
     );
 
 
-  useEffect(() => {
-    carregarDados();
-  }, [
-    carregarDados,
-  ]);
+  useEffect(
+    () => {
+      carregarDados();
+    },
+    [
+      carregarDados,
+    ],
+  );
 
 
   /* =====================================================
-     ALTERAR CAMPO DO PEDIDO
+     AJUSTAR PRIORIDADE / OBSERVAÇÃO
+
+     Estes campos são internos da Programação.
+
+     A sincronização do Omie preserva a prioridade
+     já existente no pedido local.
   ===================================================== */
 
-  const alterarCampo =
-    useCallback(
-      (
-        campo,
-        valor,
-      ) => {
-        setFormulario(
-          (
-            atual,
-          ) => ({
-            ...atual,
-
-            [campo]:
-              valor,
-          }),
-        );
-
-        setErro(
-          "",
-        );
-
-        setMensagem(
-          "",
-        );
-      },
-      [],
-    );
-
-
-  /* =====================================================
-     ALTERAR ITEM
-  ===================================================== */
-
-  const alterarItem =
-    useCallback(
-      (
-        indice,
-        campo,
-        valor,
-      ) => {
-        setFormulario(
-          (
-            atual,
-          ) => {
-            const itens =
-              atual.itens.map(
-                (
-                  item,
-                  indiceAtual,
-                ) =>
-                  indiceAtual ===
-                  indice
-                    ? {
-                        ...item,
-
-                        [campo]:
-                          valor,
-                      }
-                    : item,
-              );
-
-
-            return {
-              ...atual,
-
-              itens,
-            };
-          },
-        );
-
-        setErro(
-          "",
-        );
-
-        setMensagem(
-          "",
-        );
-      },
-      [],
-    );
-
-
-  /* =====================================================
-     ADICIONAR ITEM
-  ===================================================== */
-
-  const adicionarItem =
-    useCallback(
-      () => {
-        setFormulario(
-          (
-            atual,
-          ) => ({
-            ...atual,
-
-            itens: [
-              ...atual.itens,
-
-              criarItemVazio(),
-            ],
-          }),
-        );
-      },
-      [],
-    );
-
-
-  /* =====================================================
-     REMOVER ITEM
-  ===================================================== */
-
-  const removerItem =
-    useCallback(
-      (
-        indice,
-      ) => {
-        setFormulario(
-          (
-            atual,
-          ) => {
-            if (
-              atual.itens.length <=
-              1
-            ) {
-              return {
-                ...atual,
-
-                itens: [
-                  criarItemVazio(),
-                ],
-              };
-            }
-
-
-            return {
-              ...atual,
-
-              itens:
-                atual.itens.filter(
-                  (
-                    _,
-                    indiceAtual,
-                  ) =>
-                    indiceAtual !==
-                    indice,
-                ),
-            };
-          },
-        );
-      },
-      [],
-    );
-
-
-  /* =====================================================
-     LIMPAR FORMULÁRIO
-  ===================================================== */
-
-  const limparFormulario =
-    useCallback(
-      () => {
-        setFormulario(
-          criarFormularioInicial(),
-        );
-
-        setErro(
-          "",
-        );
-
-        setMensagem(
-          "",
-        );
-      },
-      [],
-    );
-
-
-  /* =====================================================
-     EDITAR PEDIDO
-  ===================================================== */
-
-  const editarPedido =
+  const editarPlanejamento =
     useCallback(
       (
         pedido,
       ) => {
-        setFormulario({
-          id:
-            pedido.id,
+        setPedidoEditando(
+          pedido,
+        );
 
-          numero_pedido:
-            pedido.numero_pedido ||
-            "",
-
-          cliente_codigo_omie:
-            pedido.cliente_codigo_omie ||
-            "",
-
-          cliente_nome:
-            pedido.cliente_nome ||
-            "",
-
-          data_pedido:
-            pedido.data_pedido ||
-            obterHojeLocal(),
-
-          data_entrega:
-            pedido.data_entrega ||
-            "",
-
-          status:
-            pedido.status ||
-            "aberto",
-
-          prioridade:
+        setPrioridadeEdicao(
+          Number(
             pedido.prioridade ||
             3,
+          ),
+        );
 
-          observacao:
-            pedido.observacao ||
-            "",
-
-          itens:
-            pedido.itens.length >
-            0
-              ? pedido.itens.map(
-                  (
-                    item,
-                  ) => ({
-                    id:
-                      item.id,
-
-                    produto_id:
-                      item.produto_id,
-
-                    quantidade:
-                      String(
-                        item.quantidade ??
-                        "",
-                      ),
-
-                    quantidade_atendida:
-                      String(
-                        item.quantidade_atendida ??
-                        0,
-                      ),
-
-                    observacao:
-                      item.observacao ||
-                      "",
-                  }),
-                )
-              : [
-                  criarItemVazio(),
-                ],
-        });
-
+        setObservacaoEdicao(
+          pedido.observacao ||
+          "",
+        );
 
         setErro(
           "",
@@ -778,9 +633,10 @@ function PedidosPage() {
           "",
         );
 
-
         window.scrollTo({
-          top: 0,
+          top:
+            0,
+
           behavior:
             "smooth",
         });
@@ -789,181 +645,43 @@ function PedidosPage() {
     );
 
 
-  /* =====================================================
-     VALIDAR
-  ===================================================== */
-
-  const validarFormulario =
+  const cancelarEdicao =
     useCallback(
       () => {
-        if (
-          !formulario.numero_pedido
-            .trim()
-        ) {
-          setErro(
-            "Informe o número do pedido.",
-          );
+        setPedidoEditando(
+          null,
+        );
 
-          return false;
-        }
+        setPrioridadeEdicao(
+          3,
+        );
 
+        setObservacaoEdicao(
+          "",
+        );
 
-        if (
-          !formulario.cliente_nome
-            .trim()
-        ) {
-          setErro(
-            "Informe o nome do cliente.",
-          );
-
-          return false;
-        }
-
-
-        if (
-          !formulario.data_pedido
-        ) {
-          setErro(
-            "Informe a data do pedido.",
-          );
-
-          return false;
-        }
-
-
-        if (
-          !formulario.data_entrega
-        ) {
-          setErro(
-            "Informe a data de entrega.",
-          );
-
-          return false;
-        }
-
-
-        if (
-          formulario.data_entrega <
-          formulario.data_pedido
-        ) {
-          setErro(
-            "A data de entrega não pode ser anterior à data do pedido.",
-          );
-
-          return false;
-        }
-
-
-        if (
-          formulario.itens.length ===
-          0
-        ) {
-          setErro(
-            "O pedido precisa ter pelo menos um item.",
-          );
-
-          return false;
-        }
-
-
-        for (
-          let indice = 0;
-          indice <
-          formulario.itens.length;
-          indice += 1
-        ) {
-          const item =
-            formulario.itens[
-              indice
-            ];
-
-
-          if (
-            !item.produto_id
-          ) {
-            setErro(
-              `Selecione o produto do item ${indice + 1}.`,
-            );
-
-            return false;
-          }
-
-
-          const quantidade =
-            Number(
-              item.quantidade,
-            );
-
-
-          const atendida =
-            Number(
-              item.quantidade_atendida ||
-              0,
-            );
-
-
-          if (
-            !Number.isFinite(
-              quantidade,
-            ) ||
-            quantidade <=
-              0
-          ) {
-            setErro(
-              `Informe uma quantidade válida no item ${indice + 1}.`,
-            );
-
-            return false;
-          }
-
-
-          if (
-            !Number.isFinite(
-              atendida,
-            ) ||
-            atendida <
-              0
-          ) {
-            setErro(
-              `A quantidade atendida do item ${indice + 1} é inválida.`,
-            );
-
-            return false;
-          }
-
-
-          if (
-            atendida >
-            quantidade
-          ) {
-            setErro(
-              `No item ${indice + 1}, a quantidade atendida não pode ser maior que a quantidade pedida.`,
-            );
-
-            return false;
-          }
-        }
-
-
-        return true;
+        setErro(
+          "",
+        );
       },
-      [
-        formulario,
-      ],
+      [],
     );
 
 
-  /* =====================================================
-     SALVAR PEDIDO
-  ===================================================== */
-
-  const salvarPedido =
+  const salvarPlanejamento =
     useCallback(
       async (
         event,
       ) => {
         event.preventDefault();
 
+        if (
+          !pedidoEditando?.id
+        ) {
+          return;
+        }
+
+
         setErro(
           "",
         );
@@ -971,407 +689,9 @@ function PedidosPage() {
         setMensagem(
           "",
         );
-
-
-        if (
-          !validarFormulario()
-        ) {
-          return;
-        }
-
 
         setSalvando(
           true,
-        );
-
-
-        try {
-          const dadosPedido = {
-            numero_pedido:
-              formulario.numero_pedido
-                .trim(),
-
-            cliente_codigo_omie:
-              formulario.cliente_codigo_omie
-                .trim() ||
-              null,
-
-            cliente_nome:
-              formulario.cliente_nome
-                .trim(),
-
-            data_pedido:
-              formulario.data_pedido,
-
-            data_entrega:
-              formulario.data_entrega,
-
-            status:
-              formulario.status,
-
-            prioridade:
-              Number(
-                formulario.prioridade,
-              ),
-
-            origem:
-              "manual",
-
-            observacao:
-              formulario.observacao
-                .trim() ||
-              null,
-          };
-
-
-          let pedidoId =
-            formulario.id;
-
-
-          /* ===============================================
-             INSERIR OU ATUALIZAR CABEÇALHO
-          =============================================== */
-
-          if (
-            formulario.id
-          ) {
-            const {
-              error:
-                erroPedido,
-            } =
-              await supabase
-                .from(
-                  "pedidos",
-                )
-                .update(
-                  dadosPedido,
-                )
-                .eq(
-                  "id",
-                  formulario.id,
-                );
-
-
-            if (
-              erroPedido
-            ) {
-              throw erroPedido;
-            }
-          } else {
-            const {
-              data:
-                novoPedido,
-              error:
-                erroPedido,
-            } =
-              await supabase
-                .from(
-                  "pedidos",
-                )
-                .insert({
-                  ...dadosPedido,
-
-                  codigo_omie:
-                    null,
-                })
-                .select(
-                  "id",
-                )
-                .single();
-
-
-            if (
-              erroPedido
-            ) {
-              throw erroPedido;
-            }
-
-
-            pedidoId =
-              novoPedido.id;
-          }
-
-
-          /* ===============================================
-             ITENS JÁ EXISTENTES
-          =============================================== */
-
-          let idsExistentes =
-            [];
-
-
-          if (
-            formulario.id
-          ) {
-            const {
-              data:
-                itensExistentes,
-              error:
-                erroItensExistentes,
-            } =
-              await supabase
-                .from(
-                  "pedido_itens",
-                )
-                .select(
-                  "id",
-                )
-                .eq(
-                  "pedido_id",
-                  pedidoId,
-                );
-
-
-            if (
-              erroItensExistentes
-            ) {
-              throw erroItensExistentes;
-            }
-
-
-            idsExistentes =
-              (
-                itensExistentes ||
-                []
-              ).map(
-                (
-                  item,
-                ) =>
-                  item.id,
-              );
-          }
-
-
-          const idsMantidos =
-            formulario.itens
-              .filter(
-                (
-                  item,
-                ) =>
-                  item.id,
-              )
-              .map(
-                (
-                  item,
-                ) =>
-                  item.id,
-              );
-
-
-          const idsRemover =
-            idsExistentes.filter(
-              (
-                id,
-              ) =>
-                !idsMantidos.includes(
-                  id,
-                ),
-            );
-
-
-          /* ===============================================
-             REMOVER ITENS EXCLUÍDOS
-          =============================================== */
-
-          if (
-            idsRemover.length >
-            0
-          ) {
-            const {
-              error:
-                erroRemover,
-            } =
-              await supabase
-                .from(
-                  "pedido_itens",
-                )
-                .delete()
-                .in(
-                  "id",
-                  idsRemover,
-                );
-
-
-            if (
-              erroRemover
-            ) {
-              throw erroRemover;
-            }
-          }
-
-
-          /* ===============================================
-             ATUALIZAR / INSERIR ITENS
-          =============================================== */
-
-          for (
-            let indice = 0;
-            indice <
-            formulario.itens.length;
-            indice += 1
-          ) {
-            const item =
-              formulario.itens[
-                indice
-              ];
-
-
-            const dadosItem = {
-              pedido_id:
-                pedidoId,
-
-              produto_id:
-                item.produto_id,
-
-              sequencia:
-                indice + 1,
-
-              quantidade:
-                Number(
-                  item.quantidade,
-                ),
-
-              quantidade_atendida:
-                Number(
-                  item.quantidade_atendida ||
-                  0,
-                ),
-
-              observacao:
-                item.observacao
-                  .trim() ||
-                null,
-            };
-
-
-            if (
-              item.id
-            ) {
-              const {
-                error:
-                  erroAtualizarItem,
-              } =
-                await supabase
-                  .from(
-                    "pedido_itens",
-                  )
-                  .update(
-                    dadosItem,
-                  )
-                  .eq(
-                    "id",
-                    item.id,
-                  );
-
-
-              if (
-                erroAtualizarItem
-              ) {
-                throw erroAtualizarItem;
-              }
-            } else {
-              const {
-                error:
-                  erroInserirItem,
-              } =
-                await supabase
-                  .from(
-                    "pedido_itens",
-                  )
-                  .insert(
-                    dadosItem,
-                  );
-
-
-              if (
-                erroInserirItem
-              ) {
-                throw erroInserirItem;
-              }
-            }
-          }
-
-
-          setMensagem(
-            formulario.id
-              ? "Pedido atualizado com sucesso."
-              : "Pedido cadastrado com sucesso.",
-          );
-
-
-          setFormulario(
-            criarFormularioInicial(),
-          );
-
-
-          await carregarDados();
-        } catch (
-          error
-        ) {
-          console.error(
-            "Erro ao salvar pedido:",
-            error,
-          );
-
-
-          if (
-            error?.code ===
-            "23505"
-          ) {
-            setErro(
-              "Existe um conflito de dados no pedido. Verifique os itens e tente novamente.",
-            );
-          } else {
-            setErro(
-              "Não foi possível salvar o pedido.",
-            );
-          }
-        } finally {
-          setSalvando(
-            false,
-          );
-        }
-      },
-      [
-        formulario,
-        validarFormulario,
-        carregarDados,
-      ],
-    );
-
-
-  /* =====================================================
-     EXCLUIR PEDIDO
-  ===================================================== */
-
-  const excluirPedido =
-    useCallback(
-      async (
-        pedido,
-      ) => {
-        const confirmar =
-          window.confirm(
-            `Deseja excluir o pedido ${pedido.numero_pedido}?`,
-          );
-
-
-        if (
-          !confirmar
-        ) {
-          return;
-        }
-
-
-        setExcluindoId(
-          pedido.id,
-        );
-
-        setErro(
-          "",
-        );
-
-        setMensagem(
-          "",
         );
 
 
@@ -1383,10 +703,25 @@ function PedidosPage() {
               .from(
                 "pedidos",
               )
-              .delete()
+              .update({
+                prioridade:
+                  Number(
+                    prioridadeEdicao ||
+                    3,
+                  ),
+
+                observacao:
+                  observacaoEdicao
+                    .trim() ||
+                  null,
+
+                updated_at:
+                  new Date()
+                    .toISOString(),
+              })
               .eq(
                 "id",
-                pedido.id,
+                pedidoEditando.id,
               );
 
 
@@ -1397,41 +732,50 @@ function PedidosPage() {
           }
 
 
-          if (
-            formulario.id ===
-            pedido.id
-          ) {
-            setFormulario(
-              criarFormularioInicial(),
-            );
-          }
-
-
           setMensagem(
-            "Pedido excluído com sucesso.",
+            `Planejamento do pedido ${pedidoEditando.numero_pedido} atualizado com sucesso.`,
+          );
+
+
+          setPedidoEditando(
+            null,
+          );
+
+
+          setPrioridadeEdicao(
+            3,
+          );
+
+
+          setObservacaoEdicao(
+            "",
           );
 
 
           await carregarDados();
+
         } catch (
           error
         ) {
           console.error(
-            "Erro ao excluir pedido:",
+            "Erro ao atualizar planejamento do pedido:",
             error,
           );
 
           setErro(
-            "Não foi possível excluir o pedido.",
+            "Não foi possível atualizar a prioridade do pedido.",
           );
+
         } finally {
-          setExcluindoId(
-            null,
+          setSalvando(
+            false,
           );
         }
       },
       [
-        formulario.id,
+        pedidoEditando,
+        prioridadeEdicao,
+        observacaoEdicao,
         carregarDados,
       ],
     );
@@ -1487,7 +831,9 @@ function PedidosPage() {
             const texto =
               `
                 ${pedido.numero_pedido || ""}
+                ${pedido.codigo_omie || ""}
                 ${pedido.cliente_nome || ""}
+                ${pedido.cliente_codigo_omie || ""}
                 ${produtosTexto}
               `
                 .toLowerCase();
@@ -1508,6 +854,101 @@ function PedidosPage() {
 
 
   /* =====================================================
+     PAGINAÇÃO
+  ===================================================== */
+
+  const totalPaginas =
+    useMemo(
+      () =>
+        Math.max(
+          1,
+          Math.ceil(
+            pedidosFiltrados.length /
+            PEDIDOS_POR_PAGINA,
+          ),
+        ),
+      [
+        pedidosFiltrados.length,
+      ],
+    );
+
+
+  const pedidosPaginados =
+    useMemo(
+      () => {
+        const inicio =
+          (
+            paginaAtual -
+            1
+          ) *
+          PEDIDOS_POR_PAGINA;
+
+
+        return pedidosFiltrados.slice(
+          inicio,
+          inicio +
+          PEDIDOS_POR_PAGINA,
+        );
+      },
+      [
+        pedidosFiltrados,
+        paginaAtual,
+      ],
+    );
+
+
+  useEffect(
+    () => {
+      setPaginaAtual(
+        1,
+      );
+    },
+    [
+      busca,
+      filtroStatus,
+    ],
+  );
+
+
+  useEffect(
+    () => {
+      if (
+        paginaAtual >
+        totalPaginas
+      ) {
+        setPaginaAtual(
+          totalPaginas,
+        );
+      }
+    },
+    [
+      paginaAtual,
+      totalPaginas,
+    ],
+  );
+
+
+  const inicioExibicao =
+    pedidosFiltrados.length ===
+      0
+      ? 0
+      : (
+          paginaAtual -
+          1
+        ) *
+          PEDIDOS_POR_PAGINA +
+        1;
+
+
+  const fimExibicao =
+    Math.min(
+      paginaAtual *
+        PEDIDOS_POR_PAGINA,
+      pedidosFiltrados.length,
+    );
+
+
+  /* =====================================================
      RESUMO
   ===================================================== */
 
@@ -1517,14 +958,15 @@ function PedidosPage() {
         let abertos =
           0;
 
-        let parciais =
-          0;
-
         let atrasados =
           0;
 
         let quantidadePendente =
           0;
+
+
+        const produtosAtivos =
+          new Set();
 
 
         const hoje =
@@ -1535,31 +977,45 @@ function PedidosPage() {
           (
             pedido,
           ) => {
-            if (
+            const ativo =
               pedido.status ===
-              "aberto"
+                "aberto" ||
+              pedido.status ===
+                "parcial";
+
+
+            if (
+              ativo
             ) {
               abertos +=
                 1;
+
+
+              quantidadePendente +=
+                Number(
+                  pedido.quantidade_pendente ||
+                  0,
+                );
+
+
+              pedido.itens.forEach(
+                (
+                  item,
+                ) => {
+                  if (
+                    item.produto_id
+                  ) {
+                    produtosAtivos.add(
+                      item.produto_id,
+                    );
+                  }
+                },
+              );
             }
 
 
             if (
-              pedido.status ===
-              "parcial"
-            ) {
-              parciais +=
-                1;
-            }
-
-
-            if (
-              (
-                pedido.status ===
-                  "aberto" ||
-                pedido.status ===
-                  "parcial"
-              ) &&
+              ativo &&
               pedido.data_entrega &&
               pedido.data_entrega <
                 hoje
@@ -1567,28 +1023,15 @@ function PedidosPage() {
               atrasados +=
                 1;
             }
-
-
-            if (
-              pedido.status ===
-                "aberto" ||
-              pedido.status ===
-                "parcial"
-            ) {
-              quantidadePendente +=
-                Number(
-                  pedido.quantidade_pendente ||
-                  0,
-                );
-            }
           },
         );
 
 
         return {
           abertos,
-          parciais,
           atrasados,
+          produtosAtivos:
+            produtosAtivos.size,
           quantidadePendente,
         };
       },
@@ -1673,7 +1116,7 @@ function PedidosPage() {
         />
 
         <span>
-          Carregando pedidos...
+          Carregando pedidos do Omie...
         </span>
 
       </div>
@@ -1697,7 +1140,7 @@ function PedidosPage() {
         <div>
 
           <span className="pedidos-eyebrow">
-            Demanda de produção
+            Integração Omie
           </span>
 
           <h1>
@@ -1705,11 +1148,10 @@ function PedidosPage() {
           </h1>
 
           <p>
-            Cadastre os pedidos que
-            precisam ser considerados
-            pela programação de produção.
-            Depois estes dados virão
-            automaticamente do Omie.
+            Os pedidos são sincronizados automaticamente
+            com o Omie e alimentam a demanda utilizada
+            pela Programação. Não é necessário cadastrar
+            pedidos manualmente nesta tela.
           </p>
 
         </div>
@@ -1721,12 +1163,15 @@ function PedidosPage() {
           onClick={
             carregarDados
           }
+          disabled={
+            carregando
+          }
         >
           <RefreshCw
             size={17}
           />
 
-          Atualizar
+          Atualizar tela
         </button>
 
       </section>
@@ -1741,7 +1186,7 @@ function PedidosPage() {
         <div className="pedidos-resumo-card">
 
           <span>
-            Pedidos abertos
+            Pedidos em aberto
           </span>
 
           <strong>
@@ -1760,17 +1205,17 @@ function PedidosPage() {
         <div className="pedidos-resumo-card">
 
           <span>
-            Pedidos parciais
+            Produtos em demanda
           </span>
 
           <strong>
             {
-              resumo.parciais
+              resumo.produtosAtivos
             }
           </strong>
 
           <small>
-            Atendimento parcial
+            Produtos nos pedidos ativos
           </small>
 
         </div>
@@ -1789,7 +1234,7 @@ function PedidosPage() {
           </strong>
 
           <small>
-            Entrega vencida
+            Data de entrega vencida
           </small>
 
         </div>
@@ -1810,12 +1255,51 @@ function PedidosPage() {
           </strong>
 
           <small>
-            Itens ainda não atendidos
+            Demanda ainda não atendida
           </small>
 
         </div>
 
       </section>
+
+
+      {/* =================================================
+          INFORMAÇÃO DA SINCRONIZAÇÃO
+      ================================================= */}
+
+      <div className="pedidos-alert pedidos-alert-success">
+
+        <CheckCircle2
+          size={18}
+        />
+
+        <span>
+          Pedidos, clientes, produtos, quantidades, datas e status
+          são controlados pelo Omie. Nesta tela somente prioridade
+          e observação interna de planejamento podem ser ajustadas.
+        </span>
+
+      </div>
+
+
+      <div className="pedidos-alert pedidos-alert-success">
+
+        <Clock3
+          size={18}
+        />
+
+        <span>
+          Última sincronização completa:{" "}
+          <strong>
+            {
+              formatarDataHora(
+                ultimaSincronizacao,
+              )
+            }
+          </strong>
+        </span>
+
+      </div>
 
 
       {/* =================================================
@@ -1853,348 +1337,35 @@ function PedidosPage() {
 
 
       {/* =================================================
-          FORMULÁRIO
+          PARÂMETROS INTERNOS DO PEDIDO
       ================================================= */}
 
-      <form
-        className="pedido-form-card"
-        onSubmit={
-          salvarPedido
-        }
-      >
+      {pedidoEditando && (
+        <form
+          className="pedido-form-card"
+          onSubmit={
+            salvarPlanejamento
+          }
+        >
 
-        <div className="pedido-form-header">
-
-          <div>
-
-            <ShoppingCart
-              size={21}
-            />
+          <div className="pedido-form-header">
 
             <div>
 
-              <h2>
-                {
-                  formulario.id
-                    ? "Editar pedido"
-                    : "Novo pedido"
-                }
-              </h2>
-
-              <span>
-                {
-                  formulario.id
-                    ? "Altere os dados e salve novamente."
-                    : "Cadastre um pedido para a programação."
-                }
-              </span>
-
-            </div>
-
-          </div>
-
-
-          {formulario.id && (
-            <button
-              type="button"
-              className="pedido-cancel-edit"
-              onClick={
-                limparFormulario
-              }
-            >
-              <X
-                size={16}
-              />
-
-              Cancelar edição
-            </button>
-          )}
-
-        </div>
-
-
-        {/* =================================================
-            DADOS DO PEDIDO
-        ================================================= */}
-
-        <div className="pedido-form-grid">
-
-          <div className="pedido-field">
-
-            <label>
-              Número do pedido *
-            </label>
-
-            <input
-              type="text"
-
-              placeholder="Ex.: PV-1001"
-
-              value={
-                formulario.numero_pedido
-              }
-
-              onChange={(
-                event,
-              ) =>
-                alterarCampo(
-                  "numero_pedido",
-                  event.target.value,
-                )
-              }
-            />
-
-          </div>
-
-
-          <div className="pedido-field">
-
-            <label>
-              Cliente *
-            </label>
-
-            <input
-              type="text"
-
-              placeholder="Nome do cliente"
-
-              value={
-                formulario.cliente_nome
-              }
-
-              onChange={(
-                event,
-              ) =>
-                alterarCampo(
-                  "cliente_nome",
-                  event.target.value,
-                )
-              }
-            />
-
-          </div>
-
-
-          <div className="pedido-field">
-
-            <label>
-              Código cliente Omie
-            </label>
-
-            <input
-              type="text"
-
-              placeholder="Opcional"
-
-              value={
-                formulario.cliente_codigo_omie
-              }
-
-              onChange={(
-                event,
-              ) =>
-                alterarCampo(
-                  "cliente_codigo_omie",
-                  event.target.value,
-                )
-              }
-            />
-
-          </div>
-
-
-          <div className="pedido-field">
-
-            <label>
-              Data do pedido *
-            </label>
-
-            <input
-              type="date"
-
-              value={
-                formulario.data_pedido
-              }
-
-              onChange={(
-                event,
-              ) =>
-                alterarCampo(
-                  "data_pedido",
-                  event.target.value,
-                )
-              }
-            />
-
-          </div>
-
-
-          <div className="pedido-field">
-
-            <label>
-              Data de entrega *
-            </label>
-
-            <input
-              type="date"
-
-              value={
-                formulario.data_entrega
-              }
-
-              onChange={(
-                event,
-              ) =>
-                alterarCampo(
-                  "data_entrega",
-                  event.target.value,
-                )
-              }
-            />
-
-          </div>
-
-
-          <div className="pedido-field">
-
-            <label>
-              Status
-            </label>
-
-            <select
-              value={
-                formulario.status
-              }
-
-              onChange={(
-                event,
-              ) =>
-                alterarCampo(
-                  "status",
-                  event.target.value,
-                )
-              }
-            >
-              <option value="aberto">
-                Aberto
-              </option>
-
-              <option value="parcial">
-                Parcial
-              </option>
-
-              <option value="atendido">
-                Atendido
-              </option>
-
-              <option value="cancelado">
-                Cancelado
-              </option>
-
-            </select>
-
-          </div>
-
-
-          <div className="pedido-field">
-
-            <label>
-              Prioridade
-            </label>
-
-            <select
-              value={
-                formulario.prioridade
-              }
-
-              onChange={(
-                event,
-              ) =>
-                alterarCampo(
-                  "prioridade",
-                  Number(
-                    event.target.value,
-                  ),
-                )
-              }
-            >
-              <option value="1">
-                1 - Urgente
-              </option>
-
-              <option value="2">
-                2 - Alta
-              </option>
-
-              <option value="3">
-                3 - Normal
-              </option>
-
-              <option value="4">
-                4 - Baixa
-              </option>
-
-              <option value="5">
-                5 - Muito baixa
-              </option>
-
-            </select>
-
-          </div>
-
-
-          <div className="pedido-field pedido-field-wide">
-
-            <label>
-              Observação
-            </label>
-
-            <input
-              type="text"
-
-              placeholder="Observação opcional"
-
-              value={
-                formulario.observacao
-              }
-
-              onChange={(
-                event,
-              ) =>
-                alterarCampo(
-                  "observacao",
-                  event.target.value,
-                )
-              }
-            />
-
-          </div>
-
-        </div>
-
-
-        {/* =================================================
-            ITENS
-        ================================================= */}
-
-        <div className="pedido-itens-section">
-
-          <div className="pedido-itens-header">
-
-            <div>
-
-              <PackagePlus
-                size={19}
+              <Edit3
+                size={21}
               />
 
               <div>
 
-                <h3>
-                  Itens do pedido
-                </h3>
+                <h2>
+                  Planejamento do pedido
+                </h2>
 
                 <span>
-                  Adicione um ou mais produtos.
+                  {pedidoEditando.numero_pedido}
+                  {" - "}
+                  {pedidoEditando.cliente_nome || "Cliente"}
                 </span>
 
               </div>
@@ -2204,324 +1375,184 @@ function PedidosPage() {
 
             <button
               type="button"
-              className="pedido-add-item"
+              className="pedido-cancel-edit"
               onClick={
-                adicionarItem
+                cancelarEdicao
               }
             >
-              <CirclePlus
-                size={17}
+              <X
+                size={16}
               />
 
-              Adicionar item
+              Cancelar
             </button>
 
           </div>
 
 
-          <div className="pedido-itens-list">
+          <div className="pedido-form-grid">
 
-            {formulario.itens.map(
-              (
-                item,
-                indice,
-              ) => {
-                const quantidade =
-                  Number(
-                    item.quantidade ||
-                    0,
-                  );
+            <div className="pedido-field">
 
-                const atendida =
-                  Number(
-                    item.quantidade_atendida ||
-                    0,
-                  );
+              <label>
+                Pedido Omie
+              </label>
 
-                const pendente =
-                  Math.max(
-                    quantidade -
-                    atendida,
-                    0,
-                  );
+              <input
+                type="text"
+                value={
+                  pedidoEditando.numero_pedido ||
+                  ""
+                }
+                readOnly
+                disabled
+              />
+
+            </div>
 
 
-                return (
-                  <div
-                    key={
-                      item.id ||
-                      `novo-${indice}`
-                    }
-                    className="pedido-item-card"
-                  >
+            <div className="pedido-field">
 
-                    <div className="pedido-item-number">
+              <label>
+                Cliente
+              </label>
 
-                      <span>
-                        Item
-                      </span>
+              <input
+                type="text"
+                value={
+                  pedidoEditando.cliente_nome ||
+                  ""
+                }
+                readOnly
+                disabled
+              />
 
-                      <strong>
-                        {
-                          indice + 1
-                        }
-                      </strong>
-
-                    </div>
+            </div>
 
 
-                    <div className="pedido-item-fields">
+            <div className="pedido-field">
 
-                      <div className="pedido-field pedido-item-produto">
+              <label>
+                Prioridade de produção
+              </label>
 
-                        <label>
-                          Produto *
-                        </label>
+              <select
+                value={
+                  prioridadeEdicao
+                }
+                onChange={(
+                  event,
+                ) =>
+                  setPrioridadeEdicao(
+                    Number(
+                      event.target.value,
+                    ),
+                  )
+                }
+              >
+                <option value="1">
+                  1 - Urgente
+                </option>
 
-                        <div className="pedido-select-wrapper">
+                <option value="2">
+                  2 - Alta
+                </option>
 
-                          <select
-                            value={
-                              item.produto_id
-                            }
+                <option value="3">
+                  3 - Normal
+                </option>
 
-                            onChange={(
-                              event,
-                            ) =>
-                              alterarItem(
-                                indice,
-                                "produto_id",
-                                event.target.value,
-                              )
-                            }
-                          >
-                            <option value="">
-                              Selecione...
-                            </option>
+                <option value="4">
+                  4 - Baixa
+                </option>
 
-                            {produtos.map(
-                              (
-                                produto,
-                              ) => (
-                                <option
-                                  key={
-                                    produto.id
-                                  }
-                                  value={
-                                    produto.id
-                                  }
-                                >
-                                  {produto.codigo}
-                                  {" - "}
-                                  {produto.descricao}
-                                </option>
-                              ),
-                            )}
+                <option value="5">
+                  5 - Muito baixa
+                </option>
 
-                          </select>
+              </select>
+
+            </div>
 
 
-                          <ChevronDown
-                            size={16}
-                          />
+            <div className="pedido-field pedido-field-wide">
 
-                        </div>
+              <label>
+                Observação interna de planejamento
+              </label>
 
-                      </div>
+              <input
+                type="text"
+                value={
+                  observacaoEdicao
+                }
+                onChange={(
+                  event,
+                ) =>
+                  setObservacaoEdicao(
+                    event.target.value,
+                  )
+                }
+                placeholder="Opcional"
+              />
 
-
-                      <div className="pedido-field">
-
-                        <label>
-                          Quantidade *
-                        </label>
-
-                        <input
-                          type="number"
-
-                          min="0.001"
-
-                          step="0.001"
-
-                          value={
-                            item.quantidade
-                          }
-
-                          onChange={(
-                            event,
-                          ) =>
-                            alterarItem(
-                              indice,
-                              "quantidade",
-                              event.target.value,
-                            )
-                          }
-                        />
-
-                      </div>
-
-
-                      <div className="pedido-field">
-
-                        <label>
-                          Já atendida
-                        </label>
-
-                        <input
-                          type="number"
-
-                          min="0"
-
-                          step="0.001"
-
-                          value={
-                            item.quantidade_atendida
-                          }
-
-                          onChange={(
-                            event,
-                          ) =>
-                            alterarItem(
-                              indice,
-                              "quantidade_atendida",
-                              event.target.value,
-                            )
-                          }
-                        />
-
-                      </div>
-
-
-                      <div className="pedido-item-pendente">
-
-                        <span>
-                          Pendente
-                        </span>
-
-                        <strong>
-                          {
-                            formatarNumero(
-                              pendente,
-                            )
-                          }
-                        </strong>
-
-                      </div>
-
-
-                      <div className="pedido-field pedido-item-observacao">
-
-                        <label>
-                          Observação
-                        </label>
-
-                        <input
-                          type="text"
-
-                          placeholder="Opcional"
-
-                          value={
-                            item.observacao
-                          }
-
-                          onChange={(
-                            event,
-                          ) =>
-                            alterarItem(
-                              indice,
-                              "observacao",
-                              event.target.value,
-                            )
-                          }
-                        />
-
-                      </div>
-
-                    </div>
-
-
-                    <button
-                      type="button"
-                      className="pedido-remove-item"
-                      title="Remover item"
-                      onClick={
-                        () =>
-                          removerItem(
-                            indice,
-                          )
-                      }
-                    >
-                      <Trash2
-                        size={17}
-                      />
-                    </button>
-
-                  </div>
-                );
-              },
-            )}
+            </div>
 
           </div>
 
-        </div>
+
+          <div className="pedido-form-actions">
+
+            <button
+              type="button"
+              className="pedido-clear-button"
+              onClick={
+                cancelarEdicao
+              }
+            >
+              <X
+                size={17}
+              />
+
+              Cancelar
+            </button>
 
 
-        {/* =================================================
-            SALVAR
-        ================================================= */}
-
-        <div className="pedido-form-actions">
-
-          <button
-            type="button"
-            className="pedido-clear-button"
-            onClick={
-              limparFormulario
-            }
-          >
-            <X
-              size={17}
-            />
-
-            Limpar
-          </button>
-
-
-          <button
-            type="submit"
-            className="pedido-save-button"
-            disabled={
-              salvando
-            }
-          >
-            {salvando
-              ? (
-                <LoaderCircle
-                  size={18}
-                  className="pedidos-spinner"
-                />
-              )
-              : (
-                <Save
-                  size={18}
-                />
-              )}
+            <button
+              type="submit"
+              className="pedido-save-button"
+              disabled={
+                salvando
+              }
+            >
+              {salvando
+                ? (
+                  <LoaderCircle
+                    size={18}
+                    className="pedidos-spinner"
+                  />
+                )
+                : (
+                  <Save
+                    size={18}
+                  />
+                )}
 
 
-            {salvando
-              ? "Salvando..."
-              : formulario.id
-                ? "Salvar alterações"
-                : "Cadastrar pedido"}
-          </button>
+              {salvando
+                ? "Salvando..."
+                : "Salvar planejamento"}
 
-        </div>
+            </button>
 
-      </form>
+          </div>
+
+        </form>
+      )}
 
 
       {/* =================================================
-          PEDIDOS CADASTRADOS
+          PEDIDOS SINCRONIZADOS
       ================================================= */}
 
       <section className="pedidos-list-card">
@@ -2531,13 +1562,15 @@ function PedidosPage() {
           <div>
 
             <h2>
-              Pedidos cadastrados
+              Pedidos sincronizados
             </h2>
 
             <p>
               {
-                pedidosFiltrados.length
-              } pedido(s) encontrado(s).
+                pedidosFiltrados.length === 0
+                  ? "Nenhum pedido encontrado."
+                  : `Exibindo ${inicioExibicao} a ${fimExibicao} de ${pedidosFiltrados.length} pedido(s).`
+              }
             </p>
 
           </div>
@@ -2587,12 +1620,8 @@ function PedidosPage() {
                 )
               }
             >
-              <option value="todos">
-                Todos os status
-              </option>
-
               <option value="aberto">
-                Abertos
+                Somente abertos
               </option>
 
               <option value="parcial">
@@ -2605,6 +1634,10 @@ function PedidosPage() {
 
               <option value="cancelado">
                 Cancelados
+              </option>
+
+              <option value="todos">
+                Todos os status
               </option>
 
             </select>
@@ -2627,16 +1660,15 @@ function PedidosPage() {
             </strong>
 
             <span>
-              Cadastre o primeiro pedido
-              de venda para iniciar a
-              análise de necessidade.
+              Os pedidos aparecerão automaticamente
+              após a sincronização com o Omie.
             </span>
 
           </div>
         ) : (
           <div className="pedidos-list">
 
-            {pedidosFiltrados.map(
+            {pedidosPaginados.map(
               (
                 pedido,
               ) => {
@@ -2659,7 +1691,7 @@ function PedidosPage() {
                       <div>
 
                         <span className="pedido-card-label">
-                          Pedido
+                          Pedido Omie
                         </span>
 
                         <h3>
@@ -2670,7 +1702,8 @@ function PedidosPage() {
 
                         <p>
                           {
-                            pedido.cliente_nome
+                            pedido.cliente_nome ||
+                            "Cliente não informado"
                           }
                         </p>
 
@@ -2883,7 +1916,7 @@ function PedidosPage() {
 
                         onClick={
                           () =>
-                            editarPedido(
+                            editarPlanejamento(
                               pedido,
                             )
                         }
@@ -2892,41 +1925,7 @@ function PedidosPage() {
                           size={16}
                         />
 
-                        Editar
-                      </button>
-
-
-                      <button
-                        type="button"
-                        className="pedido-delete-button"
-
-                        disabled={
-                          excluindoId ===
-                          pedido.id
-                        }
-
-                        onClick={
-                          () =>
-                            excluirPedido(
-                              pedido,
-                            )
-                        }
-                      >
-                        {excluindoId ===
-                          pedido.id
-                          ? (
-                            <LoaderCircle
-                              size={16}
-                              className="pedidos-spinner"
-                            />
-                          )
-                          : (
-                            <Trash2
-                              size={16}
-                            />
-                          )}
-
-                        Excluir
+                        Planejamento
                       </button>
 
                     </div>
@@ -2935,6 +1934,122 @@ function PedidosPage() {
                 );
               },
             )}
+
+          </div>
+        )}
+
+
+        {pedidosFiltrados.length >
+          PEDIDOS_POR_PAGINA && (
+          <div
+            style={{
+              display:
+                "flex",
+              alignItems:
+                "center",
+              justifyContent:
+                "center",
+              gap:
+                "8px",
+              flexWrap:
+                "wrap",
+              marginTop:
+                "20px",
+            }}
+          >
+
+            <button
+              type="button"
+              className="pedido-edit-button"
+              disabled={
+                paginaAtual ===
+                1
+              }
+              onClick={
+                () =>
+                  setPaginaAtual(
+                    (
+                      atual,
+                    ) =>
+                      Math.max(
+                        1,
+                        atual - 1,
+                      ),
+                  )
+              }
+            >
+              Anterior
+            </button>
+
+
+            {Array.from(
+              {
+                length:
+                  totalPaginas,
+              },
+              (
+                _,
+                indice,
+              ) =>
+                indice + 1,
+            ).map(
+              (
+                pagina,
+              ) => (
+                <button
+                  key={
+                    pagina
+                  }
+                  type="button"
+                  className="pedido-edit-button"
+                  onClick={
+                    () =>
+                      setPaginaAtual(
+                        pagina,
+                      )
+                  }
+                  style={
+                    pagina ===
+                    paginaAtual
+                      ? {
+                          fontWeight:
+                            700,
+                          textDecoration:
+                            "underline",
+                        }
+                      : undefined
+                  }
+                >
+                  {
+                    pagina
+                  }
+                </button>
+              ),
+            )}
+
+
+            <button
+              type="button"
+              className="pedido-edit-button"
+              disabled={
+                paginaAtual ===
+                totalPaginas
+              }
+              onClick={
+                () =>
+                  setPaginaAtual(
+                    (
+                      atual,
+                    ) =>
+                      Math.min(
+                        totalPaginas,
+                        atual + 1,
+                      ),
+                  )
+              }
+            >
+              Próxima
+            </button>
 
           </div>
         )}

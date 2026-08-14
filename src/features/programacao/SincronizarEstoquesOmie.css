@@ -1,0 +1,360 @@
+.sync-estoque-omie {
+  width: 100%;
+  margin-bottom: 16px;
+
+  overflow: hidden;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+
+.sync-estoque-omie-header {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 13px 14px;
+
+  background: #f8fafc;
+
+  border-bottom: 1px solid #e2e8f0;
+}
+
+
+.sync-estoque-omie-icon {
+  width: 40px;
+  height: 40px;
+
+  flex: 0 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #059669;
+  background: #ecfdf5;
+
+  border-radius: 9px;
+}
+
+
+.sync-estoque-omie-titulo {
+  min-width: 0;
+  flex: 1;
+}
+
+
+.sync-estoque-omie-titulo > span {
+  display: block;
+
+  color: #059669;
+
+  font-size: 0.54rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+
+.sync-estoque-omie-titulo h2 {
+  margin: 2px 0 0;
+
+  color: #0f172a;
+
+  font-size: 0.88rem;
+}
+
+
+.sync-estoque-omie-titulo p {
+  margin: 3px 0 0;
+
+  color: #94a3b8;
+
+  font-size: 0.57rem;
+}
+
+
+.sync-estoque-omie-header button {
+  min-height: 36px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  padding: 0 14px;
+
+  color: #ffffff;
+  background: #059669;
+
+  border: none;
+  border-radius: 7px;
+
+  cursor: pointer;
+
+  font-size: 0.61rem;
+  font-weight: 700;
+}
+
+
+.sync-estoque-omie-header button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+
+.sync-estoque-alerta {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 8px;
+
+  margin: 12px;
+  padding: 10px;
+
+  border-radius: 8px;
+}
+
+
+.sync-estoque-alerta > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 2px;
+}
+
+
+.sync-estoque-alerta strong {
+  font-size: 0.62rem;
+}
+
+
+.sync-estoque-alerta span {
+  font-size: 0.55rem;
+}
+
+
+.sync-estoque-erro {
+  color: #b91c1c;
+  background: #fef2f2;
+
+  border: 1px solid #fecaca;
+}
+
+
+.sync-estoque-sucesso {
+  color: #15803d;
+  background: #f0fdf4;
+
+  border: 1px solid #bbf7d0;
+}
+
+
+.sync-estoque-resumo {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      5,
+      minmax(0, 1fr)
+    );
+
+  margin: 12px;
+
+  overflow: hidden;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+
+.sync-estoque-resumo > div {
+  padding: 9px;
+
+  border-right: 1px solid #e2e8f0;
+}
+
+
+.sync-estoque-resumo > div:last-child {
+  border-right: none;
+}
+
+
+.sync-estoque-resumo span {
+  display: block;
+
+  color: #94a3b8;
+
+  font-size: 0.49rem;
+}
+
+
+.sync-estoque-resumo strong {
+  display: block;
+
+  margin-top: 3px;
+
+  color: #0f172a;
+
+  font-size: 0.7rem;
+}
+
+
+.sync-estoque-lista {
+  margin: 12px;
+
+  overflow: hidden;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+
+.sync-estoque-lista-header,
+.sync-estoque-item {
+  display: grid;
+
+  grid-template-columns:
+    80px
+    minmax(0, 1fr)
+    100px
+    100px
+    110px;
+
+  gap: 10px;
+
+  align-items: center;
+
+  padding: 8px 10px;
+}
+
+
+.sync-estoque-lista-header {
+  color: #64748b;
+  background: #f8fafc;
+
+  border-bottom: 1px solid #e2e8f0;
+
+  font-size: 0.5rem;
+  font-weight: 700;
+}
+
+
+.sync-estoque-item {
+  border-bottom: 1px solid #edf2f7;
+
+  font-size: 0.56rem;
+}
+
+
+.sync-estoque-item:last-child {
+  border-bottom: none;
+}
+
+
+.sync-estoque-item > span {
+  overflow: hidden;
+
+  color: #64748b;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+.sync-estoque-item > strong {
+  color: #334155;
+}
+
+
+.sync-estoque-tecnico {
+  margin: 12px;
+  padding: 9px 10px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+}
+
+
+.sync-estoque-tecnico summary {
+  color: #64748b;
+
+  cursor: pointer;
+
+  font-size: 0.54rem;
+  font-weight: 700;
+}
+
+
+.sync-estoque-tecnico pre {
+  max-height: 300px;
+
+  margin: 8px 0 0;
+  padding: 10px;
+
+  overflow: auto;
+
+  color: #e2e8f0;
+  background: #0f172a;
+
+  border-radius: 6px;
+
+  font-size: 0.53rem;
+}
+
+
+.sync-estoque-spinner {
+  animation:
+    sync-estoque-girar
+    0.85s
+    linear
+    infinite;
+}
+
+
+@keyframes sync-estoque-girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+@media (
+  max-width: 750px
+) {
+  .sync-estoque-omie-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+
+  .sync-estoque-omie-header button {
+    width: 100%;
+  }
+
+
+  .sync-estoque-resumo {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+
+
+  .sync-estoque-lista-header {
+    display: none;
+  }
+
+
+  .sync-estoque-item {
+    grid-template-columns:
+      1fr;
+  }
+}

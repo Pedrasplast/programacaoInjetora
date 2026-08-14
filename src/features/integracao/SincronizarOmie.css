@@ -1,0 +1,413 @@
+.sync-omie-geral {
+  width: 100%;
+
+  margin-bottom: 20px;
+
+  overflow: hidden;
+
+  background: #ffffff;
+
+  border: 1px solid #dbe3ee;
+  border-radius: 12px;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   TOPO
+========================================================= */
+
+.sync-omie-geral-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 16px 18px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #f8fafc 0%,
+      #eff6ff 100%
+    );
+
+  border-bottom: 1px solid #e2e8f0;
+}
+
+
+.sync-omie-geral-identidade {
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+
+  min-width: 0;
+}
+
+
+.sync-omie-geral-icon {
+  width: 46px;
+  height: 46px;
+
+  flex: 0 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #ffffff;
+  background: #2563eb;
+
+  border-radius: 10px;
+}
+
+
+.sync-omie-geral-identidade > div:last-child {
+  min-width: 0;
+}
+
+
+.sync-omie-geral-identidade span {
+  display: block;
+
+  color: #2563eb;
+
+  font-size: 0.52rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+}
+
+
+.sync-omie-geral-identidade h2 {
+  margin: 2px 0 0;
+
+  color: #0f172a;
+
+  font-size: 0.92rem;
+}
+
+
+.sync-omie-geral-identidade p {
+  margin: 3px 0 0;
+
+  color: #64748b;
+
+  font-size: 0.56rem;
+}
+
+
+/* =========================================================
+   AÇÃO
+========================================================= */
+
+.sync-omie-geral-acao {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  flex: 0 0 auto;
+}
+
+
+.sync-omie-ultima {
+  text-align: right;
+}
+
+
+.sync-omie-ultima span {
+  display: block;
+
+  color: #94a3b8;
+
+  font-size: 0.48rem;
+}
+
+
+.sync-omie-ultima strong {
+  display: block;
+
+  margin-top: 2px;
+
+  color: #475569;
+
+  font-size: 0.57rem;
+}
+
+
+.sync-omie-geral-acao button {
+  min-height: 38px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  padding: 0 15px;
+
+  color: #ffffff;
+  background: #2563eb;
+
+  border: none;
+  border-radius: 7px;
+
+  cursor: pointer;
+
+  font-size: 0.61rem;
+  font-weight: 700;
+}
+
+
+.sync-omie-geral-acao button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+
+.sync-omie-geral-acao button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   ETAPAS
+========================================================= */
+
+.sync-omie-etapas {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    28px
+    minmax(0, 1fr)
+    28px
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 14px 18px;
+}
+
+
+.sync-omie-etapa {
+  min-width: 0;
+
+  display: grid;
+
+  grid-template-columns:
+    32px
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  column-gap: 8px;
+
+  padding: 9px 10px;
+
+  color: #94a3b8;
+  background: #f8fafc;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+
+.sync-omie-etapa > div {
+  grid-row:
+    1 / span 2;
+
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+}
+
+
+.sync-omie-etapa span {
+  font-size: 0.5rem;
+  font-weight: 700;
+}
+
+
+.sync-omie-etapa strong {
+  margin-top: 1px;
+
+  color: #64748b;
+
+  font-size: 0.58rem;
+}
+
+
+.sync-omie-etapa.executando {
+  color: #2563eb;
+  background: #eff6ff;
+
+  border-color: #bfdbfe;
+}
+
+
+.sync-omie-etapa.executando strong {
+  color: #2563eb;
+}
+
+
+.sync-omie-etapa.concluida {
+  color: #059669;
+  background: #f0fdf4;
+
+  border-color: #bbf7d0;
+}
+
+
+.sync-omie-etapa.concluida strong {
+  color: #15803d;
+}
+
+
+.sync-omie-etapa-seta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #cbd5e1;
+
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+
+/* =========================================================
+   ALERTAS
+========================================================= */
+
+.sync-omie-geral-erro,
+.sync-omie-geral-sucesso {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 8px;
+
+  margin: 0 18px 14px;
+  padding: 10px;
+
+  border-radius: 8px;
+}
+
+
+.sync-omie-geral-erro {
+  color: #b91c1c;
+  background: #fef2f2;
+
+  border: 1px solid #fecaca;
+}
+
+
+.sync-omie-geral-sucesso {
+  color: #15803d;
+  background: #f0fdf4;
+
+  border: 1px solid #bbf7d0;
+}
+
+
+.sync-omie-geral-erro > div,
+.sync-omie-geral-sucesso > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 2px;
+}
+
+
+.sync-omie-geral-erro strong,
+.sync-omie-geral-sucesso strong {
+  font-size: 0.61rem;
+}
+
+
+.sync-omie-geral-erro span,
+.sync-omie-geral-sucesso span {
+  font-size: 0.54rem;
+}
+
+
+/* =========================================================
+   SPINNER
+========================================================= */
+
+.sync-omie-spinner {
+  animation:
+    sync-omie-girar
+    0.85s
+    linear
+    infinite;
+}
+
+
+@keyframes sync-omie-girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVO
+========================================================= */
+
+@media (max-width: 850px) {
+  .sync-omie-geral-topo {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+
+  .sync-omie-geral-acao {
+    width: 100%;
+
+    justify-content: space-between;
+  }
+
+
+  .sync-omie-etapas {
+    grid-template-columns: 1fr;
+  }
+
+
+  .sync-omie-etapa-seta {
+    height: 16px;
+
+    transform: rotate(90deg);
+  }
+}
+
+
+@media (max-width: 520px) {
+  .sync-omie-geral-acao {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+
+  .sync-omie-ultima {
+    text-align: left;
+  }
+
+
+  .sync-omie-geral-acao button {
+    width: 100%;
+  }
+}

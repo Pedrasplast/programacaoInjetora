@@ -26,6 +26,9 @@ import {
 import "./NecessidadesPage.css";
 
 
+const NECESSIDADES_POR_PAGINA = 8;
+
+
 /* =========================================================
    FORMATAÇÃO DE NÚMEROS
 ========================================================= */
@@ -123,6 +126,12 @@ function NecessidadesPage() {
     setSomenteNecessarios,
   ] =
     useState(true);
+
+  const [
+    paginaAtual,
+    setPaginaAtual,
+  ] =
+    useState(1);
 
   const [
     carregando,
@@ -529,6 +538,101 @@ function NecessidadesPage() {
 
 
   /* =====================================================
+     PAGINAÇÃO
+  ===================================================== */
+
+  const totalPaginas =
+    useMemo(
+      () =>
+        Math.max(
+          1,
+          Math.ceil(
+            necessidadesFiltradas.length /
+            NECESSIDADES_POR_PAGINA,
+          ),
+        ),
+      [
+        necessidadesFiltradas.length,
+      ],
+    );
+
+
+  const necessidadesPaginadas =
+    useMemo(
+      () => {
+        const inicio =
+          (
+            paginaAtual -
+            1
+          ) *
+          NECESSIDADES_POR_PAGINA;
+
+
+        return necessidadesFiltradas.slice(
+          inicio,
+          inicio +
+          NECESSIDADES_POR_PAGINA,
+        );
+      },
+      [
+        necessidadesFiltradas,
+        paginaAtual,
+      ],
+    );
+
+
+  useEffect(
+    () => {
+      setPaginaAtual(
+        1,
+      );
+    },
+    [
+      busca,
+      somenteNecessarios,
+    ],
+  );
+
+
+  useEffect(
+    () => {
+      if (
+        paginaAtual >
+        totalPaginas
+      ) {
+        setPaginaAtual(
+          totalPaginas,
+        );
+      }
+    },
+    [
+      paginaAtual,
+      totalPaginas,
+    ],
+  );
+
+
+  const inicioExibicao =
+    necessidadesFiltradas.length ===
+      0
+      ? 0
+      : (
+          paginaAtual -
+          1
+        ) *
+          NECESSIDADES_POR_PAGINA +
+        1;
+
+
+  const fimExibicao =
+    Math.min(
+      paginaAtual *
+        NECESSIDADES_POR_PAGINA,
+      necessidadesFiltradas.length,
+    );
+
+
+  /* =====================================================
      RESUMO
   ===================================================== */
 
@@ -909,6 +1013,135 @@ function NecessidadesPage() {
 
 
       {/* =================================================
+          PAGINAÇÃO / CONTAGEM
+      ================================================= */}
+
+      {necessidadesFiltradas.length >
+        0 && (
+        <section className="necessidades-toolbar">
+
+          <div>
+            <strong>
+              Exibindo {
+                inicioExibicao
+              } a {
+                fimExibicao
+              } de {
+                necessidadesFiltradas.length
+              } produto(s)
+            </strong>
+          </div>
+
+
+          {totalPaginas >
+            1 && (
+            <div
+              style={{
+                display:
+                  "flex",
+                alignItems:
+                  "center",
+                gap:
+                  "8px",
+                flexWrap:
+                  "wrap",
+              }}
+            >
+
+              <button
+                type="button"
+                className="necessidades-refresh"
+                disabled={
+                  paginaAtual ===
+                  1
+                }
+                onClick={
+                  () =>
+                    setPaginaAtual(
+                      (
+                        atual,
+                      ) =>
+                        Math.max(
+                          1,
+                          atual - 1,
+                        ),
+                    )
+                }
+              >
+                Anterior
+              </button>
+
+
+              {Array.from(
+                {
+                  length:
+                    totalPaginas,
+                },
+                (
+                  _,
+                  indice,
+                ) =>
+                  indice + 1,
+              ).map(
+                (
+                  pagina,
+                ) => (
+                  <button
+                    key={
+                      pagina
+                    }
+                    type="button"
+                    className="necessidades-refresh"
+                    onClick={
+                      () =>
+                        setPaginaAtual(
+                          pagina,
+                        )
+                    }
+                    disabled={
+                      pagina ===
+                      paginaAtual
+                    }
+                  >
+                    {
+                      pagina
+                    }
+                  </button>
+                ),
+              )}
+
+
+              <button
+                type="button"
+                className="necessidades-refresh"
+                disabled={
+                  paginaAtual ===
+                  totalPaginas
+                }
+                onClick={
+                  () =>
+                    setPaginaAtual(
+                      (
+                        atual,
+                      ) =>
+                        Math.min(
+                          totalPaginas,
+                          atual + 1,
+                        ),
+                    )
+                }
+              >
+                Próxima
+              </button>
+
+            </div>
+          )}
+
+        </section>
+      )}
+
+
+      {/* =================================================
           LISTA
       ================================================= */}
 
@@ -933,7 +1166,7 @@ function NecessidadesPage() {
       ) : (
         <section className="necessidades-list">
 
-          {necessidadesFiltradas.map(
+          {necessidadesPaginadas.map(
             (
               item,
             ) => {
