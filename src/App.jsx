@@ -10,6 +10,7 @@ import {
   Clock3,
   CloudCog,
   Factory,
+  Gauge,
   LoaderCircle,
   LockKeyhole,
   LogOut,
@@ -24,6 +25,11 @@ import {
 import {
   supabase,
 } from "./lib/supabaseClient";
+
+import {
+  obterTelaInicial,
+  podeAcessarTela,
+} from "./components/permissoes/Permissoes";
 
 import ProdutosPage
   from "./features/produtos/ProdutosPage";
@@ -55,62 +61,10 @@ import IntegracaoOmiePage
 import UsuariosPage
   from "./features/usuarios/UsuariosPage";
 
+import ProcessoPage
+  from "./features/processo-ciclo/ProcessoPage";
+
 import "./App.css";
-
-
-/* =========================================================
-   PERMISSÕES DE ACESSO POR PERFIL
-========================================================= */
-
-const PERMISSOES_TELAS = {
-  administrador: [
-    "injetoras",
-    "produtos",
-    "produto-injetora",
-    "turnos",
-    "calendario",
-    "estoque",
-    "pedidos",
-    "necessidades",
-    "programacao",
-    "integracao-omie",
-    "usuarios",
-  ],
-
-  programador: [
-    "injetoras",
-    "produtos",
-    "produto-injetora",
-    "turnos",
-    "calendario",
-    "estoque",
-    "pedidos",
-    "necessidades",
-    "programacao",
-  ],
-
-  producao: [
-    "injetoras",
-    "turnos",
-    "calendario",
-    "estoque",
-    "pedidos",
-    "necessidades",
-    "programacao",
-  ],
-
-  consulta: [
-    "injetoras",
-    "produtos",
-    "produto-injetora",
-    "turnos",
-    "calendario",
-    "estoque",
-    "pedidos",
-    "necessidades",
-    "programacao",
-  ],
-};
 
 
 function App() {
@@ -238,56 +192,28 @@ function App() {
 
   /* =====================================================
      CONTROLE DE ACESSO ÀS TELAS
+     Regras centralizadas em components/permissoes
   ===================================================== */
-
-  const podeAcessarTela =
-    useCallback(
-      (
-        tela,
-      ) => {
-        const perfil =
-          usuario?.perfil;
-
-
-        if (
-          !perfil
-        ) {
-          return false;
-        }
-
-
-        return (
-          PERMISSOES_TELAS[
-            perfil
-          ] ||
-          []
-        ).includes(
-          tela,
-        );
-      },
-      [
-        usuario,
-      ],
-    );
-
 
   useEffect(
     () => {
       if (
         usuario &&
         !podeAcessarTela(
+          usuario?.perfil,
           telaAtiva,
         )
       ) {
         setTelaAtiva(
-          "injetoras",
+          obterTelaInicial(
+            usuario?.perfil,
+          ),
         );
       }
     },
     [
       usuario,
       telaAtiva,
-      podeAcessarTela,
     ],
   );
 
@@ -755,7 +681,9 @@ function App() {
 
 
           setTelaAtiva(
-            "injetoras",
+            obterTelaInicial(
+              usuario?.perfil,
+            ),
           );
 
         } catch (
@@ -781,6 +709,7 @@ function App() {
       [
         novaSenha,
         confirmarSenha,
+        usuario?.perfil,
       ],
     );
 
@@ -1640,6 +1569,7 @@ function App() {
           {/* INJETORAS */}
 
           {podeAcessarTela(
+            usuario?.perfil,
             "injetoras",
           ) && (
 
@@ -1677,6 +1607,7 @@ function App() {
           {/* PRODUTOS */}
 
           {podeAcessarTela(
+            usuario?.perfil,
             "produtos",
           ) && (
 
@@ -1714,6 +1645,7 @@ function App() {
           {/* PRODUTO × INJETORA */}
 
           {podeAcessarTela(
+            usuario?.perfil,
             "produto-injetora",
           ) && (
 
@@ -1748,9 +1680,48 @@ function App() {
           )}
 
 
+          {/* PROCESSO */}
+
+          {podeAcessarTela(
+            usuario?.perfil,
+            "processo",
+          ) && (
+
+          <button
+            type="button"
+
+            className={
+              telaAtiva ===
+              "processo"
+                ? "system-nav-button active"
+                : "system-nav-button"
+            }
+
+            onClick={
+              () =>
+                setTelaAtiva(
+                  "processo",
+                )
+            }
+          >
+
+            <Gauge
+              size={18}
+            />
+
+            <span>
+              Processo
+            </span>
+
+          </button>
+
+          )}
+
+
           {/* TURNOS */}
 
           {podeAcessarTela(
+            usuario?.perfil,
             "turnos",
           ) && (
 
@@ -1788,6 +1759,7 @@ function App() {
           {/* CALENDÁRIO */}
 
           {podeAcessarTela(
+            usuario?.perfil,
             "calendario",
           ) && (
 
@@ -1825,6 +1797,7 @@ function App() {
           {/* ESTOQUE */}
 
           {podeAcessarTela(
+            usuario?.perfil,
             "estoque",
           ) && (
 
@@ -1862,6 +1835,7 @@ function App() {
           {/* PEDIDOS */}
 
           {podeAcessarTela(
+            usuario?.perfil,
             "pedidos",
           ) && (
 
@@ -1899,6 +1873,7 @@ function App() {
           {/* NECESSIDADES */}
 
           {podeAcessarTela(
+            usuario?.perfil,
             "necessidades",
           ) && (
 
@@ -1936,6 +1911,7 @@ function App() {
           {/* PROGRAMAÇÃO */}
 
           {podeAcessarTela(
+            usuario?.perfil,
             "programacao",
           ) && (
 
@@ -1973,6 +1949,7 @@ function App() {
           {/* INTEGRAÇÃO OMIE */}
 
           {podeAcessarTela(
+            usuario?.perfil,
             "integracao-omie",
           ) && (
 
@@ -2010,6 +1987,7 @@ function App() {
           {/* USUÁRIOS - SOMENTE ADMINISTRADOR */}
 
           {podeAcessarTela(
+            usuario?.perfil,
             "usuarios",
           ) && (
 
@@ -2091,6 +2069,7 @@ function App() {
       {telaAtiva ===
         "injetoras" &&
         podeAcessarTela(
+          usuario?.perfil,
           "injetoras",
         ) && (
 
@@ -2228,6 +2207,7 @@ function App() {
       {telaAtiva ===
         "produtos" &&
         podeAcessarTela(
+          usuario?.perfil,
           "produtos",
         ) && (
 
@@ -2243,10 +2223,31 @@ function App() {
       {telaAtiva ===
         "produto-injetora" &&
         podeAcessarTela(
+          usuario?.perfil,
           "produto-injetora",
         ) && (
 
         <ProdutoInjetoraPage />
+
+      )}
+
+
+      {/* =================================================
+          PROCESSO
+      ================================================= */}
+
+      {telaAtiva ===
+        "processo" &&
+        podeAcessarTela(
+          usuario?.perfil,
+          "processo",
+        ) && (
+
+        <ProcessoPage
+          perfilUsuario={
+            usuario?.perfil
+          }
+        />
 
       )}
 
@@ -2258,6 +2259,7 @@ function App() {
       {telaAtiva ===
         "turnos" &&
         podeAcessarTela(
+          usuario?.perfil,
           "turnos",
         ) && (
 
@@ -2273,6 +2275,7 @@ function App() {
       {telaAtiva ===
         "calendario" &&
         podeAcessarTela(
+          usuario?.perfil,
           "calendario",
         ) && (
 
@@ -2288,6 +2291,7 @@ function App() {
       {telaAtiva ===
         "estoque" &&
         podeAcessarTela(
+          usuario?.perfil,
           "estoque",
         ) && (
 
@@ -2303,6 +2307,7 @@ function App() {
       {telaAtiva ===
         "pedidos" &&
         podeAcessarTela(
+          usuario?.perfil,
           "pedidos",
         ) && (
 
@@ -2318,6 +2323,7 @@ function App() {
       {telaAtiva ===
         "necessidades" &&
         podeAcessarTela(
+          usuario?.perfil,
           "necessidades",
         ) && (
 
@@ -2333,6 +2339,7 @@ function App() {
       {telaAtiva ===
         "programacao" &&
         podeAcessarTela(
+          usuario?.perfil,
           "programacao",
         ) && (
 
@@ -2352,6 +2359,7 @@ function App() {
       {telaAtiva ===
         "integracao-omie" &&
         podeAcessarTela(
+          usuario?.perfil,
           "integracao-omie",
         ) && (
 
@@ -2367,6 +2375,7 @@ function App() {
       {telaAtiva ===
         "usuarios" &&
         podeAcessarTela(
+          usuario?.perfil,
           "usuarios",
         ) && (
 

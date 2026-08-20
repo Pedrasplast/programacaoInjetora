@@ -994,3 +994,51 @@
       16px;
   }
 }
+
+
+/* =========================================================
+   PAGINAÇÃO PADRÃO - PRODUTOS
+========================================================= */
+
+/*
+   O visual principal continua centralizado no componente
+   compartilhado PaginacaoPadrao.css.
+
+   Aqui ajustamos apenas o encaixe da paginação dentro
+   do card de Produtos sincronizados.
+*/
+
+.produtos-list-card .paginacao-padrao {
+  width: auto;
+
+  margin:
+    18px
+    20px
+    20px;
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE DA PAGINAÇÃO
+========================================================= */
+
+@media (
+  max-width: 760px
+) {
+  .produtos-list-card .paginacao-padrao {
+    margin:
+      16px;
+  }
+}
+
+
+@media (
+  max-width: 520px
+) {
+  .produtos-list-card .paginacao-padrao {
+    margin:
+      14px
+      12px
+      12px;
+  }
+}

@@ -23,10 +23,13 @@ import {
   supabase,
 } from "../../lib/supabaseClient";
 
+import PaginacaoPadrao
+  from "../../components/paginacao/PaginacaoPadrao";
+
 import "./NecessidadesPage.css";
 
 
-const NECESSIDADES_POR_PAGINA = 8;
+const NECESSIDADES_POR_PAGINA = 10;
 
 
 /* =========================================================
@@ -612,26 +615,6 @@ function NecessidadesPage() {
   );
 
 
-  const inicioExibicao =
-    necessidadesFiltradas.length ===
-      0
-      ? 0
-      : (
-          paginaAtual -
-          1
-        ) *
-          NECESSIDADES_POR_PAGINA +
-        1;
-
-
-  const fimExibicao =
-    Math.min(
-      paginaAtual *
-        NECESSIDADES_POR_PAGINA,
-      necessidadesFiltradas.length,
-    );
-
-
   /* =====================================================
      RESUMO
   ===================================================== */
@@ -1013,135 +996,6 @@ function NecessidadesPage() {
 
 
       {/* =================================================
-          PAGINAÇÃO / CONTAGEM
-      ================================================= */}
-
-      {necessidadesFiltradas.length >
-        0 && (
-        <section className="necessidades-toolbar">
-
-          <div>
-            <strong>
-              Exibindo {
-                inicioExibicao
-              } a {
-                fimExibicao
-              } de {
-                necessidadesFiltradas.length
-              } produto(s)
-            </strong>
-          </div>
-
-
-          {totalPaginas >
-            1 && (
-            <div
-              style={{
-                display:
-                  "flex",
-                alignItems:
-                  "center",
-                gap:
-                  "8px",
-                flexWrap:
-                  "wrap",
-              }}
-            >
-
-              <button
-                type="button"
-                className="necessidades-refresh"
-                disabled={
-                  paginaAtual ===
-                  1
-                }
-                onClick={
-                  () =>
-                    setPaginaAtual(
-                      (
-                        atual,
-                      ) =>
-                        Math.max(
-                          1,
-                          atual - 1,
-                        ),
-                    )
-                }
-              >
-                Anterior
-              </button>
-
-
-              {Array.from(
-                {
-                  length:
-                    totalPaginas,
-                },
-                (
-                  _,
-                  indice,
-                ) =>
-                  indice + 1,
-              ).map(
-                (
-                  pagina,
-                ) => (
-                  <button
-                    key={
-                      pagina
-                    }
-                    type="button"
-                    className="necessidades-refresh"
-                    onClick={
-                      () =>
-                        setPaginaAtual(
-                          pagina,
-                        )
-                    }
-                    disabled={
-                      pagina ===
-                      paginaAtual
-                    }
-                  >
-                    {
-                      pagina
-                    }
-                  </button>
-                ),
-              )}
-
-
-              <button
-                type="button"
-                className="necessidades-refresh"
-                disabled={
-                  paginaAtual ===
-                  totalPaginas
-                }
-                onClick={
-                  () =>
-                    setPaginaAtual(
-                      (
-                        atual,
-                      ) =>
-                        Math.min(
-                          totalPaginas,
-                          atual + 1,
-                        ),
-                    )
-                }
-              >
-                Próxima
-              </button>
-
-            </div>
-          )}
-
-        </section>
-      )}
-
-
-      {/* =================================================
           LISTA
       ================================================= */}
 
@@ -1298,8 +1152,13 @@ function NecessidadesPage() {
                         Pedidos pendentes
                       </span>
 
-                      <strong>
-                        +
+                      <strong
+                        className={
+                          pedidosPendentes < 0
+                            ? "necessidade-valor-negativo"
+                            : undefined
+                        }
+                      >
                         {
                           formatarNumero(
                             pedidosPendentes,
@@ -1316,8 +1175,13 @@ function NecessidadesPage() {
                         Estoque mínimo
                       </span>
 
-                      <strong>
-                        +
+                      <strong
+                        className={
+                          estoqueMinimo < 0
+                            ? "necessidade-valor-negativo"
+                            : undefined
+                        }
+                      >
                         {
                           formatarNumero(
                             estoqueMinimo,
@@ -1334,8 +1198,13 @@ function NecessidadesPage() {
                         Estoque disponível
                       </span>
 
-                      <strong>
-                        -
+                      <strong
+                        className={
+                          estoqueAtual < 0
+                            ? "necessidade-valor-negativo"
+                            : undefined
+                        }
+                      >
                         {
                           formatarNumero(
                             estoqueAtual,
@@ -1352,8 +1221,13 @@ function NecessidadesPage() {
                         Já programado
                       </span>
 
-                      <strong>
-                        -
+                      <strong
+                        className={
+                          jaProgramado < 0
+                            ? "necessidade-valor-negativo"
+                            : undefined
+                        }
+                      >
                         {
                           formatarNumero(
                             jaProgramado,
@@ -1643,6 +1517,29 @@ function NecessidadesPage() {
           )}
 
         </section>
+      )}
+
+
+      {necessidadesFiltradas.length >
+        0 && (
+        <PaginacaoPadrao
+          paginaAtual={
+            paginaAtual
+          }
+          totalPaginas={
+            totalPaginas
+          }
+          totalItens={
+            necessidadesFiltradas.length
+          }
+          itensPorPagina={
+            NECESSIDADES_POR_PAGINA
+          }
+          onPaginaChange={
+            setPaginaAtual
+          }
+          textoItem="produto"
+        />
       )}
 
     </div>

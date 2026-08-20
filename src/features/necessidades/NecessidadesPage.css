@@ -1232,7 +1232,7 @@
 .necessidade-card:hover {
   transform: translateY(-2px);
 
-  border-color: #b8c4d2;
+  border-color: #4c6964;
 
   box-shadow:
     0 7px 16px rgba(15, 23, 42, 0.10),
@@ -1611,43 +1611,6 @@
 
 
 /* =========================================================
-   PAGINAÇÃO
-========================================================= */
-
-/*
-   A segunda toolbar criada pela tela paginada fica
-   visualmente separada dos filtros.
-*/
-.necessidades-toolbar + .necessidades-toolbar {
-  margin-top: -4px;
-
-  background: #f8fafc;
-
-  border-color: #dbe3ec;
-}
-
-
-.necessidades-toolbar + .necessidades-toolbar > div:first-child strong {
-  color: #475569;
-
-  font-size: 0.72rem;
-}
-
-
-.necessidades-toolbar .necessidades-refresh:disabled {
-  background: #dbeafe;
-
-  color: #1d4ed8;
-
-  border-color: #93c5fd;
-
-  opacity: 1;
-
-  cursor: default;
-}
-
-
-/* =========================================================
    RESPONSIVIDADE DOS NOVOS DESTAQUES
 ========================================================= */
 
@@ -1760,5 +1723,96 @@
       10px
       12px
       12px;
+  }
+}
+
+
+/* =========================================================
+   PAGINAÇÃO PADRÃO - NECESSIDADES
+========================================================= */
+
+/*
+   O visual principal da paginação fica centralizado em:
+   src/components/paginacao/PaginacaoPadrao.css
+
+   Aqui controlamos somente o espaçamento dentro da
+   página de Necessidades.
+*/
+
+.necessidades-page .paginacao-padrao {
+  width: auto;
+
+  margin-top: 22px;
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE DA PAGINAÇÃO
+========================================================= */
+
+@media (
+  max-width: 820px
+) {
+  .necessidades-page .paginacao-padrao {
+    margin-top: 18px;
+  }
+}
+
+
+@media (
+  max-width: 520px
+) {
+  .necessidades-page .paginacao-padrao {
+    margin-top: 15px;
+  }
+}
+
+
+/* =========================================================
+   ESTOQUE DISPONÍVEL NEGATIVO
+========================================================= */
+
+/*
+   Valores positivos aparecem sem sinal.
+   Valores negativos mantêm o "-" da própria formatação
+   numérica e recebem destaque em vermelho.
+*/
+.necessidade-calculo-item
+.necessidade-valor-negativo {
+  color: #dc2626;
+
+  font-weight: 850;
+}
+
+
+/* =========================================================
+   ESPAÇO INFERIOR DO CARD DE NECESSIDADE
+========================================================= */
+
+/*
+   Quando não existe o bloco de tempo teórico, o bloco de
+   Injetoras disponíveis fica como último conteúdo do card.
+   Este ajuste cria uma folga inferior para que ele não fique
+   encostado no limite do card principal.
+*/
+.necessidade-capacidade:last-child {
+  margin-bottom: 18px;
+}
+
+
+@media (
+  max-width: 820px
+) {
+  .necessidade-capacidade:last-child {
+    margin-bottom: 14px;
+  }
+}
+
+
+@media (
+  max-width: 520px
+) {
+  .necessidade-capacidade:last-child {
+    margin-bottom: 12px;
   }
 }

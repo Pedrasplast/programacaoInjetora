@@ -20,6 +20,9 @@ import {
   supabase,
 } from "../../lib/supabaseClient";
 
+import PaginacaoPadrao
+  from "../../components/paginacao/PaginacaoPadrao";
+
 import "./EstoquePage.css";
 
 
@@ -98,6 +101,14 @@ function formatarDataHora(
 
 
 /* =========================================================
+   PAGINAÇÃO
+========================================================= */
+
+const PRODUTOS_POR_PAGINA =
+  15;
+
+
+/* =========================================================
    COMPONENTE
 ========================================================= */
 
@@ -119,6 +130,12 @@ function EstoquePage() {
     setBusca,
   ] =
     useState("");
+
+  const [
+    paginaAtual,
+    setPaginaAtual,
+  ] =
+    useState(1);
 
   const [
     carregando,
@@ -458,6 +475,80 @@ function EstoquePage() {
         busca,
       ],
     );
+
+
+  /* =====================================================
+     PAGINAÇÃO
+  ===================================================== */
+
+  const totalPaginas =
+    useMemo(
+      () =>
+        Math.max(
+          1,
+          Math.ceil(
+            produtosFiltrados.length /
+            PRODUTOS_POR_PAGINA,
+          ),
+        ),
+      [
+        produtosFiltrados.length,
+      ],
+    );
+
+
+  const produtosPaginados =
+    useMemo(
+      () => {
+        const inicio =
+          (
+            paginaAtual -
+            1
+          ) *
+          PRODUTOS_POR_PAGINA;
+
+
+        return produtosFiltrados.slice(
+          inicio,
+          inicio +
+          PRODUTOS_POR_PAGINA,
+        );
+      },
+      [
+        produtosFiltrados,
+        paginaAtual,
+      ],
+    );
+
+
+  useEffect(
+    () => {
+      setPaginaAtual(
+        1,
+      );
+    },
+    [
+      busca,
+    ],
+  );
+
+
+  useEffect(
+    () => {
+      if (
+        paginaAtual >
+        totalPaginas
+      ) {
+        setPaginaAtual(
+          totalPaginas,
+        );
+      }
+    },
+    [
+      paginaAtual,
+      totalPaginas,
+    ],
+  );
 
 
   /* =====================================================
@@ -944,153 +1035,177 @@ function EstoquePage() {
 
           </div>
         ) : (
-          <div className="estoque-table-wrapper">
+          <>
 
-            <table className="estoque-table">
+            <div className="estoque-table-wrapper">
 
-              <thead>
+              <table className="estoque-table">
 
-                <tr>
+                <thead>
 
-                  <th>
-                    Código
-                  </th>
+                  <tr>
 
-                  <th>
-                    Produto
-                  </th>
+                    <th>
+                      Código
+                    </th>
 
-                  <th>
-                    Estoque físico
-                  </th>
+                    <th>
+                      Produto
+                    </th>
 
-                  <th>
-                    Reservado
-                  </th>
+                    <th>
+                      Estoque físico
+                    </th>
 
-                  <th>
-                    Estoque mínimo
-                  </th>
+                    <th>
+                      Reservado
+                    </th>
 
-                  <th>
-                    Situação
-                  </th>
+                    <th>
+                      Estoque mínimo
+                    </th>
 
-                </tr>
+                    <th>
+                      Situação
+                    </th>
 
-              </thead>
+                  </tr>
 
-
-              <tbody>
-
-                {produtosFiltrados.map(
-                  (
-                    produto,
-                  ) => {
-                    const item =
-                      estoques[
-                        produto.id
-                      ] ||
-                      {};
+                </thead>
 
 
-                    const situacao =
-                      obterSituacao(
-                        produto,
-                      );
+                <tbody>
 
-
-                    return (
-                      <tr
-                        key={
+                  {produtosPaginados.map(
+                    (
+                      produto,
+                    ) => {
+                      const item =
+                        estoques[
                           produto.id
-                        }
-                      >
-
-                        <td>
-
-                          <strong className="estoque-codigo">
-                            {
-                              produto.codigo
-                            }
-                          </strong>
-
-                          <span className="estoque-unidade">
-                            {
-                              produto.unidade
-                            }
-                          </span>
-
-                        </td>
+                        ] ||
+                        {};
 
 
-                        <td>
-                          {
-                            produto.descricao
+                      const situacao =
+                        obterSituacao(
+                          produto,
+                        );
+
+
+                      return (
+                        <tr
+                          key={
+                            produto.id
                           }
-                        </td>
+                        >
+
+                          <td>
+
+                            <strong className="estoque-codigo">
+                              {
+                                produto.codigo
+                              }
+                            </strong>
+
+                            <span className="estoque-unidade">
+                              {
+                                produto.unidade
+                              }
+                            </span>
+
+                          </td>
 
 
-                        <td>
-                          <strong>
+                          <td>
+                            {
+                              produto.descricao
+                            }
+                          </td>
+
+
+                          <td>
+                            <strong>
+                              {
+                                formatarNumero(
+                                  item.quantidade_disponivel,
+                                  3,
+                                )
+                              }
+                            </strong>
+                          </td>
+
+
+                          <td>
                             {
                               formatarNumero(
-                                item.quantidade_disponivel,
+                                item.quantidade_reservada,
                                 3,
                               )
                             }
-                          </strong>
-                        </td>
+                          </td>
 
 
-                        <td>
-                          {
-                            formatarNumero(
-                              item.quantidade_reservada,
-                              3,
-                            )
-                          }
-                        </td>
+                          <td>
+
+                            <strong>
+                              {
+                                formatarNumero(
+                                  produto.estoque_minimo,
+                                  3,
+                                )
+                              }
+                            </strong>
+
+                          </td>
 
 
-                        <td>
+                          <td>
 
-                          <strong>
-                            {
-                              formatarNumero(
-                                produto.estoque_minimo,
-                                3,
-                              )
-                            }
-                          </strong>
+                            <span
+                              className={
+                                `estoque-status ${situacao.classe}`
+                              }
+                            >
+                              {
+                                situacao.texto
+                              }
+                            </span>
 
-                        </td>
+                          </td>
+
+                        </tr>
+                      );
+                    },
+                  )}
+
+                </tbody>
+
+              </table>
+
+            </div>
 
 
-                        <td>
+            <PaginacaoPadrao
+              paginaAtual={
+                paginaAtual
+              }
+              totalPaginas={
+                totalPaginas
+              }
+              totalItens={
+                produtosFiltrados.length
+              }
+              itensPorPagina={
+                PRODUTOS_POR_PAGINA
+              }
+              onPaginaChange={
+                setPaginaAtual
+              }
+              textoItem="produto"
+            />
 
-                          <span
-                            className={
-                              `estoque-status ${situacao.classe}`
-                            }
-                          >
-                            {
-                              situacao.texto
-                            }
-                          </span>
-
-                        </td>
-
-                      </tr>
-                    );
-                  },
-                )}
-
-              </tbody>
-
-            </table>
-
-          </div>
+          </>
         )}
 
       </section>

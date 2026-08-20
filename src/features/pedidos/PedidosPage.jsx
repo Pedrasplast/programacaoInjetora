@@ -15,12 +15,16 @@ import {
   Save,
   Search,
   ShoppingCart,
+  TriangleAlert,
   X,
 } from "lucide-react";
 
 import {
   supabase,
 } from "../../lib/supabaseClient";
+
+import PaginacaoPadrao
+  from "../../components/paginacao/PaginacaoPadrao";
 
 import "./PedidosPage.css";
 
@@ -56,6 +60,122 @@ function obterHojeLocal() {
     );
 
   return `${ano}-${mes}-${dia}`;
+}
+
+
+/* =========================================================
+   ENTREGA ATRASADA
+========================================================= */
+
+function pedidoEstaAtrasado(
+  pedido,
+) {
+  const ativo =
+    pedido?.status ===
+      "aberto" ||
+    pedido?.status ===
+      "parcial";
+
+
+  if (
+    !ativo ||
+    !pedido?.data_entrega
+  ) {
+    return false;
+  }
+
+
+  return (
+    String(
+      pedido.data_entrega,
+    ).slice(
+      0,
+      10,
+    ) <
+    obterHojeLocal()
+  );
+}
+
+
+function calcularDiasAtraso(
+  dataEntrega,
+) {
+  if (
+    !dataEntrega
+  ) {
+    return 0;
+  }
+
+
+  const [
+    anoEntrega,
+    mesEntrega,
+    diaEntrega,
+  ] =
+    String(
+      dataEntrega,
+    )
+      .slice(
+        0,
+        10,
+      )
+      .split(
+        "-",
+      )
+      .map(
+        Number,
+      );
+
+
+  const [
+    anoHoje,
+    mesHoje,
+    diaHoje,
+  ] =
+    obterHojeLocal()
+      .split(
+        "-",
+      )
+      .map(
+        Number,
+      );
+
+
+  if (
+    !anoEntrega ||
+    !mesEntrega ||
+    !diaEntrega
+  ) {
+    return 0;
+  }
+
+
+  const entregaUtc =
+    Date.UTC(
+      anoEntrega,
+      mesEntrega - 1,
+      diaEntrega,
+    );
+
+
+  const hojeUtc =
+    Date.UTC(
+      anoHoje,
+      mesHoje - 1,
+      diaHoje,
+    );
+
+
+  return Math.max(
+    Math.floor(
+      (
+        hojeUtc -
+        entregaUtc
+      ) /
+      86400000,
+    ),
+    0,
+  );
 }
 
 
@@ -799,6 +919,18 @@ function PedidosPage() {
             pedido,
           ) => {
             if (
+              filtroStatus ===
+              "atrasados"
+            ) {
+              if (
+                !pedidoEstaAtrasado(
+                  pedido,
+                )
+              ) {
+                return false;
+              }
+
+            } else if (
               filtroStatus !==
                 "todos" &&
               pedido.status !==
@@ -928,26 +1060,6 @@ function PedidosPage() {
   );
 
 
-  const inicioExibicao =
-    pedidosFiltrados.length ===
-      0
-      ? 0
-      : (
-          paginaAtual -
-          1
-        ) *
-          PEDIDOS_POR_PAGINA +
-        1;
-
-
-  const fimExibicao =
-    Math.min(
-      paginaAtual *
-        PEDIDOS_POR_PAGINA,
-      pedidosFiltrados.length,
-    );
-
-
   /* =====================================================
      RESUMO
   ===================================================== */
@@ -967,10 +1079,6 @@ function PedidosPage() {
 
         const produtosAtivos =
           new Set();
-
-
-        const hoje =
-          obterHojeLocal();
 
 
         pedidos.forEach(
@@ -1015,10 +1123,9 @@ function PedidosPage() {
 
 
             if (
-              ativo &&
-              pedido.data_entrega &&
-              pedido.data_entrega <
-                hoje
+              pedidoEstaAtrasado(
+                pedido,
+              )
             ) {
               atrasados +=
                 1;
@@ -1221,7 +1328,14 @@ function PedidosPage() {
         </div>
 
 
-        <div className="pedidos-resumo-card">
+        <div
+          className={
+            resumo.atrasados >
+            0
+              ? "pedidos-resumo-card pedidos-resumo-card-atrasados"
+              : "pedidos-resumo-card"
+          }
+        >
 
           <span>
             Pedidos atrasados
@@ -1569,7 +1683,7 @@ function PedidosPage() {
               {
                 pedidosFiltrados.length === 0
                   ? "Nenhum pedido encontrado."
-                  : `Exibindo ${inicioExibicao} a ${fimExibicao} de ${pedidosFiltrados.length} pedido(s).`
+                  : `${pedidosFiltrados.length} pedido(s) encontrado(s).`
               }
             </p>
 
@@ -1622,6 +1736,10 @@ function PedidosPage() {
             >
               <option value="aberto">
                 Somente abertos
+              </option>
+
+              <option value="atrasados">
+                Entregas atrasadas
               </option>
 
               <option value="parcial">
@@ -1678,12 +1796,30 @@ function PedidosPage() {
                   );
 
 
+                const atrasado =
+                  pedidoEstaAtrasado(
+                    pedido,
+                  );
+
+
+                const diasAtraso =
+                  atrasado
+                    ? calcularDiasAtraso(
+                        pedido.data_entrega,
+                      )
+                    : 0;
+
+
                 return (
                   <article
                     key={
                       pedido.id
                     }
-                    className="pedido-card"
+                    className={
+                      atrasado
+                        ? "pedido-card pedido-card-atrasado"
+                        : "pedido-card"
+                    }
                   >
 
                     <div className="pedido-card-top">
@@ -1711,6 +1847,27 @@ function PedidosPage() {
 
 
                       <div className="pedido-card-badges">
+
+                        {atrasado && (
+                          <span className="pedido-atrasado-badge">
+
+                            <TriangleAlert
+                              size={13}
+                            />
+
+                            Entrega atrasada
+                            {" • "}
+                            {diasAtraso}
+                            {
+                              diasAtraso ===
+                                1
+                                ? " dia"
+                                : " dias"
+                            }
+
+                          </span>
+                        )}
+
 
                         <span
                           className={
@@ -1757,7 +1914,13 @@ function PedidosPage() {
                       </div>
 
 
-                      <div>
+                      <div
+                        className={
+                          atrasado
+                            ? "pedido-entrega pedido-entrega-atrasada"
+                            : "pedido-entrega"
+                        }
+                      >
 
                         <span>
                           Entrega
@@ -1770,6 +1933,20 @@ function PedidosPage() {
                             )
                           }
                         </strong>
+
+
+                        {atrasado && (
+                          <small>
+                            Vencida há {
+                              diasAtraso
+                            } {
+                              diasAtraso ===
+                                1
+                                ? "dia"
+                                : "dias"
+                            }
+                          </small>
+                        )}
 
                       </div>
 
@@ -1939,120 +2116,25 @@ function PedidosPage() {
         )}
 
 
-        {pedidosFiltrados.length >
-          PEDIDOS_POR_PAGINA && (
-          <div
-            style={{
-              display:
-                "flex",
-              alignItems:
-                "center",
-              justifyContent:
-                "center",
-              gap:
-                "8px",
-              flexWrap:
-                "wrap",
-              marginTop:
-                "20px",
-            }}
-          >
+        <PaginacaoPadrao
+          paginaAtual={
+            paginaAtual
+          }
+          totalPaginas={
+            totalPaginas
+          }
+          totalItens={
+            pedidosFiltrados.length
+          }
+          itensPorPagina={
+            PEDIDOS_POR_PAGINA
+          }
+          onPaginaChange={
+            setPaginaAtual
+          }
+          textoItem="pedido"
+        />
 
-            <button
-              type="button"
-              className="pedido-edit-button"
-              disabled={
-                paginaAtual ===
-                1
-              }
-              onClick={
-                () =>
-                  setPaginaAtual(
-                    (
-                      atual,
-                    ) =>
-                      Math.max(
-                        1,
-                        atual - 1,
-                      ),
-                  )
-              }
-            >
-              Anterior
-            </button>
-
-
-            {Array.from(
-              {
-                length:
-                  totalPaginas,
-              },
-              (
-                _,
-                indice,
-              ) =>
-                indice + 1,
-            ).map(
-              (
-                pagina,
-              ) => (
-                <button
-                  key={
-                    pagina
-                  }
-                  type="button"
-                  className="pedido-edit-button"
-                  onClick={
-                    () =>
-                      setPaginaAtual(
-                        pagina,
-                      )
-                  }
-                  style={
-                    pagina ===
-                    paginaAtual
-                      ? {
-                          fontWeight:
-                            700,
-                          textDecoration:
-                            "underline",
-                        }
-                      : undefined
-                  }
-                >
-                  {
-                    pagina
-                  }
-                </button>
-              ),
-            )}
-
-
-            <button
-              type="button"
-              className="pedido-edit-button"
-              disabled={
-                paginaAtual ===
-                totalPaginas
-              }
-              onClick={
-                () =>
-                  setPaginaAtual(
-                    (
-                      atual,
-                    ) =>
-                      Math.min(
-                        totalPaginas,
-                        atual + 1,
-                      ),
-                  )
-              }
-            >
-              Próxima
-            </button>
-
-          </div>
-        )}
 
       </section>
 

@@ -31,6 +31,9 @@ function criarConfiguracaoPadrao(
   injetora,
 ) {
   return {
+    id:
+      null,
+
     injetora_id:
       injetora.id,
 
@@ -376,6 +379,9 @@ function ProdutoInjetoraPage() {
 
 
                 return {
+                  id:
+                    existente.id,
+
                   injetora_id:
                     injetora.id,
 
@@ -538,34 +544,28 @@ function ProdutoInjetoraPage() {
 
                   permitido,
 
-                  ciclo_segundos:
-                    permitido
-                      ? item.ciclo_segundos
-                      : "",
-
-                  cavidades:
-                    permitido
-                      ? item.cavidades ||
-                        1
-                      : 1,
+                  /*
+                    Ciclo e cavidades NÃO são alterados aqui.
+                    Esses dois campos pertencem à tela Processo.
+                  */
 
                   eficiencia_percentual:
                     permitido
                       ? item.eficiencia_percentual ||
                         100
-                      : 100,
+                      : item.eficiencia_percentual,
 
                   setup_minutos:
                     permitido
                       ? item.setup_minutos ||
                         0
-                      : 0,
+                      : item.setup_minutos,
 
                   prioridade_maquina:
                     permitido
                       ? item.prioridade_maquina ||
                         1
-                      : 1,
+                      : item.prioridade_maquina,
                 };
               },
             ),
@@ -677,16 +677,6 @@ function ProdutoInjetoraPage() {
           const configuracao
           of permitidas
         ) {
-          const ciclo =
-            Number(
-              configuracao.ciclo_segundos,
-            );
-
-          const cavidades =
-            Number(
-              configuracao.cavidades,
-            );
-
           const eficiencia =
             Number(
               configuracao.eficiencia_percentual,
@@ -701,34 +691,6 @@ function ProdutoInjetoraPage() {
             Number(
               configuracao.prioridade_maquina,
             );
-
-
-          if (
-            !ciclo ||
-            ciclo <=
-              0
-          ) {
-            setErro(
-              `Informe um ciclo válido para ${configuracao.nome}.`,
-            );
-
-            return;
-          }
-
-
-          if (
-            !Number.isInteger(
-              cavidades,
-            ) ||
-            cavidades <=
-              0
-          ) {
-            setErro(
-              `Informe uma quantidade válida de cavidades para ${configuracao.nome}.`,
-            );
-
-            return;
-          }
 
 
           if (
@@ -787,90 +749,160 @@ function ProdutoInjetoraPage() {
 
 
         try {
-          const registros =
-            configuracoes.map(
-              (
-                configuracao,
-              ) => ({
-                produto_id:
-                  produtoSelecionadoId,
+          /*
+            IMPORTANTE:
+            Ciclo e cavidades não são gravados por esta tela.
 
-                injetora_id:
-                  configuracao.injetora_id,
+            Relações já existentes:
+            - atualizam somente permissão, eficiência, setup,
+              prioridade e observação.
 
-                permitido:
-                  Boolean(
-                    configuracao.permitido,
-                  ),
+            Relações novas:
+            - são criadas somente quando a máquina é habilitada;
+            - ciclo inicia como NULL;
+            - cavidades recebe 1 apenas como valor técnico inicial
+              exigido pelo banco;
+            - a primeira medição em Processo substitui os valores
+              de ciclo e cavidades automaticamente.
+          */
 
-                ciclo_segundos:
-                  configuracao.permitido
-                    ? Number(
-                        configuracao.ciclo_segundos,
-                      )
-                    : null,
-
-                cavidades:
-                  configuracao.permitido
-                    ? Number(
-                        configuracao.cavidades,
-                      )
-                    : 1,
-
-                eficiencia_percentual:
-                  configuracao.permitido
-                    ? Number(
-                        configuracao.eficiencia_percentual,
-                      )
-                    : 100,
-
-                setup_minutos:
-                  configuracao.permitido
-                    ? Number(
-                        configuracao.setup_minutos,
-                      )
-                    : 0,
-
-                prioridade_maquina:
-                  configuracao.permitido
-                    ? Number(
-                        configuracao.prioridade_maquina,
-                      )
-                    : 1,
-
-                observacao:
-                  configuracao.observacao
-                    ?.trim() ||
-                  null,
-              }),
-            );
-
-
-          const {
-            error,
-          } =
-            await supabase
-              .from(
-                "produto_injetora",
-              )
-              .upsert(
-                registros,
-                {
-                  onConflict:
-                    "produto_id,injetora_id",
-                },
-              );
-
-
-          if (
-            error
+          for (
+            const configuracao
+            of configuracoes
           ) {
-            throw error;
+            const dadosEditaveis = {
+              permitido:
+                Boolean(
+                  configuracao.permitido,
+                ),
+
+              eficiencia_percentual:
+                configuracao.permitido
+                  ? Number(
+                      configuracao.eficiencia_percentual,
+                    )
+                  : Number(
+                      configuracao.eficiencia_percentual ||
+                      100,
+                    ),
+
+              setup_minutos:
+                configuracao.permitido
+                  ? Number(
+                      configuracao.setup_minutos,
+                    )
+                  : Number(
+                      configuracao.setup_minutos ||
+                      0,
+                    ),
+
+              prioridade_maquina:
+                configuracao.permitido
+                  ? Number(
+                      configuracao.prioridade_maquina,
+                    )
+                  : Number(
+                      configuracao.prioridade_maquina ||
+                      1,
+                    ),
+
+              observacao:
+                configuracao.observacao
+                  ?.trim() ||
+                null,
+            };
+
+
+            /*
+              Relação já existente:
+              nunca envia ciclo_segundos ou cavidades.
+            */
+
+            if (
+              configuracao.id
+            ) {
+              const {
+                error,
+              } =
+                await supabase
+                  .from(
+                    "produto_injetora",
+                  )
+                  .update(
+                    dadosEditaveis,
+                  )
+                  .eq(
+                    "id",
+                    configuracao.id,
+                  );
+
+
+              if (
+                error
+              ) {
+                throw error;
+              }
+
+
+              continue;
+            }
+
+
+            /*
+              Se nunca existiu relação e continua desabilitada,
+              não há necessidade de criar registro no banco.
+            */
+
+            if (
+              !configuracao.permitido
+            ) {
+              continue;
+            }
+
+
+            /*
+              Nova relação habilitada.
+
+              O valor 1 em cavidades é apenas bootstrap técnico,
+              pois a coluna é obrigatória no schema atual.
+              A medição feita em Processo passa a ser a fonte
+              definitiva deste campo.
+            */
+
+            const {
+              error,
+            } =
+              await supabase
+                .from(
+                  "produto_injetora",
+                )
+                .insert({
+                  produto_id:
+                    produtoSelecionadoId,
+
+                  injetora_id:
+                    configuracao.injetora_id,
+
+                  ...dadosEditaveis,
+
+                  ciclo_segundos:
+                    null,
+
+                  cavidades:
+                    1,
+                });
+
+
+            if (
+              error
+            ) {
+              throw error;
+            }
           }
 
 
           setMensagem(
-            "Parâmetros das injetoras salvos com sucesso.",
+            "Configurações salvas. Ciclo e cavidades permanecem controlados pela tela Processo.",
           );
 
 
@@ -1021,9 +1053,9 @@ function ProdutoInjetoraPage() {
           <p>
             Defina em quais injetoras
             cada produto pode ser
-            produzido e informe os
-            parâmetros específicos de
-            cada máquina.
+            produzido. Ciclo e cavidades
+            são alimentados automaticamente
+            pelas medições da tela Processo.
           </p>
 
         </div>
@@ -1416,25 +1448,15 @@ function ProdutoInjetoraPage() {
 
                               step="0.001"
 
-                              disabled={
-                                !configuracao.permitido
-                              }
+                              disabled
 
                               value={
                                 configuracao.ciclo_segundos
                               }
 
-                              onChange={(
-                                event,
-                              ) =>
-                                alterarConfiguracao(
-                                  configuracao.injetora_id,
-                                  "ciclo_segundos",
-                                  event.target.value,
-                                )
-                              }
+                              placeholder="Aguardando Processo"
 
-                              placeholder="Ex.: 42"
+                              title="Campo atualizado automaticamente pela tela Processo."
                             />
 
                           </div>
@@ -1456,23 +1478,13 @@ function ProdutoInjetoraPage() {
 
                               step="1"
 
-                              disabled={
-                                !configuracao.permitido
-                              }
+                              disabled
 
                               value={
                                 configuracao.cavidades
                               }
 
-                              onChange={(
-                                event,
-                              ) =>
-                                alterarConfiguracao(
-                                  configuracao.injetora_id,
-                                  "cavidades",
-                                  event.target.value,
-                                )
-                              }
+                              title="Campo atualizado automaticamente pela tela Processo."
                             />
 
                           </div>
