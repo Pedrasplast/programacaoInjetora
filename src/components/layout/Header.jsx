@@ -14,8 +14,6 @@ import "./Header.css";
 function Header({
   usuario,
   session,
-  telaAtiva,
-  onTelaChange,
   onLogout,
 }) {
   const nomeUsuario =
@@ -26,10 +24,6 @@ function Header({
 
   return (
     <header className="system-header">
-
-      {/* =================================================
-          MARCA
-      ================================================= */}
 
       <div className="system-brand">
 
@@ -57,26 +51,12 @@ function Header({
       </div>
 
 
-      {/* =================================================
-          NAVEGAÇÃO
-      ================================================= */}
-
       <Navbar
         perfil={
           usuario?.perfil
         }
-        telaAtiva={
-          telaAtiva
-        }
-        onTelaChange={
-          onTelaChange
-        }
       />
 
-
-      {/* =================================================
-          USUÁRIO
-      ================================================= */}
 
       <div className="system-user">
 

@@ -41,6 +41,8 @@
   font-size: 0.76rem;
   font-weight: 700;
 
+  text-decoration: none;
+
   cursor: pointer;
 
   transition:
@@ -83,17 +85,6 @@
 @media (
   max-width: 850px
 ) {
-  .system-header {
-    flex-wrap: wrap;
-
-    height: auto;
-
-    padding:
-      14px
-      16px;
-  }
-
-
   .system-navigation {
     order: 3;
 
@@ -148,6 +139,7 @@
     white-space: nowrap;
   }
 }
+
 
 .system-nav-button:nth-child(9) {
   grid-column:

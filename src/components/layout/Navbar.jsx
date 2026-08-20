@@ -3,6 +3,10 @@ import React, {
 } from "react";
 
 import {
+  NavLink,
+} from "react-router-dom";
+
+import {
   podeAcessarTela,
 } from "../permissoes/Permissoes";
 
@@ -15,8 +19,6 @@ import "./Navbar.css";
 
 function Navbar({
   perfil,
-  telaAtiva,
-  onTelaChange,
 }) {
   const telasPermitidas =
     useMemo(
@@ -47,27 +49,20 @@ function Navbar({
             tela.icone;
 
 
-          const ativa =
-            telaAtiva ===
-            tela.id;
-
-
           return (
-            <button
+            <NavLink
               key={
                 tela.id
               }
-              type="button"
-              className={
-                ativa
+              to={
+                tela.rota
+              }
+              className={({
+                isActive,
+              }) =>
+                isActive
                   ? "system-nav-button active"
                   : "system-nav-button"
-              }
-              onClick={
-                () =>
-                  onTelaChange(
-                    tela.id,
-                  )
               }
             >
 
@@ -79,7 +74,7 @@ function Navbar({
                 {tela.nome}
               </span>
 
-            </button>
+            </NavLink>
           );
         },
       )}

@@ -4,18 +4,18 @@ import {
   LoaderCircle,
 } from "lucide-react";
 
-import "./AppLoading.css";
+import "./PageLoading.css";
 
 
-function AppLoading({
+function PageLoading({
   texto =
-    "Carregando sistema...",
+    "Carregando tela...",
 }) {
   return (
-    <div className="app-loading">
+    <div className="page-loading">
 
       <LoaderCircle
-        size={34}
+        size={28}
         className="app-spinner"
       />
 
@@ -28,4 +28,4 @@ function AppLoading({
 }
 
 
-export default AppLoading;
+export default PageLoading;

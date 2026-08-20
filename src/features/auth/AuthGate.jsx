@@ -1,18 +1,23 @@
 import React from "react";
 
-import AppLayout from "../../components/layout/AppLayout";
+import AppLoading
+  from "../../components/loading/AppLoading";
 
-import AppLoading from "../../components/loading/AppLoading";
+import useAuth
+  from "../../hooks/useAuth";
 
-import useAuth from "../../hooks/useAuth";
+import AppRouter
+  from "../../router/AppRouter";
 
-import useNavegacao from "../../hooks/useNavegacao";
+import LoginPage
+  from "./LoginPage";
 
-import LoginPage from "./LoginPage";
+import PrimeiroAcessoPage
+  from "./PrimeiroAcessoPage";
 
-import PrimeiroAcessoPage from "./PrimeiroAcessoPage";
+import AcessoBloqueadoPage
+  from "./AcessoBloqueadoPage";
 
-import AcessoBloqueadoPage from "./AcessoBloqueadoPage";
 
 function AuthGate() {
   const {
@@ -24,60 +29,76 @@ function AuthGate() {
     login,
     logout,
     concluirPrimeiroAcesso,
-  } = useAuth();
+  } =
+    useAuth();
 
-  const { telaAtiva, navegarPara, voltarParaInicio, resetarNavegacao } =
-    useNavegacao(usuario?.perfil);
-
-  /* =====================================================
-     LOGOUT
-  ===================================================== */
 
   async function handleLogout() {
     try {
       await logout();
 
-      resetarNavegacao();
-    } catch (error) {
-      console.error("Erro ao sair:", error);
+    } catch (
+      error
+    ) {
+      console.error(
+        "Erro ao sair:",
+        error,
+      );
     }
   }
 
-  /* =====================================================
-     PRIMEIRO ACESSO
-  ===================================================== */
 
-  async function handlePrimeiroAcesso(novaSenha, confirmarSenha) {
-    await concluirPrimeiroAcesso(novaSenha, confirmarSenha);
-
-    voltarParaInicio();
+  async function handlePrimeiroAcesso(
+    novaSenha,
+    confirmarSenha,
+  ) {
+    await concluirPrimeiroAcesso(
+      novaSenha,
+      confirmarSenha,
+    );
   }
 
-  /* =====================================================
-     LOADING
-  ===================================================== */
 
-  if (authLoading) {
-    return <AppLoading texto="Carregando sistema..." />;
+  if (
+    authLoading
+  ) {
+    return (
+      <AppLoading
+        texto="Carregando sistema..."
+      />
+    );
   }
 
-  if (session && usuarioLoading) {
-    return <AppLoading texto="Validando seu acesso..." />;
+
+  if (
+    session &&
+    usuarioLoading
+  ) {
+    return (
+      <AppLoading
+        texto="Validando seu acesso..."
+      />
+    );
   }
 
-  /* =====================================================
-     LOGIN
-  ===================================================== */
 
-  if (!session) {
-    return <LoginPage onLogin={login} />;
+  if (
+    !session
+  ) {
+    return (
+      <LoginPage
+        onLogin={
+          login
+        }
+      />
+    );
   }
 
-  /* =====================================================
-     SEM PERFIL
-  ===================================================== */
 
-  if (usuarioError || !usuario) {
+  if (
+    usuarioError ||
+    !usuario
+  ) {
     return (
       <AcessoBloqueadoPage
         titulo="Acesso não liberado"
@@ -85,52 +106,62 @@ function AuthGate() {
           usuarioError ||
           "Seu usuário não possui um perfil cadastrado no sistema."
         }
-        onLogout={handleLogout}
+        onLogout={
+          handleLogout
+        }
       />
     );
   }
 
-  /* =====================================================
-     USUÁRIO INATIVO
-  ===================================================== */
 
-  if (!usuario.ativo) {
+  if (
+    !usuario.ativo
+  ) {
     return (
       <AcessoBloqueadoPage
         titulo="Usuário desativado"
         mensagem="Seu acesso está desativado. Procure o administrador do sistema."
-        onLogout={handleLogout}
+        onLogout={
+          handleLogout
+        }
       />
     );
   }
 
-  /* =====================================================
-     PRIMEIRO ACESSO
-  ===================================================== */
 
-  if (usuario.primeiro_acesso) {
+  if (
+    usuario.primeiro_acesso
+  ) {
     return (
       <PrimeiroAcessoPage
-        usuario={usuario}
-        onConcluir={handlePrimeiroAcesso}
-        onLogout={handleLogout}
+        usuario={
+          usuario
+        }
+        onConcluir={
+          handlePrimeiroAcesso
+        }
+        onLogout={
+          handleLogout
+        }
       />
     );
   }
 
-  /* =====================================================
-     SISTEMA
-  ===================================================== */
 
   return (
-    <AppLayout
-      usuario={usuario}
-      session={session}
-      telaAtiva={telaAtiva}
-      onTelaChange={navegarPara}
-      onLogout={handleLogout}
+    <AppRouter
+      usuario={
+        usuario
+      }
+      session={
+        session
+      }
+      onLogout={
+        handleLogout
+      }
     />
   );
 }
+
 
 export default AuthGate;

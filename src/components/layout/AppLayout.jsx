@@ -1,25 +1,54 @@
-import React from "react";
+import React, {
+  Suspense,
+} from "react";
 
-import Header from "./Header";
+import {
+  Outlet,
+} from "react-router-dom";
 
-import TelaAtual from "../navegacao/TelaAtual";
+import Header
+  from "./Header";
+
+import PageLoading
+  from "../loading/PageLoading";
 
 import "./AppLayout.css";
 
-function AppLayout({ usuario, session, telaAtiva, onTelaChange, onLogout }) {
+
+function AppLayout({
+  usuario,
+  session,
+  onLogout,
+}) {
   return (
     <div className="system-page">
+
       <Header
-        usuario={usuario}
-        session={session}
-        telaAtiva={telaAtiva}
-        onTelaChange={onTelaChange}
-        onLogout={onLogout}
+        usuario={
+          usuario
+        }
+        session={
+          session
+        }
+        onLogout={
+          onLogout
+        }
       />
 
-      <TelaAtual tela={telaAtiva} usuario={usuario} />
+
+      <Suspense
+        fallback={
+          <PageLoading />
+        }
+      >
+
+        <Outlet />
+
+      </Suspense>
+
     </div>
   );
 }
+
 
 export default AppLayout;
