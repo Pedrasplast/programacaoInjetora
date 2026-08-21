@@ -1,0 +1,330 @@
+/* =========================================================
+   CAPACIDADE DIÁRIA
+========================================================= */
+
+.capacidade-diaria-card { 
+
+    margin-bottom:
+    18px;
+
+  padding:
+    22px;
+
+  background:
+    #ffffff;
+
+  border:
+    1px
+    solid
+    #e2e8f0;
+
+  border-radius:
+    14px;
+
+  box-shadow:
+    0
+    4px
+    14px
+    rgba(
+      15,
+      23,
+      42,
+      0.035
+    );
+}
+
+
+.capacidade-diaria-card-vazio {
+  opacity:
+    0.82;
+}
+
+
+.capacidade-diaria-header {
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  gap:
+    12px;
+}
+
+
+.capacidade-diaria-icon {
+  width:
+    42px;
+
+  height:
+    42px;
+
+  flex:
+    0
+    0
+    auto;
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  background:
+    #eff6ff;
+
+  color:
+    #2563eb;
+
+  border-radius:
+    10px;
+}
+
+
+.capacidade-diaria-header h2 {
+  margin:
+    0;
+
+  color:
+    #0f172a;
+
+  font-size:
+    1rem;
+}
+
+
+.capacidade-diaria-header p {
+  margin:
+    4px
+    0
+    0;
+
+  color:
+    #64748b;
+
+  font-size:
+    0.78rem;
+
+  line-height:
+    1.45;
+}
+
+
+.capacidade-diaria-grid {
+  display:
+    grid;
+
+  grid-template-columns:
+    repeat(
+      4,
+      minmax(
+        0,
+        1fr
+      )
+    );
+
+  gap:
+    12px;
+
+  margin-top:
+    18px;
+}
+
+
+.capacidade-diaria-item {
+  min-width:
+    0;
+
+  padding:
+    16px;
+
+  background:
+    #f8fafc;
+
+  border:
+    1px
+    solid
+    #e2e8f0;
+
+  border-radius:
+    11px;
+}
+
+
+.capacidade-diaria-item-principal {
+  background:
+    #eff6ff;
+
+  border-color:
+    #bfdbfe;
+}
+
+
+.capacidade-diaria-item-topo {
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  gap:
+    7px;
+
+  margin-bottom:
+    10px;
+
+  color:
+    #64748b;
+
+  font-size:
+    0.72rem;
+
+  font-weight:
+    700;
+}
+
+
+.capacidade-diaria-item-principal
+.capacidade-diaria-item-topo {
+  color:
+    #2563eb;
+}
+
+
+.capacidade-diaria-item strong {
+  display:
+    block;
+
+  color:
+    #0f172a;
+
+  font-size:
+    1.45rem;
+
+  line-height:
+    1.1;
+}
+
+
+.capacidade-diaria-item small {
+  display:
+    block;
+
+  margin-top:
+    5px;
+
+  color:
+    #94a3b8;
+
+  font-size:
+    0.68rem;
+
+  font-weight:
+    700;
+}
+
+
+.capacidade-diaria-base {
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    space-between;
+
+  gap:
+    16px;
+
+  margin-top:
+    14px;
+
+  padding-top:
+    14px;
+
+  border-top:
+    1px
+    solid
+    #e2e8f0;
+}
+
+
+.capacidade-diaria-base span {
+  color:
+    #94a3b8;
+
+  font-size:
+    0.68rem;
+
+  font-weight:
+    700;
+
+  text-transform:
+    uppercase;
+
+  letter-spacing:
+    0.06em;
+}
+
+
+.capacidade-diaria-base strong {
+  color:
+    #475569;
+
+  font-size:
+    0.74rem;
+
+  text-align:
+    right;
+}
+
+
+@media (
+  max-width: 850px
+) {
+  .capacidade-diaria-grid {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(
+          0,
+          1fr
+        )
+      );
+  }
+}
+
+
+@media (
+  max-width: 520px
+) {
+  .capacidade-diaria-card {
+    padding:
+      18px;
+  }
+
+
+  .capacidade-diaria-grid {
+    grid-template-columns:
+      1fr;
+  }
+
+
+  .capacidade-diaria-base {
+    align-items:
+      flex-start;
+
+    flex-direction:
+      column;
+  }
+
+
+  .capacidade-diaria-base strong {
+    text-align:
+      left;
+  }
+}

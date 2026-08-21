@@ -30,6 +30,7 @@ export const PERMISSOES_TELAS = {
     "programacao",
     "integracao-omie",
     "usuarios",
+    "decisao-producao",
   ],
 
   programador: [
@@ -43,6 +44,7 @@ export const PERMISSOES_TELAS = {
     "pedidos",
     "necessidades",
     "programacao",
+    "decisao-producao",
   ],
 
   producao: [
@@ -54,6 +56,7 @@ export const PERMISSOES_TELAS = {
     "pedidos",
     "necessidades",
     "programacao",
+    "decisao-producao",
   ],
 
   consulta: [
@@ -67,6 +70,7 @@ export const PERMISSOES_TELAS = {
     "pedidos",
     "necessidades",
     "programacao",
+    "decisao-producao",
   ],
 };
 

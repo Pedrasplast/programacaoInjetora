@@ -11,6 +11,7 @@ import {
   ShoppingCart,
   Users,
   Warehouse,
+  BarChart3,
 } from "lucide-react";
 
 
@@ -38,7 +39,7 @@ export const TELAS_NAVEGACAO = [
 
   {
     id: "processo",
-    nome: "Processo",
+    nome: "Ciclos",
     rota: "/processo",
     icone: Gauge,
   },
@@ -98,6 +99,13 @@ export const TELAS_NAVEGACAO = [
     rota: "/usuarios",
     icone: Users,
   },
+
+  {
+    id: "decisao-producao",
+    nome: "Decisão de Produção",
+    rota: "/decisao-producao",
+    icone: BarChart3,
+  }
 ];
 
 
