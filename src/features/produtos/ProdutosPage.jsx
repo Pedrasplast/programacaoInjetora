@@ -23,6 +23,8 @@ import {
 import PaginacaoPadrao
   from "../../components/paginacao/PaginacaoPadrao";
 
+  
+
 import "./ProdutosPage.css";
 
 

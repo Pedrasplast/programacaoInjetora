@@ -4,6 +4,8 @@ import { Factory, LoaderCircle, RefreshCw } from "lucide-react";
 
 import { supabase } from "../../lib/supabaseClient";
 
+
+
 import "./InjetorasPage.css";
 
 function InjetorasPage() {
