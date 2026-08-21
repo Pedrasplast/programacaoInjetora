@@ -1,0 +1,1016 @@
+/* =========================================================
+   CALENDÁRIO OPERACIONAL
+========================================================= */
+
+.calendario-page {
+  width: 100%;
+  max-width: 1420px;
+
+  margin: 0 auto;
+
+  padding: 34px 24px 48px;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   CABEÇALHO
+========================================================= */
+
+.calendario-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 24px;
+
+  margin-bottom: 24px;
+}
+
+
+.calendario-eyebrow {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #2563eb;
+
+  font-size: 0.72rem;
+  font-weight: 800;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.08em;
+}
+
+
+.calendario-header h1 {
+  margin: 0;
+
+  color: #0f172a;
+
+  font-size: 2rem;
+  line-height: 1.15;
+
+  letter-spacing: -0.025em;
+}
+
+
+.calendario-header p {
+  max-width: 760px;
+
+  margin: 10px 0 0;
+
+  color: #64748b;
+
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+
+.calendario-refresh {
+  flex: 0 0 auto;
+
+  min-height: 40px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 0 14px;
+
+  background: #ffffff;
+
+  color: #475569;
+
+  border: 1px solid #dbe3ec;
+
+  border-radius: 9px;
+
+  font-size: 0.78rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease;
+}
+
+
+.calendario-refresh:hover {
+  background: #f8fafc;
+
+  color: #1d4ed8;
+
+  border-color: #bfdbfe;
+}
+
+
+/* =========================================================
+   CARD DA DATA
+========================================================= */
+
+.calendario-data-card {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  padding: 20px;
+
+  margin-bottom: 22px;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 15px;
+
+  box-shadow:
+    0 5px 18px
+    rgba(
+      15,
+      23,
+      42,
+      0.04
+    );
+}
+
+
+.calendario-data-icon {
+  flex: 0 0 auto;
+
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #eff6ff;
+
+  color: #2563eb;
+
+  border-radius: 12px;
+}
+
+
+.calendario-data-content {
+  min-width: 0;
+
+  flex: 1;
+}
+
+
+.calendario-data-content label {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #475569;
+
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+
+.calendario-data-content input {
+  width: 220px;
+  height: 42px;
+
+  padding: 0 11px;
+
+  box-sizing: border-box;
+
+  background: #ffffff;
+
+  color: #0f172a;
+
+  border: 1px solid #cbd5e1;
+
+  border-radius: 8px;
+
+  font-size: 0.8rem;
+
+  outline: none;
+
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+
+.calendario-data-content input:focus {
+  border-color: #3b82f6;
+
+  box-shadow:
+    0
+    0
+    0
+    3px
+    rgba(
+      59,
+      130,
+      246,
+      0.12
+    );
+}
+
+
+.calendario-data-content span {
+  display: block;
+
+  margin-top: 7px;
+
+  color: #64748b;
+
+  font-size: 0.72rem;
+  text-transform: capitalize;
+}
+
+
+.calendario-reset {
+  flex: 0 0 auto;
+
+  min-height: 40px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 0 14px;
+
+  background: #ffffff;
+
+  color: #475569;
+
+  border: 1px solid #dbe3ec;
+
+  border-radius: 9px;
+
+  font-size: 0.76rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease;
+}
+
+
+.calendario-reset:hover {
+  background: #f8fafc;
+
+  color: #1d4ed8;
+
+  border-color: #bfdbfe;
+}
+
+
+/* =========================================================
+   RESUMO
+========================================================= */
+
+.calendario-resumo {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      4,
+      minmax(0, 1fr)
+    );
+
+  gap: 14px;
+
+  margin-bottom: 22px;
+}
+
+
+.calendario-resumo-card {
+  position: relative;
+
+  overflow: hidden;
+
+  min-width: 0;
+
+  padding: 19px 20px;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 14px;
+
+  box-shadow:
+    0 4px 14px
+    rgba(
+      15,
+      23,
+      42,
+      0.035
+    );
+}
+
+
+.calendario-resumo-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 4px;
+  height: 100%;
+
+  background: #2563eb;
+}
+
+
+.calendario-resumo-card span {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #64748b;
+
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+
+
+.calendario-resumo-card strong {
+  display: block;
+
+  color: #0f172a;
+
+  font-size: 1.35rem;
+  line-height: 1.15;
+}
+
+
+.calendario-resumo-card small {
+  display: block;
+
+  margin-top: 6px;
+
+  color: #94a3b8;
+
+  font-size: 0.68rem;
+}
+
+
+/* =========================================================
+   ALERTAS
+========================================================= */
+
+.calendario-alert {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  margin-bottom: 18px;
+
+  padding: 11px 13px;
+
+  border-radius: 9px;
+
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+
+.calendario-alert-error {
+  background: #fef2f2;
+
+  color: #991b1b;
+
+  border: 1px solid #fecaca;
+}
+
+
+.calendario-alert-success {
+  background: #ecfdf5;
+
+  color: #047857;
+
+  border: 1px solid #a7f3d0;
+}
+
+
+/* =========================================================
+   LISTA DE MÁQUINAS
+========================================================= */
+
+.calendario-machines {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+}
+
+
+/* =========================================================
+   CARD DA MÁQUINA
+========================================================= */
+
+.calendario-machine-card {
+  padding: 18px;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 15px;
+
+  box-shadow:
+    0 4px 14px
+    rgba(
+      15,
+      23,
+      42,
+      0.035
+    );
+}
+
+
+/* =========================================================
+   CABEÇALHO DA MÁQUINA
+========================================================= */
+
+.calendario-machine-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+
+  padding-bottom: 15px;
+
+  border-bottom: 1px solid #edf2f7;
+}
+
+
+.calendario-machine-identificacao {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+
+  gap: 11px;
+}
+
+
+.calendario-machine-icon {
+  flex: 0 0 auto;
+
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #eff6ff;
+
+  color: #2563eb;
+
+  border-radius: 10px;
+}
+
+
+.calendario-machine-identificacao span {
+  display: block;
+
+  margin-bottom: 3px;
+
+  color: #2563eb;
+
+  font-size: 0.67rem;
+  font-weight: 800;
+
+  letter-spacing: 0.04em;
+}
+
+
+.calendario-machine-identificacao h2 {
+  margin: 0;
+
+  color: #0f172a;
+
+  font-size: 0.92rem;
+}
+
+
+.calendario-machine-total {
+  flex: 0 0 auto;
+
+  text-align: right;
+}
+
+
+.calendario-machine-total span {
+  display: block;
+
+  margin-bottom: 3px;
+
+  color: #94a3b8;
+
+  font-size: 0.63rem;
+  font-weight: 650;
+}
+
+
+.calendario-machine-total strong {
+  color: #0f172a;
+
+  font-size: 0.82rem;
+}
+
+
+/* =========================================================
+   GRID DOS TURNOS
+========================================================= */
+
+.calendario-turnos {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      3,
+      minmax(0, 1fr)
+    );
+
+  gap: 12px;
+
+  margin-top: 16px;
+}
+
+
+/* =========================================================
+   CARD DO TURNO
+========================================================= */
+
+.calendario-turno {
+  min-width: 0;
+
+  padding: 14px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 11px;
+
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease;
+}
+
+
+.calendario-turno.personalizado {
+  background: #fffbeb;
+
+  border-color: #fde68a;
+}
+
+
+.calendario-turno.indisponivel {
+  background: #fef2f2;
+
+  border-color: #fecaca;
+}
+
+
+/* =========================================================
+   CABEÇALHO DO TURNO
+========================================================= */
+
+.calendario-turno-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  margin-bottom: 12px;
+}
+
+
+.calendario-turno-header > div {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  color: #2563eb;
+}
+
+
+.calendario-turno.personalizado
+.calendario-turno-header > div {
+  color: #b45309;
+}
+
+
+.calendario-turno.indisponivel
+.calendario-turno-header > div {
+  color: #dc2626;
+}
+
+
+.calendario-turno-header strong {
+  color: #334155;
+
+  font-size: 0.72rem;
+}
+
+
+.calendario-turno-header > span {
+  flex: 0 0 auto;
+
+  color: #0f172a;
+
+  font-size: 0.7rem;
+  font-weight: 750;
+}
+
+
+/* =========================================================
+   CAMPOS
+========================================================= */
+
+.calendario-field {
+  margin-top: 11px;
+}
+
+
+.calendario-field label {
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: #475569;
+
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+
+.calendario-field select,
+.calendario-field input {
+  width: 100%;
+  height: 38px;
+
+  padding: 0 9px;
+
+  box-sizing: border-box;
+
+  background: #ffffff;
+
+  color: #0f172a;
+
+  border: 1px solid #cbd5e1;
+
+  border-radius: 7px;
+
+  font-size: 0.74rem;
+
+  outline: none;
+
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+
+.calendario-field select:focus,
+.calendario-field input:focus {
+  border-color: #3b82f6;
+
+  box-shadow:
+    0
+    0
+    0
+    3px
+    rgba(
+      59,
+      130,
+      246,
+      0.1
+    );
+}
+
+
+.calendario-field small {
+  display: block;
+
+  margin-top: 5px;
+
+  color: #94a3b8;
+
+  font-size: 0.62rem;
+}
+
+
+/* =========================================================
+   RODAPÉ / SALVAR
+========================================================= */
+
+.calendario-footer {
+  position: sticky;
+
+  bottom: 14px;
+
+  z-index: 20;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 24px;
+
+  margin-top: 22px;
+
+  padding: 17px 18px;
+
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.96
+    );
+
+  border: 1px solid #dbe3ec;
+
+  border-radius: 14px;
+
+  box-shadow:
+    0
+    14px
+    34px
+    rgba(
+      15,
+      23,
+      42,
+      0.12
+    );
+
+  backdrop-filter: blur(10px);
+
+  -webkit-backdrop-filter:
+    blur(10px);
+}
+
+
+.calendario-footer strong {
+  display: block;
+
+  color: #0f172a;
+
+  font-size: 0.8rem;
+
+  text-transform: capitalize;
+}
+
+
+.calendario-footer span {
+  display: block;
+
+  margin-top: 4px;
+
+  color: #64748b;
+
+  font-size: 0.7rem;
+}
+
+
+.calendario-save {
+  flex: 0 0 auto;
+
+  min-height: 42px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 0 16px;
+
+  background: #1d4ed8;
+
+  color: #ffffff;
+
+  border: 1px solid #1d4ed8;
+
+  border-radius: 9px;
+
+  font-size: 0.78rem;
+  font-weight: 750;
+
+  cursor: pointer;
+
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+
+.calendario-save:hover:not(:disabled) {
+  background: #1e40af;
+
+  border-color: #1e40af;
+}
+
+
+.calendario-save:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+
+.calendario-save:disabled {
+  opacity: 0.65;
+
+  cursor: wait;
+}
+
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.calendario-loading {
+  min-height: 420px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  color: #64748b;
+
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+
+.calendario-spinner {
+  animation:
+    calendario-girar
+    0.85s
+    linear
+    infinite;
+}
+
+
+@keyframes calendario-girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE
+========================================================= */
+
+@media (
+  max-width: 1180px
+) {
+  .calendario-resumo {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+
+
+  .calendario-turnos {
+    grid-template-columns:
+      1fr;
+  }
+}
+
+
+@media (
+  max-width: 820px
+) {
+  .calendario-page {
+    padding:
+      26px
+      16px
+      44px;
+  }
+
+
+  .calendario-header {
+    flex-direction: column;
+  }
+
+
+  .calendario-refresh {
+    width: 100%;
+  }
+
+
+  .calendario-data-card {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+
+  .calendario-data-content input {
+    width: 100%;
+  }
+
+
+  .calendario-reset {
+    width: 100%;
+  }
+
+
+  .calendario-footer {
+    flex-direction: column;
+    align-items: stretch;
+
+    bottom: 10px;
+  }
+
+
+  .calendario-save {
+    width: 100%;
+  }
+}
+
+
+@media (
+  max-width: 620px
+) {
+  .calendario-resumo {
+    grid-template-columns:
+      1fr;
+  }
+
+
+  .calendario-machine-header {
+    align-items: flex-start;
+  }
+
+
+  .calendario-machine-total {
+    text-align: left;
+  }
+}
+
+
+@media (
+  max-width: 520px
+) {
+  .calendario-page {
+    padding:
+      18px
+      12px
+      34px;
+  }
+
+
+  .calendario-header h1 {
+    font-size: 1.6rem;
+  }
+
+
+  .calendario-data-card {
+    padding: 16px;
+  }
+
+
+  .calendario-machine-card {
+    padding: 16px;
+  }
+
+
+  .calendario-machine-header {
+    flex-direction: column;
+  }
+
+
+  .calendario-footer {
+    padding: 15px;
+  }
+}

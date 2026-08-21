@@ -1,0 +1,1044 @@
+/* =========================================================
+   PÁGINA DE PRODUTOS
+========================================================= */
+
+.produtos-page {
+  width: 100%;
+  max-width: 1280px;
+
+  margin: 0 auto;
+
+  padding: 34px 24px 48px;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   CABEÇALHO
+========================================================= */
+
+.produtos-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+
+  margin-bottom: 24px;
+}
+
+
+.produtos-eyebrow {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #2563eb;
+
+  font-size: 0.72rem;
+  font-weight: 800;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.08em;
+}
+
+
+.produtos-header h1 {
+  margin: 0;
+
+  color: #0f172a;
+
+  font-size: 2rem;
+  line-height: 1.15;
+
+  letter-spacing: -0.025em;
+}
+
+
+.produtos-header p {
+  max-width: 680px;
+
+  margin: 10px 0 0;
+
+  color: #64748b;
+
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+
+.produtos-refresh {
+  flex: 0 0 auto;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 40px;
+
+  padding: 0 14px;
+
+  background: #ffffff;
+
+  color: #475569;
+
+  border: 1px solid #dbe3ec;
+
+  border-radius: 9px;
+
+  font-size: 0.78rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease;
+}
+
+
+.produtos-refresh:hover:not(:disabled) {
+  background: #f8fafc;
+
+  color: #1d4ed8;
+
+  border-color: #bfdbfe;
+}
+
+
+.produtos-refresh:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+
+/* =========================================================
+   RESUMO
+========================================================= */
+
+.produtos-resumo {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      3,
+      minmax(0, 1fr)
+    );
+
+  gap: 14px;
+
+  margin-bottom: 22px;
+}
+
+
+.produto-resumo-card {
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 20px;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 14px;
+
+  box-shadow:
+    0 4px 14px
+    rgba(
+      15,
+      23,
+      42,
+      0.035
+    );
+}
+
+
+.produto-resumo-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 4px;
+  height: 100%;
+
+  background: #2563eb;
+}
+
+
+.produto-resumo-card span {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #64748b;
+
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+
+.produto-resumo-card strong {
+  display: block;
+
+  color: #0f172a;
+
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+
+/* =========================================================
+   CARD DO FORMULÁRIO
+========================================================= */
+
+.produto-form-card {
+  padding: 26px;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 16px;
+
+  box-shadow:
+    0 5px 18px
+    rgba(
+      15,
+      23,
+      42,
+      0.04
+    );
+}
+
+
+.produto-form-header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding-bottom: 20px;
+
+  border-bottom: 1px solid #edf2f7;
+}
+
+
+.produto-form-icon {
+  flex: 0 0 auto;
+
+  width: 44px;
+  height: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #eff6ff;
+
+  color: #2563eb;
+
+  border-radius: 11px;
+}
+
+
+.produto-form-header h2 {
+  margin: 0;
+
+  color: #0f172a;
+
+  font-size: 1.05rem;
+}
+
+
+.produto-form-header p {
+  margin: 5px 0 0;
+
+  color: #64748b;
+
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+
+/* =========================================================
+   ALERTAS
+========================================================= */
+
+.produto-alert {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-top: 18px;
+
+  padding: 11px 13px;
+
+  border-radius: 9px;
+
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+
+.produto-alert-error {
+  background: #fef2f2;
+
+  color: #991b1b;
+
+  border: 1px solid #fecaca;
+}
+
+
+.produto-alert-success {
+  background: #ecfdf5;
+
+  color: #047857;
+
+  border: 1px solid #a7f3d0;
+}
+
+
+/* =========================================================
+   FORMULÁRIO
+========================================================= */
+
+.produto-form {
+  margin-top: 22px;
+}
+
+
+.produto-form-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      3,
+      minmax(0, 1fr)
+    );
+
+  gap: 18px;
+}
+
+
+.produto-field {
+  min-width: 0;
+}
+
+
+.produto-field-description {
+  grid-column: span 1;
+}
+
+
+.produto-field label {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #475569;
+
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+
+.produto-field input,
+.produto-field select {
+  width: 100%;
+  height: 43px;
+
+  padding: 0 12px;
+
+  box-sizing: border-box;
+
+  background: #ffffff;
+
+  color: #0f172a;
+
+  border: 1px solid #cbd5e1;
+
+  border-radius: 8px;
+
+  font-size: 0.82rem;
+
+  outline: none;
+
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+
+.produto-field input:focus,
+.produto-field select:focus {
+  border-color: #3b82f6;
+
+  box-shadow:
+    0 0 0 3px
+    rgba(
+      59,
+      130,
+      246,
+      0.12
+    );
+}
+
+
+.produto-field input::placeholder {
+  color: #94a3b8;
+}
+
+
+.produto-field-status {
+  display: flex;
+  align-items: flex-end;
+}
+
+
+.produto-checkbox {
+  width: 100%;
+  min-height: 43px;
+
+  display: flex !important;
+  align-items: center;
+  gap: 9px;
+
+  margin: 0 !important;
+
+  padding: 0 12px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+}
+
+
+.produto-checkbox input {
+  width: 16px;
+  height: 16px;
+
+  margin: 0;
+
+  accent-color: #2563eb;
+}
+
+
+.produto-checkbox span {
+  color: #334155;
+
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   BOTÕES DO FORMULÁRIO
+========================================================= */
+
+.produto-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+
+  margin-top: 22px;
+
+  padding-top: 20px;
+
+  border-top: 1px solid #edf2f7;
+}
+
+
+.produto-button-primary,
+.produto-button-secondary {
+  min-height: 41px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 0 15px;
+
+  border-radius: 8px;
+
+  font-size: 0.78rem;
+  font-weight: 750;
+
+  cursor: pointer;
+
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+
+.produto-button-primary {
+  background: #1d4ed8;
+
+  color: #ffffff;
+
+  border: 1px solid #1d4ed8;
+}
+
+
+.produto-button-primary:hover:not(:disabled) {
+  background: #1e40af;
+
+  border-color: #1e40af;
+}
+
+
+.produto-button-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+
+.produto-button-primary:disabled {
+  opacity: 0.65;
+
+  cursor: wait;
+}
+
+
+.produto-button-secondary {
+  background: #ffffff;
+
+  color: #475569;
+
+  border: 1px solid #dbe3ec;
+}
+
+
+.produto-button-secondary:hover {
+  background: #f8fafc;
+
+  color: #0f172a;
+}
+
+
+/* =========================================================
+   LISTAGEM
+========================================================= */
+
+.produtos-list-card {
+  margin-top: 22px;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 16px;
+
+  box-shadow:
+    0 5px 18px
+    rgba(
+      15,
+      23,
+      42,
+      0.04
+    );
+}
+
+
+.produtos-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  padding: 22px 24px;
+
+  border-bottom: 1px solid #edf2f7;
+}
+
+
+.produtos-list-header h2 {
+  margin: 0;
+
+  color: #0f172a;
+
+  font-size: 1rem;
+}
+
+
+.produtos-list-header p {
+  margin: 5px 0 0;
+
+  color: #94a3b8;
+
+  font-size: 0.74rem;
+}
+
+
+/* =========================================================
+   BUSCA
+========================================================= */
+
+.produto-search {
+  width: 100%;
+  max-width: 330px;
+  height: 41px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 0 11px;
+
+  background: #f8fafc;
+
+  color: #94a3b8;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 9px;
+}
+
+
+.produto-search:focus-within {
+  background: #ffffff;
+
+  border-color: #3b82f6;
+
+  box-shadow:
+    0 0 0 3px
+    rgba(
+      59,
+      130,
+      246,
+      0.1
+    );
+}
+
+
+.produto-search input {
+  width: 100%;
+
+  padding: 0;
+
+  background: transparent;
+
+  color: #0f172a;
+
+  border: none;
+
+  outline: none;
+
+  font-size: 0.78rem;
+}
+
+
+.produto-search input::placeholder {
+  color: #94a3b8;
+}
+
+
+/* =========================================================
+   TABELA
+========================================================= */
+
+.produtos-table-wrapper {
+  width: 100%;
+
+  overflow-x: auto;
+}
+
+
+.produtos-table {
+  width: 100%;
+
+  border-collapse: collapse;
+
+  min-width: 920px;
+}
+
+
+.produtos-table th {
+  padding: 12px 16px;
+
+  background: #f8fafc;
+
+  color: #64748b;
+
+  border-bottom: 1px solid #e2e8f0;
+
+  font-size: 0.68rem;
+  font-weight: 800;
+
+  text-align: left;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.045em;
+}
+
+
+.produtos-table td {
+  padding: 14px 16px;
+
+  color: #475569;
+
+  border-bottom: 1px solid #edf2f7;
+
+  font-size: 0.77rem;
+
+  vertical-align: middle;
+}
+
+
+.produtos-table tbody tr {
+  transition: background 0.16s ease;
+}
+
+
+.produtos-table tbody tr:hover {
+  background: #f8fbff;
+}
+
+
+.produtos-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+
+.produto-codigo {
+  display: block;
+
+  color: #0f172a;
+
+  font-size: 0.8rem;
+}
+
+
+.produto-omie {
+  display: block;
+
+  margin-top: 4px;
+
+  color: #94a3b8;
+
+  font-size: 0.67rem;
+}
+
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.produto-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 58px;
+
+  padding: 5px 8px;
+
+  border-radius: 999px;
+
+  font-size: 0.67rem;
+  font-weight: 750;
+}
+
+
+.produto-status.ativo {
+  background: #ecfdf5;
+
+  color: #047857;
+}
+
+
+.produto-status.inativo {
+  background: #f1f5f9;
+
+  color: #64748b;
+}
+
+
+/* =========================================================
+   AÇÕES DA TABELA
+========================================================= */
+
+.produto-table-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+
+.produto-table-actions button {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 7px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease;
+}
+
+
+.produto-action-edit {
+  color: #2563eb;
+}
+
+
+.produto-action-edit:hover {
+  background: #eff6ff;
+
+  border-color: #bfdbfe;
+}
+
+
+.produto-action-delete {
+  color: #dc2626;
+}
+
+
+.produto-action-delete:hover {
+  background: #fef2f2;
+
+  border-color: #fecaca;
+}
+
+
+/* =========================================================
+   ESTADO VAZIO
+========================================================= */
+
+.produtos-empty {
+  min-height: 220px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 30px;
+
+  color: #94a3b8;
+
+  text-align: center;
+}
+
+
+.produtos-empty strong {
+  color: #475569;
+
+  font-size: 0.9rem;
+}
+
+
+.produtos-empty span {
+  font-size: 0.76rem;
+}
+
+
+.produto-loading-icon {
+  animation:
+    produto-girar
+    0.85s
+    linear
+    infinite;
+}
+
+
+@keyframes produto-girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE
+========================================================= */
+
+@media (
+  max-width: 980px
+) {
+  .produto-form-grid {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+}
+
+
+@media (
+  max-width: 760px
+) {
+  .produtos-page {
+    padding:
+      24px
+      16px
+      36px;
+  }
+
+
+  .produtos-header {
+    flex-direction: column;
+  }
+
+
+  .produtos-refresh {
+    width: 100%;
+  }
+
+
+  .produtos-resumo {
+    grid-template-columns:
+      1fr;
+  }
+
+
+  .produto-form-card {
+    padding: 20px;
+  }
+
+
+  .produto-form-grid {
+    grid-template-columns:
+      1fr;
+  }
+
+
+  .produto-form-actions {
+    flex-direction: column-reverse;
+  }
+
+
+  .produto-button-primary,
+  .produto-button-secondary {
+    width: 100%;
+  }
+
+
+  .produtos-list-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+
+  .produto-search {
+    max-width: none;
+  }
+}
+
+
+@media (
+  max-width: 520px
+) {
+  .produtos-page {
+    padding:
+      18px
+      12px
+      30px;
+  }
+
+
+  .produtos-header h1 {
+    font-size: 1.6rem;
+  }
+
+
+  .produto-resumo-card {
+    padding: 17px;
+  }
+
+
+  .produto-form-card {
+    padding: 17px;
+  }
+
+
+  .produto-form-header {
+    align-items: flex-start;
+  }
+
+
+  .produtos-list-header {
+    padding:
+      18px
+      16px;
+  }
+}
+
+
+/* =========================================================
+   PAGINAÇÃO PADRÃO - PRODUTOS
+========================================================= */
+
+/*
+   O visual principal continua centralizado no componente
+   compartilhado PaginacaoPadrao.css.
+
+   Aqui ajustamos apenas o encaixe da paginação dentro
+   do card de Produtos sincronizados.
+*/
+
+.produtos-list-card .paginacao-padrao {
+  width: auto;
+
+  margin:
+    18px
+    20px
+    20px;
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE DA PAGINAÇÃO
+========================================================= */
+
+@media (
+  max-width: 760px
+) {
+  .produtos-list-card .paginacao-padrao {
+    margin:
+      16px;
+  }
+}
+
+
+@media (
+  max-width: 520px
+) {
+  .produtos-list-card .paginacao-padrao {
+    margin:
+      14px
+      12px
+      12px;
+  }
+}

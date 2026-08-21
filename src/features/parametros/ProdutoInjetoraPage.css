@@ -1,0 +1,1236 @@
+/* =========================================================
+   PRODUTO × INJETORA
+========================================================= */
+
+.produto-injetora-page {
+  width: 100%;
+  max-width: 1380px;
+
+  margin: 0 auto;
+
+  padding: 34px 24px 48px;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   CABEÇALHO
+========================================================= */
+
+.parametros-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+
+  margin-bottom: 24px;
+}
+
+
+.parametros-eyebrow {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #2563eb;
+
+  font-size: 0.72rem;
+  font-weight: 800;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.08em;
+}
+
+
+.parametros-header h1 {
+  margin: 0;
+
+  color: #0f172a;
+
+  font-size: 2rem;
+  line-height: 1.15;
+
+  letter-spacing: -0.025em;
+}
+
+
+.parametros-header p {
+  max-width: 760px;
+
+  margin: 10px 0 0;
+
+  color: #64748b;
+
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+
+.parametros-refresh {
+  flex: 0 0 auto;
+
+  min-height: 40px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 0 14px;
+
+  background: #ffffff;
+
+  color: #475569;
+
+  border: 1px solid #dbe3ec;
+
+  border-radius: 9px;
+
+  font-size: 0.78rem;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease;
+}
+
+
+.parametros-refresh:hover {
+  background: #f8fafc;
+
+  color: #1d4ed8;
+
+  border-color: #bfdbfe;
+}
+
+
+/* =========================================================
+   PRODUTO SELECIONADO
+========================================================= */
+
+.parametros-produto-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 20px;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 15px;
+
+  box-shadow:
+    0 5px 18px
+    rgba(
+      15,
+      23,
+      42,
+      0.04
+    );
+}
+
+
+.parametros-produto-icon {
+  flex: 0 0 auto;
+
+  width: 48px;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #eff6ff;
+
+  color: #2563eb;
+
+  border-radius: 12px;
+}
+
+
+.parametros-produto-content {
+  width: 100%;
+}
+
+
+.parametros-produto-content label {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #475569;
+
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+
+.parametros-produto-content select {
+  width: 100%;
+  max-width: 760px;
+  height: 43px;
+
+  padding: 0 12px;
+
+  box-sizing: border-box;
+
+  background: #ffffff;
+
+  color: #0f172a;
+
+  border: 1px solid #cbd5e1;
+
+  border-radius: 8px;
+
+  font-size: 0.82rem;
+
+  outline: none;
+
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+
+.parametros-produto-content select:focus {
+  border-color: #3b82f6;
+
+  box-shadow:
+    0 0 0 3px
+    rgba(
+      59,
+      130,
+      246,
+      0.12
+    );
+}
+
+
+/* =========================================================
+   ESTADO VAZIO
+========================================================= */
+
+.parametros-empty {
+  min-height: 300px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  margin-top: 22px;
+
+  padding: 36px;
+
+  background: #ffffff;
+
+  color: #94a3b8;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 16px;
+
+  text-align: center;
+}
+
+
+.parametros-empty strong {
+  margin-top: 4px;
+
+  color: #475569;
+
+  font-size: 1rem;
+}
+
+
+.parametros-empty span {
+  max-width: 420px;
+
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   INDICADORES
+========================================================= */
+
+.parametros-resumo {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      3,
+      minmax(0, 1fr)
+    );
+
+  gap: 14px;
+
+  margin-top: 22px;
+}
+
+
+.parametros-resumo-card {
+  position: relative;
+
+  overflow: hidden;
+
+  min-width: 0;
+
+  padding: 19px 20px;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 14px;
+
+  box-shadow:
+    0 4px 14px
+    rgba(
+      15,
+      23,
+      42,
+      0.035
+    );
+}
+
+
+.parametros-resumo-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 4px;
+  height: 100%;
+
+  background: #2563eb;
+}
+
+
+.parametros-resumo-card span {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #64748b;
+
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+
+
+.parametros-resumo-card strong {
+  display: block;
+
+  overflow: hidden;
+
+  color: #0f172a;
+
+  font-size: 1.45rem;
+  line-height: 1.15;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+.parametros-resumo-card small {
+  display: block;
+
+  overflow: hidden;
+
+  margin-top: 6px;
+
+  color: #94a3b8;
+
+  font-size: 0.68rem;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   ALERTAS
+========================================================= */
+
+.parametros-alert {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-top: 18px;
+
+  padding: 11px 13px;
+
+  border-radius: 9px;
+
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+
+.parametros-alert-error {
+  background: #fef2f2;
+
+  color: #991b1b;
+
+  border: 1px solid #fecaca;
+}
+
+
+.parametros-alert-success {
+  background: #ecfdf5;
+
+  color: #047857;
+
+  border: 1px solid #a7f3d0;
+}
+
+
+/* =========================================================
+   GRID DAS 11 INJETORAS
+========================================================= */
+
+.parametros-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      3,
+      minmax(0, 1fr)
+    );
+
+  gap: 16px;
+
+  margin-top: 22px;
+}
+
+
+/* =========================================================
+   CARD DA INJETORA
+========================================================= */
+
+.parametro-machine-card {
+  min-width: 0;
+
+  padding: 18px;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 15px;
+
+  box-shadow:
+    0 4px 14px
+    rgba(
+      15,
+      23,
+      42,
+      0.035
+    );
+
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
+}
+
+
+.parametro-machine-card:hover {
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 8px 20px
+    rgba(
+      15,
+      23,
+      42,
+      0.055
+    );
+}
+
+
+.parametro-machine-card.permitido {
+  border-color: #bfdbfe;
+
+  box-shadow:
+    0 6px 18px
+    rgba(
+      37,
+      99,
+      235,
+      0.07
+    );
+}
+
+
+/* =========================================================
+   CABEÇALHO DA MÁQUINA
+========================================================= */
+
+.parametro-machine-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 14px;
+}
+
+
+.parametro-machine-identificacao {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+
+.parametro-machine-icon {
+  flex: 0 0 auto;
+
+  width: 41px;
+  height: 41px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f1f5f9;
+
+  color: #64748b;
+
+  border-radius: 10px;
+
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
+}
+
+
+.parametro-machine-card.permitido
+.parametro-machine-icon {
+  background: #eff6ff;
+
+  color: #2563eb;
+}
+
+
+.parametro-machine-identificacao span {
+  display: block;
+
+  margin-bottom: 3px;
+
+  color: #2563eb;
+
+  font-size: 0.67rem;
+  font-weight: 800;
+
+  letter-spacing: 0.04em;
+}
+
+
+.parametro-machine-identificacao strong {
+  display: block;
+
+  overflow: hidden;
+
+  color: #0f172a;
+
+  font-size: 0.9rem;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   SWITCH
+========================================================= */
+
+.parametro-switch {
+  position: relative;
+
+  flex: 0 0 auto;
+
+  display: inline-block;
+
+  width: 44px;
+  height: 24px;
+}
+
+
+.parametro-switch input {
+  width: 0;
+  height: 0;
+
+  opacity: 0;
+}
+
+
+.parametro-switch-slider {
+  position: absolute;
+
+  inset: 0;
+
+  background: #cbd5e1;
+
+  border-radius: 999px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.18s ease;
+}
+
+
+.parametro-switch-slider::before {
+  content: "";
+
+  position: absolute;
+
+  width: 18px;
+  height: 18px;
+
+  left: 3px;
+  top: 3px;
+
+  background: #ffffff;
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 1px 4px
+    rgba(
+      15,
+      23,
+      42,
+      0.22
+    );
+
+  transition:
+    transform 0.18s ease;
+}
+
+
+.parametro-switch input:checked
++ .parametro-switch-slider {
+  background: #2563eb;
+}
+
+
+.parametro-switch input:checked
++ .parametro-switch-slider::before {
+  transform: translateX(20px);
+}
+
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.parametro-status {
+  margin-top: 15px;
+
+  padding: 7px 9px;
+
+  border-radius: 8px;
+
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+
+.parametro-status.permitido {
+  background: #ecfdf5;
+
+  color: #047857;
+
+  border: 1px solid #d1fae5;
+}
+
+
+.parametro-status.bloqueado {
+  background: #f8fafc;
+
+  color: #94a3b8;
+
+  border: 1px solid #e2e8f0;
+}
+
+
+/* =========================================================
+   CAMPOS
+========================================================= */
+
+.parametro-fields {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      2,
+      minmax(0, 1fr)
+    );
+
+  gap: 12px;
+
+  margin-top: 16px;
+}
+
+
+.parametro-field {
+  min-width: 0;
+}
+
+
+.parametro-field label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+
+  margin-bottom: 6px;
+
+  color: #475569;
+
+  font-size: 0.69rem;
+  font-weight: 700;
+}
+
+
+.parametro-field label span {
+  color: #94a3b8;
+
+  font-size: 0.61rem;
+  font-weight: 600;
+}
+
+
+.parametro-field input {
+  width: 100%;
+  height: 38px;
+
+  padding: 0 10px;
+
+  box-sizing: border-box;
+
+  background: #ffffff;
+
+  color: #0f172a;
+
+  border: 1px solid #cbd5e1;
+
+  border-radius: 7px;
+
+  font-size: 0.76rem;
+
+  outline: none;
+
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
+}
+
+
+.parametro-field input:focus {
+  border-color: #3b82f6;
+
+  box-shadow:
+    0 0 0 3px
+    rgba(
+      59,
+      130,
+      246,
+      0.1
+    );
+}
+
+
+.parametro-field input:disabled {
+  background: #f8fafc;
+
+  color: #94a3b8;
+
+  border-color: #e2e8f0;
+
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   CAPACIDADE
+========================================================= */
+
+.parametro-capacidade {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-top: 16px;
+
+  padding: 12px;
+
+  background: #f8fafc;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 10px;
+}
+
+
+.parametro-machine-card.permitido
+.parametro-capacidade {
+  background: #f8fbff;
+
+  border-color: #dbeafe;
+}
+
+
+.parametro-capacidade-icon {
+  flex: 0 0 auto;
+
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #ffffff;
+
+  color: #64748b;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 9px;
+}
+
+
+.parametro-machine-card.permitido
+.parametro-capacidade-icon {
+  color: #2563eb;
+
+  border-color: #dbeafe;
+}
+
+
+.parametro-capacidade span {
+  display: block;
+
+  margin-bottom: 3px;
+
+  color: #64748b;
+
+  font-size: 0.65rem;
+  font-weight: 650;
+}
+
+
+.parametro-capacidade strong {
+  display: block;
+
+  color: #0f172a;
+
+  font-size: 0.9rem;
+}
+
+
+/* =========================================================
+   OBSERVAÇÃO
+========================================================= */
+
+.parametro-observacao {
+  margin-top: 15px;
+}
+
+
+.parametro-observacao label {
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: #475569;
+
+  font-size: 0.69rem;
+  font-weight: 700;
+}
+
+
+.parametro-observacao textarea {
+  width: 100%;
+
+  min-height: 64px;
+
+  padding: 9px 10px;
+
+  box-sizing: border-box;
+
+  resize: vertical;
+
+  background: #ffffff;
+
+  color: #0f172a;
+
+  border: 1px solid #cbd5e1;
+
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 0.74rem;
+  line-height: 1.45;
+
+  outline: none;
+
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+
+.parametro-observacao textarea:focus {
+  border-color: #3b82f6;
+
+  box-shadow:
+    0
+    0
+    0
+    3px
+    rgba(
+      59,
+      130,
+      246,
+      0.1
+    );
+}
+
+
+.parametro-observacao textarea:disabled {
+  background: #f8fafc;
+
+  color: #94a3b8;
+
+  border-color: #e2e8f0;
+
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   RODAPÉ / SALVAR
+========================================================= */
+
+.parametros-footer {
+  position: sticky;
+
+  bottom: 14px;
+
+  z-index: 20;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 24px;
+
+  margin-top: 22px;
+
+  padding: 17px 18px;
+
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.96
+    );
+
+  border: 1px solid #dbe3ec;
+
+  border-radius: 14px;
+
+  box-shadow:
+    0
+    14px
+    34px
+    rgba(
+      15,
+      23,
+      42,
+      0.12
+    );
+
+  backdrop-filter: blur(10px);
+
+  -webkit-backdrop-filter:
+    blur(10px);
+}
+
+
+.parametros-footer strong {
+  display: block;
+
+  color: #0f172a;
+
+  font-size: 0.8rem;
+}
+
+
+.parametros-footer span {
+  display: block;
+
+  margin-top: 4px;
+
+  color: #64748b;
+
+  font-size: 0.7rem;
+}
+
+
+.parametros-save {
+  flex: 0 0 auto;
+
+  min-height: 42px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 0 16px;
+
+  background: #1d4ed8;
+
+  color: #ffffff;
+
+  border: 1px solid #1d4ed8;
+
+  border-radius: 9px;
+
+  font-size: 0.78rem;
+  font-weight: 750;
+
+  cursor: pointer;
+
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+
+.parametros-save:hover:not(:disabled) {
+  background: #1e40af;
+
+  border-color: #1e40af;
+}
+
+
+.parametros-save:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+
+.parametros-save:disabled {
+  opacity: 0.65;
+
+  cursor: wait;
+}
+
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.parametros-loading {
+  min-height: 420px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  color: #64748b;
+
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+
+.parametros-loading-card {
+  min-height: 220px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  margin-top: 22px;
+
+  background: #ffffff;
+
+  color: #64748b;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 15px;
+
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+
+.parametros-spinner {
+  animation:
+    parametros-girar
+    0.85s
+    linear
+    infinite;
+}
+
+
+@keyframes parametros-girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE
+========================================================= */
+
+@media (
+  max-width: 1120px
+) {
+  .parametros-grid {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+}
+
+
+@media (
+  max-width: 820px
+) {
+  .produto-injetora-page {
+    padding:
+      26px
+      16px
+      44px;
+  }
+
+
+  .parametros-header {
+    flex-direction: column;
+  }
+
+
+  .parametros-refresh {
+    width: 100%;
+  }
+
+
+  .parametros-resumo {
+    grid-template-columns:
+      1fr;
+  }
+
+
+  .parametros-produto-card {
+    align-items: flex-start;
+  }
+
+
+  .parametros-produto-content select {
+    max-width: none;
+  }
+
+
+  .parametros-footer {
+    flex-direction: column;
+    align-items: stretch;
+
+    bottom: 10px;
+  }
+
+
+  .parametros-save {
+    width: 100%;
+  }
+}
+
+
+@media (
+  max-width: 680px
+) {
+  .parametros-grid {
+    grid-template-columns:
+      1fr;
+  }
+}
+
+
+@media (
+  max-width: 520px
+) {
+  .produto-injetora-page {
+    padding:
+      18px
+      12px
+      34px;
+  }
+
+
+  .parametros-header h1 {
+    font-size: 1.6rem;
+  }
+
+
+  .parametros-produto-card {
+    padding: 16px;
+  }
+
+
+  .parametros-produto-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+
+  .parametro-machine-card {
+    padding: 16px;
+  }
+
+
+  .parametro-fields {
+    grid-template-columns:
+      1fr;
+  }
+
+
+  .parametros-footer {
+    padding: 15px;
+  }
+}

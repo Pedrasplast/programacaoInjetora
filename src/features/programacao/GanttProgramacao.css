@@ -1,0 +1,954 @@
+/* =========================================================
+   GANTT DA PROGRAMAÇÃO
+========================================================= */
+
+.gantt-programacao {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  margin-top: 20px;
+
+  overflow: hidden;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 12px;
+
+  box-shadow:
+    0 3px 12px
+    rgba(
+      15,
+      23,
+      42,
+      0.03
+    );
+}
+
+
+/* =========================================================
+   TELA CHEIA
+========================================================= */
+
+.gantt-programacao-fullscreen {
+  position: fixed;
+
+  z-index: 9999;
+
+  inset: 12px;
+
+  width: auto;
+  max-width: none;
+  height: calc(100vh - 24px);
+
+  margin: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  border-radius: 12px;
+
+  box-shadow:
+    0 18px 60px
+    rgba(
+      15,
+      23,
+      42,
+      0.24
+    );
+}
+
+
+.gantt-programacao-fullscreen
+.gantt-programacao-scroll {
+  flex: 1;
+
+  max-height: none;
+}
+
+
+/* =========================================================
+   CABEÇALHO
+========================================================= */
+
+.gantt-programacao-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 14px;
+
+  padding: 13px 14px;
+
+  background: #f8fafc;
+
+  border-bottom: 1px solid #e2e8f0;
+}
+
+
+.gantt-programacao-header-principal {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+}
+
+
+.gantt-programacao-icon {
+  flex: 0 0 auto;
+
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #eff6ff;
+
+  color: #2563eb;
+
+  border-radius: 8px;
+}
+
+
+.gantt-programacao-header-principal > div:last-child {
+  min-width: 0;
+}
+
+
+.gantt-programacao-header span {
+  display: block;
+
+  color: #2563eb;
+
+  font-size: 0.54rem;
+  font-weight: 800;
+
+  letter-spacing: 0.06em;
+}
+
+
+.gantt-programacao-header h2 {
+  margin: 2px 0 0;
+
+  color: #0f172a;
+
+  font-size: 0.86rem;
+}
+
+
+.gantt-programacao-header p {
+  margin: 3px 0 0;
+
+  color: #94a3b8;
+
+  font-size: 0.56rem;
+}
+
+
+/* =========================================================
+   AÇÕES DO GANTT
+========================================================= */
+
+.gantt-programacao-acoes {
+  flex: 0 0 auto;
+
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+}
+
+
+.gantt-programacao-acoes button {
+  min-width: 31px;
+  height: 31px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  padding: 0 8px;
+
+  background: #ffffff;
+
+  color: #475569;
+
+  border: 1px solid #dbe3ec;
+
+  border-radius: 7px;
+
+  font-size: 0.58rem;
+  font-weight: 750;
+
+  cursor: pointer;
+
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+
+.gantt-programacao-acoes button:hover:not(:disabled) {
+  background: #eff6ff;
+
+  color: #1d4ed8;
+
+  border-color: #bfdbfe;
+}
+
+
+.gantt-programacao-acoes button:disabled {
+  opacity: 0.45;
+
+  cursor: not-allowed;
+}
+
+
+.gantt-acao-texto {
+  min-width: auto !important;
+}
+
+
+/* =========================================================
+   SCROLL
+========================================================= */
+
+.gantt-programacao-scroll {
+  position: relative;
+
+  width: 100%;
+  max-width: 100%;
+  max-height: 72vh;
+
+  overflow: auto;
+
+  background: #ffffff;
+
+  overscroll-behavior: contain;
+
+  scrollbar-gutter: stable;
+}
+
+
+/* =========================================================
+   GRID PRINCIPAL
+========================================================= */
+
+.gantt-programacao-grid {
+  min-width: max-content;
+
+  display: grid;
+
+  align-items: stretch;
+}
+
+
+/* =========================================================
+   CABEÇALHO DA INJETORA
+========================================================= */
+
+.gantt-maquina-cabecalho {
+  position: sticky;
+
+  z-index: 30;
+
+  top: 0;
+  left: 0;
+
+  min-height: 56px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 0 10px;
+
+  background: #f1f5f9;
+
+  color: #475569;
+
+  border-right: 1px solid #dbe3ec;
+  border-bottom: 1px solid #dbe3ec;
+
+  box-shadow:
+    4px 0 8px
+    rgba(
+      15,
+      23,
+      42,
+      0.035
+    );
+
+  font-size: 0.54rem;
+  font-weight: 800;
+
+  text-transform: uppercase;
+}
+
+
+/* =========================================================
+   CABEÇALHO DA ESCALA
+========================================================= */
+
+.gantt-tempo-cabecalho {
+  position: sticky;
+
+  z-index: 20;
+
+  top: 0;
+
+  min-height: 56px;
+
+  overflow: hidden;
+
+  background: #f1f5f9;
+
+  border-bottom: 1px solid #dbe3ec;
+}
+
+
+/* =========================================================
+   DIAS
+========================================================= */
+
+.gantt-dias {
+  height: 28px;
+
+  display: flex;
+  align-items: stretch;
+
+  border-bottom: 1px solid #dbe3ec;
+}
+
+
+.gantt-dia {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0 5px;
+
+  color: #475569;
+
+  border-right: 1px solid #cbd5e1;
+
+  font-size: 0.55rem;
+  font-weight: 800;
+}
+
+
+.gantt-dia:last-child {
+  border-right: none;
+}
+
+
+/* =========================================================
+   HORAS
+========================================================= */
+
+.gantt-horas {
+  position: relative;
+
+  height: 28px;
+
+  overflow: hidden;
+}
+
+
+.gantt-hora-label {
+  position: absolute;
+
+  top: 50%;
+
+  transform:
+    translate(
+      4px,
+      -50%
+    );
+
+  color: #94a3b8;
+
+  font-size: 0.46rem;
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   IDENTIFICAÇÃO DA INJETORA
+========================================================= */
+
+.gantt-maquina {
+  position: sticky;
+
+  z-index: 15;
+
+  left: 0;
+
+  min-height: 64px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 7px 10px;
+
+  overflow: hidden;
+
+  background: #fafcff;
+
+  border-right: 1px solid #e2e8f0;
+  border-bottom: 1px solid #edf2f7;
+
+  box-shadow:
+    4px 0 8px
+    rgba(
+      15,
+      23,
+      42,
+      0.025
+    );
+}
+
+
+.gantt-maquina strong {
+  color: #1d4ed8;
+
+  font-size: 0.61rem;
+}
+
+
+.gantt-maquina span {
+  display: block;
+
+  margin-top: 2px;
+
+  overflow: hidden;
+
+  color: #94a3b8;
+
+  font-size: 0.48rem;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   LINHA DO TEMPO
+========================================================= */
+
+.gantt-linha {
+  position: relative;
+
+  min-height: 64px;
+
+  overflow: hidden;
+
+  background: #f1f5f9;
+
+  border-bottom: 1px solid #edf2f7;
+}
+
+
+/* =========================================================
+   DISPONIBILIDADE
+========================================================= */
+
+.gantt-disponibilidade {
+  position: absolute;
+
+  z-index: 1;
+
+  top: 7px;
+  bottom: 7px;
+
+  min-width: 1px;
+
+  background:
+    rgba(
+      34,
+      197,
+      94,
+      0.1
+    );
+
+  border-top:
+    1px solid
+    rgba(
+      34,
+      197,
+      94,
+      0.15
+    );
+
+  border-bottom:
+    1px solid
+    rgba(
+      34,
+      197,
+      94,
+      0.15
+    );
+
+  pointer-events: auto;
+}
+
+
+.gantt-disponibilidade::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  background-image:
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 5px,
+      rgba(
+        34,
+        197,
+        94,
+        0.025
+      ) 5px,
+      rgba(
+        34,
+        197,
+        94,
+        0.025
+      ) 10px
+    );
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   LINHAS DAS HORAS
+========================================================= */
+
+.gantt-linha-hora {
+  position: absolute;
+
+  z-index: 2;
+
+  top: 0;
+  bottom: 0;
+
+  width: 1px;
+
+  background:
+    rgba(
+      203,
+      213,
+      225,
+      0.55
+    );
+
+  pointer-events: none;
+}
+
+
+.gantt-linha-dia-inicio {
+  background: #94a3b8;
+}
+
+
+/* =========================================================
+   BLOCO DE PRODUÇÃO
+========================================================= */
+
+.gantt-bloco {
+  position: absolute;
+
+  z-index: 5;
+
+  top: 11px;
+
+  min-width: 4px;
+  height: 42px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+
+  overflow: hidden;
+
+  padding: 4px 6px;
+
+  background: #2563eb;
+
+  color: #ffffff;
+
+  border: 1px solid #1d4ed8;
+
+  border-radius: 5px;
+
+  box-shadow:
+    0 2px 6px
+    rgba(
+      37,
+      99,
+      235,
+      0.2
+    );
+
+  cursor: default;
+
+  transition:
+    transform 0.14s ease,
+    box-shadow 0.14s ease,
+    filter 0.14s ease;
+}
+
+
+.gantt-bloco:hover {
+  z-index: 20;
+
+  transform:
+    translateY(-1px);
+
+  filter:
+    brightness(0.96);
+
+  box-shadow:
+    0 4px 11px
+    rgba(
+      37,
+      99,
+      235,
+      0.28
+    );
+}
+
+
+.gantt-bloco strong {
+  width: 100%;
+
+  overflow: hidden;
+
+  color: #ffffff;
+
+  font-size: 0.5rem;
+  font-weight: 800;
+
+  line-height: 1.05;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+.gantt-bloco span {
+  width: 100%;
+
+  margin-top: 2px;
+
+  overflow: hidden;
+
+  color: #dbeafe;
+
+  font-size: 0.45rem;
+  font-weight: 600;
+
+  line-height: 1.05;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+.gantt-bloco small {
+  width: 100%;
+
+  margin-top: 1px;
+
+  overflow: hidden;
+
+  color: #bfdbfe;
+
+  font-size: 0.41rem;
+  font-weight: 700;
+
+  line-height: 1;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   LINHA SEM PROGRAMAÇÃO
+========================================================= */
+
+.gantt-linha:not(:has(.gantt-bloco))::after {
+  content: "Sem programação";
+
+  position: absolute;
+
+  z-index: 4;
+
+  top: 50%;
+  left: 10px;
+
+  transform:
+    translateY(-50%);
+
+  padding: 2px 5px;
+
+  background:
+    rgba(
+      248,
+      250,
+      252,
+      0.82
+    );
+
+  color: #94a3b8;
+
+  border-radius: 4px;
+
+  font-size: 0.47rem;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   LEGENDA
+========================================================= */
+
+.gantt-programacao-legenda {
+  min-height: 38px;
+
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 14px;
+
+  padding: 7px 13px;
+
+  background: #f8fafc;
+
+  color: #64748b;
+
+  border-top: 1px solid #e2e8f0;
+
+  font-size: 0.5rem;
+}
+
+
+.gantt-legenda-item {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 5px;
+
+  white-space: nowrap;
+}
+
+
+.gantt-legenda-disponivel {
+  width: 18px;
+  height: 8px;
+
+  display: inline-block;
+
+  background:
+    rgba(
+      34,
+      197,
+      94,
+      0.14
+    );
+
+  border:
+    1px solid
+    rgba(
+      34,
+      197,
+      94,
+      0.25
+    );
+
+  border-radius: 2px;
+}
+
+
+.gantt-legenda-producao {
+  width: 18px;
+  height: 8px;
+
+  display: inline-block;
+
+  background: #2563eb;
+
+  border: 1px solid #1d4ed8;
+
+  border-radius: 2px;
+}
+
+
+.gantt-legenda-texto {
+  color: #94a3b8;
+
+  line-height: 1.35;
+}
+
+
+/* =========================================================
+   SEM DADOS
+========================================================= */
+
+.gantt-programacao-vazio {
+  min-height: 150px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  color: #94a3b8;
+
+  font-size: 0.6rem;
+  font-weight: 600;
+
+  text-align: center;
+}
+
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+
+.gantt-programacao-scroll::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+
+.gantt-programacao-scroll::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+
+.gantt-programacao-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+
+  border: 2px solid #f1f5f9;
+
+  border-radius: 999px;
+}
+
+
+.gantt-programacao-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+
+/* =========================================================
+   DENTRO DA TELA DE PROGRAMAÇÃO
+========================================================= */
+
+.programacao-page .gantt-programacao {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+
+/* =========================================================
+   DENTRO DAS PROGRAMAÇÕES SALVAS
+========================================================= */
+
+.programacao-salva-card .gantt-programacao {
+  width: calc(100% - 24px);
+  max-width: calc(100% - 24px);
+
+  margin: 12px;
+
+  border-radius: 9px;
+}
+
+
+.programacao-salva-card .gantt-programacao-header {
+  padding: 10px 12px;
+}
+
+
+.programacao-salva-card .gantt-programacao-icon {
+  width: 34px;
+  height: 34px;
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE
+========================================================= */
+
+@media (
+  max-width: 900px
+) {
+  .gantt-programacao-header {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+
+
+  .gantt-programacao-acoes {
+    width: 100%;
+
+    overflow-x: auto;
+  }
+}
+
+
+@media (
+  max-width: 620px
+) {
+  .gantt-programacao-header-principal {
+    align-items: flex-start;
+  }
+
+
+  .gantt-programacao-acoes {
+    padding-bottom: 2px;
+  }
+
+
+  .gantt-programacao-legenda {
+    align-items: flex-start;
+    flex-direction: column;
+
+    gap: 6px;
+  }
+
+
+  .gantt-programacao-fullscreen {
+    inset: 4px;
+
+    height: calc(100vh - 8px);
+  }
+}

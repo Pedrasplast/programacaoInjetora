@@ -1,0 +1,640 @@
+/* =========================================================
+   RELATÓRIO DE PEDIDOS
+========================================================= */
+
+.relatorio-pedidos {
+ margin-bottom:
+    20px;
+
+  padding:
+    20px;
+
+  background:
+    #ffffff;
+
+  border:
+    1px
+    solid
+    #dbe3ec;
+
+  border-radius:
+    14px;
+
+  box-shadow:
+    0
+    4px
+    14px
+    rgba(
+      15,
+      23,
+      42,
+      0.035
+    );
+}
+
+
+.relatorio-pedidos-header span {
+  display:
+    block;
+
+  color:
+    #2563eb;
+
+  font-size:
+    0.68rem;
+
+  font-weight:
+    800;
+
+  letter-spacing:
+    0.07em;
+}
+
+
+.relatorio-pedidos-header h2 {
+  margin:
+    3px
+    0
+    0;
+
+  color:
+    #0f172a;
+
+  font-size:
+    1rem;
+}
+
+
+.relatorio-pedidos-header p {
+  margin:
+    5px
+    0
+    0;
+
+  color:
+    #64748b;
+
+  font-size:
+    0.76rem;
+
+  line-height:
+    1.5;
+}
+
+
+/* =========================================================
+   FILTROS
+========================================================= */
+
+.relatorio-pedidos-filtros {
+  display:
+    grid;
+
+  grid-template-columns:
+    170px
+    150px
+    150px
+    minmax(
+      220px,
+      1fr
+    )
+    auto;
+
+  gap:
+    10px;
+
+  align-items:
+    end;
+
+  margin-top:
+    16px;
+}
+
+
+.relatorio-pedidos-field {
+  min-width:
+    0;
+}
+
+
+.relatorio-pedidos-field label {
+  display:
+    block;
+
+  margin-bottom:
+    6px;
+
+  color:
+    #475569;
+
+  font-size:
+    0.68rem;
+
+  font-weight:
+    750;
+}
+
+
+.relatorio-pedidos-field select,
+.relatorio-pedidos-field > input,
+.relatorio-pedidos-search {
+  width:
+    100%;
+
+  min-height:
+    40px;
+
+  border:
+    1px
+    solid
+    #cbd5e1;
+
+  border-radius:
+    8px;
+
+  background:
+    #ffffff;
+}
+
+
+.relatorio-pedidos-field select,
+.relatorio-pedidos-field > input {
+  padding:
+    0
+    10px;
+}
+
+
+.relatorio-pedidos-search {
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  gap:
+    7px;
+
+  padding:
+    0
+    9px;
+
+  color:
+    #94a3b8;
+}
+
+
+.relatorio-pedidos-search input {
+  width:
+    100%;
+
+  min-width:
+    0;
+
+  border:
+    none;
+
+  outline:
+    none;
+
+  background:
+    transparent;
+}
+
+
+.relatorio-pedidos-gerar {
+  min-height:
+    40px;
+
+  display:
+    inline-flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  gap:
+    7px;
+
+  padding:
+    0
+    14px;
+
+  border:
+    none;
+
+  border-radius:
+    8px;
+
+  background:
+    #2563eb;
+
+  color:
+    #ffffff;
+
+  font-size:
+    0.72rem;
+
+  font-weight:
+    800;
+}
+
+
+/* =========================================================
+   RESUMO
+========================================================= */
+
+.relatorio-pedidos-resumo {
+  display:
+    grid;
+
+  grid-template-columns:
+    repeat(
+      5,
+      minmax(
+        0,
+        1fr
+      )
+    );
+
+  gap:
+    10px;
+
+  margin-top:
+    16px;
+}
+
+
+.relatorio-pedidos-resumo > div {
+  padding:
+    13px;
+
+  background:
+    #f8fafc;
+
+  border:
+    1px
+    solid
+    #e2e8f0;
+
+  border-radius:
+    9px;
+}
+
+
+.relatorio-pedidos-resumo span,
+.relatorio-pedidos-resumo strong {
+  display:
+    block;
+}
+
+
+.relatorio-pedidos-resumo span {
+  color:
+    #64748b;
+
+  font-size:
+    0.65rem;
+
+  font-weight:
+    700;
+}
+
+
+.relatorio-pedidos-resumo strong {
+  margin-top:
+    4px;
+
+  color:
+    #0f172a;
+
+  font-size:
+    1.05rem;
+}
+
+
+/* =========================================================
+   EXPORTAÇÃO
+========================================================= */
+
+.relatorio-pedidos-exportacao {
+  min-height:
+    50px;
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    space-between;
+
+  gap:
+    12px;
+
+  margin-top:
+    12px;
+
+  padding:
+    10px
+    12px;
+
+  background:
+    #f8fafc;
+
+  border:
+    1px
+    solid
+    #e2e8f0;
+
+  border-radius:
+    9px;
+
+  color:
+    #64748b;
+
+  font-size:
+    0.7rem;
+}
+
+
+.relatorio-pedidos-exportacao > div {
+  display:
+    flex;
+
+  gap:
+    7px;
+}
+
+
+.relatorio-pedidos-exportacao button {
+  min-height:
+    35px;
+
+  display:
+    inline-flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  gap:
+    6px;
+
+  padding:
+    0
+    11px;
+
+  border-radius:
+    7px;
+
+  font-size:
+    0.7rem;
+
+  font-weight:
+    800;
+}
+
+
+.relatorio-exportar-excel {
+  background:
+    #ecfdf5;
+
+  color:
+    #047857;
+
+  border:
+    1px
+    solid
+    #a7f3d0;
+}
+
+
+.relatorio-exportar-pdf {
+  background:
+    #fef2f2;
+
+  color:
+    #b91c1c;
+
+  border:
+    1px
+    solid
+    #fecaca;
+}
+
+
+.relatorio-pedidos-exportacao button:disabled {
+  opacity:
+    0.5;
+
+  cursor:
+    not-allowed;
+}
+
+
+/* =========================================================
+   PRÉ-VISUALIZAÇÃO
+========================================================= */
+
+.relatorio-pedidos-preview {
+  margin-top:
+    12px;
+
+  overflow-x:
+    auto;
+
+  border:
+    1px
+    solid
+    #e2e8f0;
+
+  border-radius:
+    9px;
+}
+
+
+.relatorio-pedidos-preview table {
+  width:
+    100%;
+
+  min-width:
+    900px;
+
+  border-collapse:
+    collapse;
+}
+
+
+.relatorio-pedidos-preview th,
+.relatorio-pedidos-preview td {
+  padding:
+    9px
+    10px;
+
+  border-bottom:
+    1px
+    solid
+    #edf2f7;
+
+  text-align:
+    left;
+
+  vertical-align:
+    top;
+}
+
+
+.relatorio-pedidos-preview th {
+  background:
+    #f8fafc;
+
+  color:
+    #64748b;
+
+  font-size:
+    0.63rem;
+
+  font-weight:
+    800;
+
+  text-transform:
+    uppercase;
+}
+
+
+.relatorio-pedidos-preview td {
+  color:
+    #334155;
+
+  font-size:
+    0.69rem;
+}
+
+
+.relatorio-pedidos-preview td strong,
+.relatorio-pedidos-preview td span {
+  display:
+    block;
+}
+
+
+.relatorio-pedidos-preview td span {
+  margin-top:
+    2px;
+
+  color:
+    #64748b;
+}
+
+
+.relatorio-pedidos-preview-info {
+  padding:
+    9px
+    10px;
+
+  background:
+    #f8fafc;
+
+  color:
+    #64748b;
+
+  font-size:
+    0.66rem;
+}
+
+
+/* =========================================================
+   RESPONSIVO
+========================================================= */
+
+@media (
+  max-width: 1050px
+) {
+  .relatorio-pedidos-filtros {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(
+          0,
+          1fr
+        )
+      );
+  }
+
+
+  .relatorio-pedidos-field-cliente {
+    grid-column:
+      1 /
+      -1;
+  }
+
+
+  .relatorio-pedidos-gerar {
+    grid-column:
+      1 /
+      -1;
+  }
+
+
+  .relatorio-pedidos-resumo {
+    grid-template-columns:
+      repeat(
+        3,
+        minmax(
+          0,
+          1fr
+        )
+      );
+  }
+}
+
+
+@media (
+  max-width: 620px
+) {
+  .relatorio-pedidos {
+    padding:
+      15px;
+  }
+
+
+  .relatorio-pedidos-filtros,
+  .relatorio-pedidos-resumo {
+    grid-template-columns:
+      1fr;
+  }
+
+
+  .relatorio-pedidos-field-cliente,
+  .relatorio-pedidos-gerar {
+    grid-column:
+      auto;
+  }
+
+
+  .relatorio-pedidos-exportacao {
+    align-items:
+      stretch;
+
+    flex-direction:
+      column;
+  }
+
+
+  .relatorio-pedidos-exportacao > div {
+    width:
+      100%;
+  }
+
+
+  .relatorio-pedidos-exportacao button {
+    flex:
+      1;
+  }
+}

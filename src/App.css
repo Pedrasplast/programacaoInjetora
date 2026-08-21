@@ -1,0 +1,88 @@
+* {
+  box-sizing: border-box;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* =========================================================
+   SISTEMA
+========================================================= */
+
+.system-content {
+  width: 100%;
+
+  max-width:
+    1240px;
+
+  margin:
+    0
+    auto;
+
+  padding:
+    38px
+    24px;
+}
+
+.system-title > span {
+  display: block;
+
+  margin-bottom:
+    7px;
+
+  color:
+    #2563eb;
+
+  font-size:
+    0.72rem;
+
+  font-weight:
+    800;
+
+  text-transform:
+    uppercase;
+
+  letter-spacing:
+    0.08em;
+}
+
+.system-title h1 {
+  margin:
+    0;
+
+  color:
+    #0f172a;
+
+  font-size:
+    2rem;
+}
+
+.system-title p {
+  margin:
+    9px
+    0
+    0;
+
+  color:
+    #64748b;
+}
+
+/* =========================================================
+   RESPONSIVO
+========================================================= */
+
+@media (
+  max-width: 620px
+) {
+  .system-content {
+    padding:
+      28px
+      16px;
+  }
+}
