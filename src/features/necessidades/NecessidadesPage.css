@@ -34,9 +34,9 @@
 
   margin-bottom: 7px;
 
-  color: #2563eb;
+  color: var(--color-primary);
 
-  font-size: 0.72rem;
+  font-size: var(--font-size-sm);
   font-weight: 800;
 
   text-transform: uppercase;
@@ -48,9 +48,9 @@
 .necessidades-header h1 {
   margin: 0;
 
-  color: #0f172a;
+  color: var(--color-text);
 
-  font-size: 2rem;
+  font-size: var(--font-size-2xl);
   line-height: 1.15;
 
   letter-spacing: -0.025em;
@@ -62,9 +62,9 @@
 
   margin: 10px 0 0;
 
-  color: #64748b;
+  color: var(--color-text-muted);
 
-  font-size: 0.9rem;
+  font-size: var(--font-size-md);
   line-height: 1.6;
 }
 
@@ -82,15 +82,15 @@
 
   padding: 0 14px;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
-  color: #475569;
+  color: var(--color-text-secondary);
 
-  border: 1px solid #dbe3ec;
+  border: 1px solid var(--color-border-strong);
 
-  border-radius: 9px;
+  border-radius: var(--radius-md);
 
-  font-size: 0.78rem;
+  font-size: var(--font-size-sm);
   font-weight: 700;
 
   cursor: pointer;
@@ -103,11 +103,11 @@
 
 
 .necessidades-refresh:hover {
-  background: #f8fafc;
+  background: var(--color-surface-subtle);
 
-  color: #1d4ed8;
+  color: var(--color-primary-hover);
 
-  border-color: #bfdbfe;
+  border-color: var(--color-primary-border);
 }
 
 
@@ -118,11 +118,7 @@
 .necessidades-resumo {
   display: grid;
 
-  grid-template-columns:
-    repeat(
-      4,
-      minmax(0, 1fr)
-    );
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 
   gap: 14px;
 
@@ -140,20 +136,13 @@
 
   padding: 18px;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-border);
 
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
 
-  box-shadow:
-    0 4px 14px
-    rgba(
-      15,
-      23,
-      42,
-      0.035
-    );
+  box-shadow: var(--shadow-xs);
 }
 
 
@@ -167,11 +156,11 @@
   align-items: center;
   justify-content: center;
 
-  background: #eff6ff;
+  background: var(--color-primary-soft);
 
-  color: #2563eb;
+  color: var(--color-primary);
 
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 
 
@@ -185,9 +174,9 @@
 
   margin-bottom: 4px;
 
-  color: #64748b;
+  color: var(--color-text-muted);
 
-  font-size: 0.68rem;
+  font-size: var(--font-size-xs);
   font-weight: 650;
 }
 
@@ -195,9 +184,9 @@
 .necessidades-resumo-card strong {
   display: block;
 
-  color: #0f172a;
+  color: var(--color-text);
 
-  font-size: 1.28rem;
+  font-size: var(--font-size-xl);
   line-height: 1.15;
 }
 
@@ -207,9 +196,9 @@
 
   margin-top: 4px;
 
-  color: #94a3b8;
+  color: var(--color-text-light);
 
-  font-size: 0.63rem;
+  font-size: var(--font-size-xs);
 }
 
 
@@ -227,19 +216,19 @@
 
   padding: 11px 13px;
 
-  border-radius: 9px;
+  border-radius: var(--radius-md);
 
-  font-size: 0.8rem;
+  font-size: var(--font-size-base);
   font-weight: 600;
 }
 
 
 .necessidades-alert-error {
-  background: #fef2f2;
+  background: var(--color-danger-soft);
 
-  color: #991b1b;
+  color: var(--color-danger-strong);
 
-  border: 1px solid #fecaca;
+  border: 1px solid var(--color-danger-border);
 }
 
 
@@ -258,11 +247,11 @@
 
   padding: 14px 16px;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-border);
 
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 
@@ -279,13 +268,13 @@
 
   box-sizing: border-box;
 
-  background: #f8fafc;
+  background: var(--color-surface-subtle);
 
-  color: #64748b;
+  color: var(--color-text-muted);
 
-  border: 1px solid #dbe3ec;
+  border: 1px solid var(--color-border-strong);
 
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 
@@ -296,18 +285,18 @@
 
   background: transparent;
 
-  color: #0f172a;
+  color: var(--color-text);
 
   border: none;
 
   outline: none;
 
-  font-size: 0.74rem;
+  font-size: var(--font-size-sm);
 }
 
 
 .necessidades-search input::placeholder {
-  color: #94a3b8;
+  color: var(--color-text-light);
 }
 
 
@@ -317,9 +306,9 @@
 
   gap: 8px;
 
-  color: #475569;
+  color: var(--color-text-secondary);
 
-  font-size: 0.7rem;
+  font-size: var(--font-size-sm);
   font-weight: 650;
 
   cursor: pointer;
@@ -332,7 +321,7 @@
 
   margin: 0;
 
-  accent-color: #2563eb;
+  accent-color: var(--color-primary);
 }
 
 
@@ -344,7 +333,7 @@
   display: flex;
   flex-direction: column;
 
-  gap: 16px;
+  gap: 24px;
 }
 
 
@@ -353,22 +342,46 @@
 ========================================================= */
 
 .necessidade-card {
+  position: relative;
+
   overflow: hidden;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-border);
+  border-left: 5px solid var(--color-primary);
 
-  border-radius: 15px;
+  border-radius: var(--radius-lg);
 
-  box-shadow:
-    0 4px 14px
-    rgba(
-      15,
-      23,
-      42,
-      0.035
-    );
+  box-shadow: var(--shadow-xs);
+
+  transition:
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+}
+
+
+.necessidade-card:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+
+/* Linhas alternadas facilitam a leitura de listas longas. */
+
+.necessidades-list .necessidade-card:nth-child(even) {
+  background: #fbfcfe;
+}
+
+
+.necessidades-list .necessidade-card:nth-child(odd) {
+  background: var(--color-surface);
+}
+
+
+/* Produto sem máquina configurada recebe destaque imediato na borda. */
+
+.necessidade-card:has(.necessidade-sem-maquina) {
+  border-left-color: var(--color-danger);
 }
 
 
@@ -383,9 +396,18 @@
 
   gap: 18px;
 
+  min-height: 78px;
+
   padding: 18px 20px;
 
-  border-bottom: 1px solid #edf2f7;
+  background: linear-gradient(180deg, var(--color-surface-subtle) 0%, var(--color-surface) 100%);
+
+  border-bottom: 1px solid var(--color-border);
+}
+
+
+.necessidades-list .necessidade-card:nth-child(even) .necessidade-card-header {
+  background: linear-gradient(180deg, #f4f7fb 0%, #fbfcfe 100%);
 }
 
 
@@ -402,18 +424,22 @@
 .necessidade-produto-icon {
   flex: 0 0 auto;
 
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  background: #eff6ff;
+  background: #dbeafe;
 
-  color: #2563eb;
+  color: var(--color-primary-hover);
 
-  border-radius: 11px;
+  border: 1px solid var(--color-primary-border);
+
+  border-radius: var(--radius-md);
+
+  box-shadow: 0 2px 5px rgba(37, 99, 235, 0.08);
 }
 
 
@@ -422,21 +448,23 @@
 
   margin-bottom: 3px;
 
-  color: #2563eb;
+  color: var(--color-primary-hover);
 
-  font-size: 0.68rem;
-  font-weight: 800;
+  font-size: var(--font-size-xs);
+  font-weight: 850;
 
-  letter-spacing: 0.035em;
+  letter-spacing: 0.06em;
 }
 
 
 .necessidade-produto h2 {
   margin: 0;
 
-  color: #0f172a;
+  color: var(--color-text);
 
-  font-size: 0.94rem;
+  font-size: var(--font-size-lg);
+  font-weight: 800;
+  line-height: 1.35;
 }
 
 
@@ -445,14 +473,27 @@
 
   margin-top: 4px;
 
-  color: #94a3b8;
+  color: var(--color-text-muted);
 
-  font-size: 0.62rem;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
 }
 
 
 .necessidade-total {
   flex: 0 0 auto;
+
+  min-width: 118px;
+
+  padding: 10px 13px;
+
+  background: #fff7ed;
+
+  color: #9a3412;
+
+  border: 1px solid #fed7aa;
+
+  border-radius: var(--radius-md);
 
   text-align: right;
 }
@@ -463,10 +504,10 @@
 
   margin-bottom: 3px;
 
-  color: #64748b;
+  color: #9a3412;
 
-  font-size: 0.63rem;
-  font-weight: 700;
+  font-size: var(--font-size-xs);
+  font-weight: 800;
 
   text-transform: uppercase;
 }
@@ -475,9 +516,10 @@
 .necessidade-total strong {
   display: block;
 
-  color: #b45309;
+  color: #c2410c;
 
-  font-size: 1.45rem;
+  font-size: var(--font-size-xl);
+  font-weight: 850;
 }
 
 
@@ -486,45 +528,44 @@
 
   margin-top: 2px;
 
-  color: #94a3b8;
+  color: #9a3412;
 
-  font-size: 0.61rem;
+  font-size: var(--font-size-xs);
+  font-weight: 650;
 }
 
 
 /* =========================================================
-   CÁLCULO
+   CÁLCULO DA NECESSIDADE
 ========================================================= */
 
 .necessidade-calculo {
   display: grid;
 
-  grid-template-columns:
-    repeat(
-      5,
-      minmax(0, 1fr)
-    );
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 
-  gap: 10px;
+  gap: 11px;
 
   padding: 16px 20px;
 
-  background: #f8fafc;
+  background: var(--color-surface-subtle);
 
-  border-bottom: 1px solid #edf2f7;
+  border-bottom: 1px solid var(--color-border);
 }
 
 
 .necessidade-calculo-item {
   min-width: 0;
 
-  padding: 12px;
+  padding: 12px 13px;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-border);
 
-  border-radius: 9px;
+  border-radius: var(--radius-sm);
+
+  box-shadow: var(--shadow-xs);
 }
 
 
@@ -533,37 +574,51 @@
 
   margin-bottom: 5px;
 
-  color: #94a3b8;
+  color: var(--color-text-muted);
 
-  font-size: 0.61rem;
+  font-size: var(--font-size-xs);
+  font-weight: 650;
 }
 
 
 .necessidade-calculo-item strong {
-  color: #334155;
+  color: var(--color-text);
 
-  font-size: 0.78rem;
+  font-size: var(--font-size-base);
+  font-weight: 800;
 }
 
 
 .necessidade-calculo-item.resultado {
-  background: #eff6ff;
+  background: #dbeafe;
 
-  border-color: #bfdbfe;
+  border-color: #93c5fd;
 }
 
 
 .necessidade-calculo-item.resultado span {
-  color: #2563eb;
+  color: var(--color-primary-hover);
 
-  font-weight: 750;
+  font-weight: 800;
 }
 
 
 .necessidade-calculo-item.resultado strong {
-  color: #1d4ed8;
+  color: var(--color-primary-hover);
 
-  font-size: 0.9rem;
+  font-size: var(--font-size-md);
+  font-weight: 850;
+}
+
+
+/* Valores positivos aparecem sem sinal. Valores negativos mantêm
+   o "-" da própria formatação numérica e recebem destaque em
+   vermelho. */
+
+.necessidade-calculo-item .necessidade-valor-negativo {
+  color: var(--color-danger);
+
+  font-weight: 850;
 }
 
 
@@ -581,15 +636,16 @@
 
   padding: 10px 12px;
 
-  background: #fffbeb;
+  background: var(--color-warning-soft);
 
   color: #92400e;
 
-  border: 1px solid #fde68a;
+  border: 1px solid var(--color-warning-border);
+  border-left: 4px solid var(--color-warning);
 
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 
-  font-size: 0.66rem;
+  font-size: var(--font-size-xs);
   line-height: 1.45;
 }
 
@@ -605,17 +661,30 @@
 
 
 /* =========================================================
-   CAPACIDADE
+   BLOCO DE CAPACIDADE
 ========================================================= */
 
 .necessidade-capacidade {
   margin: 16px 20px 0;
 
-  border: 1px solid #e2e8f0;
+  background: var(--color-surface);
 
-  border-radius: 11px;
+  border: 1px solid var(--color-border);
+
+  border-radius: var(--radius-md);
+
+  box-shadow: var(--shadow-xs);
 
   overflow: hidden;
+}
+
+
+/* Quando não existe o bloco de tempo teórico, este é o último
+   conteúdo do card — a folga extra evita que fique encostado
+   no limite do card principal. */
+
+.necessidade-capacidade:last-child {
+  margin-bottom: 18px;
 }
 
 
@@ -628,9 +697,9 @@
 
   padding: 13px 14px;
 
-  background: #f8fafc;
+  background: linear-gradient(180deg, var(--color-surface-subtle) 0%, #f4f7fb 100%);
 
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--color-border);
 }
 
 
@@ -640,16 +709,17 @@
 
   gap: 9px;
 
-  color: #2563eb;
+  color: var(--color-primary);
 }
 
 
 .necessidade-capacidade-header h3 {
   margin: 0;
 
-  color: #0f172a;
+  color: var(--color-text);
 
-  font-size: 0.78rem;
+  font-size: var(--font-size-base);
+  font-weight: 800;
 }
 
 
@@ -658,9 +728,10 @@
 
   margin-top: 3px;
 
-  color: #94a3b8;
+  color: var(--color-text-muted);
 
-  font-size: 0.61rem;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
 }
 
 
@@ -676,22 +747,24 @@
 
   padding: 8px 10px;
 
-  background: #ecfdf5;
+  background: var(--color-success-soft);
 
-  color: #047857;
+  color: var(--color-success-strong);
 
-  border: 1px solid #a7f3d0;
+  border: 1px solid var(--color-success-border);
 
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
+
+  box-shadow: 0 1px 3px rgba(5, 150, 105, 0.06);
 }
 
 
 .necessidade-melhor span {
   margin: 0;
 
-  color: #047857;
+  color: var(--color-success-strong);
 
-  font-size: 0.58rem;
+  font-size: var(--font-size-xs);
 }
 
 
@@ -700,9 +773,10 @@
 
   margin-top: 2px;
 
-  color: #065f46;
+  color: var(--color-success-strong);
 
-  font-size: 0.7rem;
+  font-size: var(--font-size-sm);
+  font-weight: 800;
 }
 
 
@@ -713,26 +787,25 @@
 .necessidade-maquinas {
   display: flex;
   flex-direction: column;
+
+  background: var(--color-surface);
 }
 
 
 .necessidade-maquina {
   display: grid;
 
-  grid-template-columns:
-    minmax(180px, 1.4fr)
-    repeat(
-      3,
-      minmax(100px, 0.8fr)
-    );
+  grid-template-columns: minmax(180px, 1.4fr) repeat(3, minmax(100px, 0.8fr));
 
   gap: 14px;
 
   align-items: center;
 
-  padding: 11px 14px;
+  padding: 12px 14px;
 
-  border-bottom: 1px solid #edf2f7;
+  border-bottom: 1px solid var(--color-border);
+
+  transition: background 0.15s ease;
 }
 
 
@@ -741,12 +814,23 @@
 }
 
 
+.necessidade-maquina:nth-child(even) {
+  background: #fbfcfe;
+}
+
+
+.necessidade-maquina:hover {
+  background: #f1f5f9;
+}
+
+
 .necessidade-maquina > div span {
   display: block;
 
-  color: #94a3b8;
+  color: var(--color-text-muted);
 
-  font-size: 0.58rem;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
 }
 
 
@@ -755,16 +839,18 @@
 
   margin-top: 2px;
 
-  color: #334155;
+  color: #1e293b;
 
-  font-size: 0.69rem;
+  font-size: var(--font-size-sm);
+  font-weight: 750;
 }
 
 
 .necessidade-maquina > div:first-child strong {
-  color: #0f172a;
+  color: var(--color-text);
 
-  font-size: 0.72rem;
+  font-size: var(--font-size-sm);
+  font-weight: 850;
 }
 
 
@@ -780,11 +866,14 @@
 
   padding: 13px 14px;
 
-  background: #fef2f2;
+  background: var(--color-danger-soft);
 
-  color: #991b1b;
+  color: var(--color-danger-strong);
 
-  font-size: 0.68rem;
+  border-top: 1px solid var(--color-danger-border);
+
+  font-size: var(--font-size-xs);
+  font-weight: 650;
 }
 
 
@@ -795,10 +884,7 @@
 .necessidade-tempo {
   display: grid;
 
-  grid-template-columns:
-    auto
-    minmax(0, 1fr)
-    auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
 
   gap: 10px;
 
@@ -808,22 +894,25 @@
 
   padding: 13px 14px;
 
-  background: #eff6ff;
+  background: var(--color-primary-soft);
 
-  color: #2563eb;
+  color: var(--color-primary);
 
-  border: 1px solid #bfdbfe;
+  border: 1px solid var(--color-primary-border);
+  border-left: 4px solid var(--color-primary);
 
-  border-radius: 9px;
+  border-radius: var(--radius-md);
+
+  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.05);
 }
 
 
 .necessidade-tempo > div span {
   display: block;
 
-  color: #64748b;
+  color: var(--color-text-muted);
 
-  font-size: 0.61rem;
+  font-size: var(--font-size-xs);
 }
 
 
@@ -832,18 +921,19 @@
 
   margin-top: 2px;
 
-  color: #1d4ed8;
+  color: var(--color-primary-hover);
 
-  font-size: 0.82rem;
+  font-size: var(--font-size-base);
+  font-weight: 850;
 }
 
 
 .necessidade-tempo small {
   max-width: 390px;
 
-  color: #64748b;
+  color: var(--color-text-muted);
 
-  font-size: 0.6rem;
+  font-size: var(--font-size-xs);
   line-height: 1.4;
 
   text-align: right;
@@ -866,13 +956,13 @@
 
   padding: 30px;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
-  color: #94a3b8;
+  color: var(--color-text-light);
 
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-border);
 
-  border-radius: 15px;
+  border-radius: var(--radius-lg);
 
   text-align: center;
 }
@@ -881,16 +971,16 @@
 .necessidades-empty strong {
   color: #334155;
 
-  font-size: 0.84rem;
+  font-size: var(--font-size-md);
 }
 
 
 .necessidades-empty span {
   max-width: 380px;
 
-  color: #94a3b8;
+  color: var(--color-text-light);
 
-  font-size: 0.7rem;
+  font-size: var(--font-size-sm);
   line-height: 1.5;
 }
 
@@ -909,820 +999,21 @@
 
   gap: 10px;
 
-  color: #64748b;
+  color: var(--color-text-muted);
 
-  font-size: 0.82rem;
+  font-size: var(--font-size-base);
   font-weight: 600;
 }
 
 
 .necessidades-spinner {
-  animation:
-    necessidades-girar
-    0.85s
-    linear
-    infinite;
+  animation: necessidades-girar 0.85s linear infinite;
 }
 
 
 @keyframes necessidades-girar {
   to {
-    transform:
-      rotate(360deg);
-  }
-}
-
-
-/* =========================================================
-   RESPONSIVIDADE
-========================================================= */
-
-@media (
-  max-width: 1180px
-) {
-  .necessidades-resumo {
-    grid-template-columns:
-      repeat(
-        2,
-        minmax(0, 1fr)
-      );
-  }
-
-
-  .necessidade-calculo {
-    grid-template-columns:
-      repeat(
-        3,
-        minmax(0, 1fr)
-      );
-  }
-
-
-  .necessidade-calculo-item.resultado {
-    grid-column:
-      span 2;
-  }
-}
-
-
-@media (
-  max-width: 950px
-) {
-  .necessidade-maquina {
-    grid-template-columns:
-      repeat(
-        3,
-        minmax(0, 1fr)
-      );
-  }
-
-
-  .necessidade-maquina > div:first-child {
-    grid-column:
-      1 /
-      -1;
-  }
-
-
-  .necessidade-tempo {
-    grid-template-columns:
-      auto
-      minmax(0, 1fr);
-  }
-
-
-  .necessidade-tempo small {
-    grid-column:
-      1 /
-      -1;
-
-    max-width: none;
-
-    text-align: left;
-  }
-}
-
-
-@media (
-  max-width: 820px
-) {
-  .necessidades-page {
-    padding:
-      26px
-      16px
-      44px;
-  }
-
-
-  .necessidades-header {
-    flex-direction: column;
-  }
-
-
-  .necessidades-refresh {
-    width: 100%;
-  }
-
-
-  .necessidades-toolbar {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-
-  .necessidades-search {
-    width: 100%;
-  }
-
-
-  .necessidade-card-header {
-    align-items: flex-start;
-  }
-
-
-  .necessidade-capacidade-header {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-
-  .necessidade-melhor {
-    width: 100%;
-
-    box-sizing: border-box;
-  }
-}
-
-
-@media (
-  max-width: 620px
-) {
-  .necessidades-resumo {
-    grid-template-columns:
-      1fr;
-  }
-
-
-  .necessidade-card-header {
-    flex-direction: column;
-  }
-
-
-  .necessidade-total {
-    width: 100%;
-
-    text-align: left;
-
-    padding-top: 10px;
-
-    border-top: 1px solid #edf2f7;
-  }
-
-
-  .necessidade-calculo {
-    grid-template-columns:
-      1fr;
-  }
-
-
-  .necessidade-calculo-item.resultado {
-    grid-column:
-      auto;
-  }
-
-
-  .necessidade-maquina {
-    grid-template-columns:
-      repeat(
-        2,
-        minmax(0, 1fr)
-      );
-  }
-
-
-  .necessidade-maquina > div:first-child {
-    grid-column:
-      1 /
-      -1;
-  }
-}
-
-
-@media (
-  max-width: 520px
-) {
-  .necessidades-page {
-    padding:
-      18px
-      12px
-      34px;
-  }
-
-
-  .necessidades-header h1 {
-    font-size: 1.6rem;
-  }
-
-
-  .necessidade-card-header {
-    padding: 16px;
-  }
-
-
-  .necessidade-calculo {
-    padding: 14px 16px;
-  }
-
-
-  .necessidade-reservado {
-    margin:
-      12px
-      16px
-      0;
-  }
-
-
-  .necessidade-capacidade {
-    margin:
-      14px
-      16px
-      0;
-  }
-
-
-  .necessidade-tempo {
-    margin:
-      12px
-      16px
-      16px;
-  }
-
-
-  .necessidade-maquina {
-    grid-template-columns:
-      1fr;
-  }
-
-
-  .necessidade-maquina > div:first-child {
-    grid-column:
-      auto;
-  }
-}
-
-/* =========================================================
-   AJUSTE VISUAL FINAL - DESTAQUE ENTRE CARDS
-========================================================= */
-
-/*
-   Aumenta a separação entre os produtos para que cada
-   necessidade seja percebida como um bloco independente.
-*/
-.necessidades-list {
-  gap: 24px;
-}
-
-
-/* =========================================================
-   CARD PRINCIPAL
-========================================================= */
-
-.necessidade-card {
-  position: relative;
-
-  overflow: hidden;
-
-  background: #ffffff;
-
-  border: 1px solid #d7dee8;
-  border-left: 5px solid #2563eb;
-
-  border-radius: 15px;
-
-  box-shadow:
-    0 4px 10px rgba(15, 23, 42, 0.07),
-    0 12px 28px rgba(15, 23, 42, 0.055);
-
-  transition:
-    transform 0.18s ease,
-    box-shadow 0.18s ease,
-    border-color 0.18s ease;
-}
-
-
-.necessidades-list .necessidade-card:nth-child(even) {
-  background: #fbfcfe;
-}
-
-
-.necessidades-list .necessidade-card:nth-child(odd) {
-  background: #ffffff;
-}
-
-
-/*
-   Produto sem máquina configurada recebe uma borda lateral
-   vermelha para chamar atenção imediatamente.
-*/
-.necessidade-card:has(.necessidade-sem-maquina) {
-  border-left-color: #dc2626;
-}
-
-
-.necessidade-card:hover {
-  transform: translateY(-2px);
-
-  border-color: #4c6964;
-
-  box-shadow:
-    0 7px 16px rgba(15, 23, 42, 0.10),
-    0 18px 38px rgba(15, 23, 42, 0.08);
-}
-
-
-/* =========================================================
-   CABEÇALHO DO CARD
-========================================================= */
-
-.necessidade-card-header {
-  min-height: 78px;
-
-  padding: 18px 20px;
-
-  background:
-    linear-gradient(
-      180deg,
-      #f8fafc 0%,
-      #ffffff 100%
-    );
-
-  border-bottom: 1px solid #dfe6ee;
-}
-
-
-.necessidades-list .necessidade-card:nth-child(even)
-.necessidade-card-header {
-  background:
-    linear-gradient(
-      180deg,
-      #f4f7fb 0%,
-      #fbfcfe 100%
-    );
-}
-
-
-.necessidade-produto-icon {
-  width: 46px;
-  height: 46px;
-
-  background: #dbeafe;
-
-  color: #1d4ed8;
-
-  border: 1px solid #bfdbfe;
-
-  box-shadow:
-    0 2px 5px rgba(37, 99, 235, 0.08);
-}
-
-
-.necessidade-produto span {
-  color: #1d4ed8;
-
-  font-size: 0.69rem;
-  font-weight: 850;
-
-  letter-spacing: 0.06em;
-}
-
-
-.necessidade-produto h2 {
-  color: #0f172a;
-
-  font-size: 0.98rem;
-  font-weight: 800;
-
-  line-height: 1.35;
-}
-
-
-.necessidade-produto small {
-  color: #64748b;
-
-  font-weight: 600;
-}
-
-
-/* =========================================================
-   TOTAL A PRODUZIR
-========================================================= */
-
-.necessidade-total {
-  min-width: 118px;
-
-  padding: 10px 13px;
-
-  background: #fff7ed;
-
-  border: 1px solid #fed7aa;
-
-  border-radius: 10px;
-
-  text-align: right;
-}
-
-
-.necessidade-total span {
-  color: #9a3412;
-
-  font-size: 0.6rem;
-  font-weight: 800;
-}
-
-
-.necessidade-total strong {
-  color: #c2410c;
-
-  font-size: 1.48rem;
-  font-weight: 850;
-}
-
-
-.necessidade-total small {
-  color: #9a3412;
-
-  font-weight: 650;
-}
-
-
-/* =========================================================
-   CÁLCULO DA NECESSIDADE
-========================================================= */
-
-.necessidade-calculo {
-  gap: 11px;
-
-  padding: 16px 20px;
-
-  background: #f8fafc;
-
-  border-bottom: 1px solid #dfe6ee;
-}
-
-
-.necessidade-calculo-item {
-  padding: 12px 13px;
-
-  background: #ffffff;
-
-  border: 1px solid #dfe6ee;
-
-  border-radius: 9px;
-
-  box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.025);
-}
-
-
-.necessidade-calculo-item span {
-  color: #64748b;
-
-  font-weight: 650;
-}
-
-
-.necessidade-calculo-item strong {
-  color: #1e293b;
-
-  font-size: 0.8rem;
-  font-weight: 800;
-}
-
-
-.necessidade-calculo-item.resultado {
-  background: #dbeafe;
-
-  border-color: #93c5fd;
-
-  box-shadow:
-    inset 0 0 0 1px rgba(37, 99, 235, 0.04);
-}
-
-
-.necessidade-calculo-item.resultado span {
-  color: #1d4ed8;
-
-  font-weight: 800;
-}
-
-
-.necessidade-calculo-item.resultado strong {
-  color: #1d4ed8;
-
-  font-size: 0.95rem;
-  font-weight: 850;
-}
-
-
-/* =========================================================
-   ESTOQUE RESERVADO
-========================================================= */
-
-.necessidade-reservado {
-  margin:
-    14px
-    20px
-    0;
-
-  padding: 10px 12px;
-
-  background: #fffbeb;
-
-  border: 1px solid #fde68a;
-  border-left: 4px solid #f59e0b;
-
-  border-radius: 8px;
-
-  box-shadow:
-    0 1px 2px rgba(146, 64, 14, 0.04);
-}
-
-
-/* =========================================================
-   BLOCO DE CAPACIDADE
-========================================================= */
-
-.necessidade-capacidade {
-  margin:
-    16px
-    20px
-    0;
-
-  background: #ffffff;
-
-  border: 1px solid #d7dee8;
-
-  border-radius: 11px;
-
-  box-shadow:
-    0 2px 7px rgba(15, 23, 42, 0.04);
-}
-
-
-.necessidade-capacidade-header {
-  padding: 13px 14px;
-
-  background:
-    linear-gradient(
-      180deg,
-      #f8fafc 0%,
-      #f4f7fb 100%
-    );
-
-  border-bottom: 1px solid #dfe6ee;
-}
-
-
-.necessidade-capacidade-header h3 {
-  font-size: 0.8rem;
-  font-weight: 800;
-}
-
-
-.necessidade-capacidade-header span {
-  color: #64748b;
-
-  font-weight: 600;
-}
-
-
-/* =========================================================
-   MELHOR CAPACIDADE
-========================================================= */
-
-.necessidade-melhor {
-  background: #ecfdf5;
-
-  border: 1px solid #86efac;
-
-  box-shadow:
-    0 1px 3px rgba(5, 150, 105, 0.06);
-}
-
-
-.necessidade-melhor strong {
-  font-weight: 800;
-}
-
-
-/* =========================================================
-   MÁQUINAS
-========================================================= */
-
-.necessidade-maquinas {
-  background: #ffffff;
-}
-
-
-.necessidade-maquina {
-  padding: 12px 14px;
-
-  border-bottom: 1px solid #e2e8f0;
-
-  transition:
-    background 0.15s ease;
-}
-
-
-.necessidade-maquina:nth-child(even) {
-  background: #fbfcfe;
-}
-
-
-.necessidade-maquina:hover {
-  background: #f1f5f9;
-}
-
-
-.necessidade-maquina > div span {
-  color: #64748b;
-
-  font-weight: 600;
-}
-
-
-.necessidade-maquina > div strong {
-  color: #1e293b;
-
-  font-weight: 750;
-}
-
-
-.necessidade-maquina > div:first-child strong {
-  color: #0f172a;
-
-  font-size: 0.73rem;
-  font-weight: 850;
-}
-
-
-/* =========================================================
-   SEM MÁQUINA
-========================================================= */
-
-.necessidade-sem-maquina {
-  background: #fef2f2;
-
-  color: #991b1b;
-
-  border-top: 1px solid #fecaca;
-
-  font-weight: 650;
-}
-
-
-/* =========================================================
-   TEMPO TEÓRICO
-========================================================= */
-
-.necessidade-tempo {
-  margin:
-    14px
-    20px
-    20px;
-
-  padding: 13px 14px;
-
-  background: #eff6ff;
-
-  border: 1px solid #bfdbfe;
-  border-left: 4px solid #3b82f6;
-
-  border-radius: 9px;
-
-  box-shadow:
-    0 1px 3px rgba(37, 99, 235, 0.05);
-}
-
-
-.necessidade-tempo > div strong {
-  font-weight: 850;
-}
-
-
-/* =========================================================
-   RESPONSIVIDADE DOS NOVOS DESTAQUES
-========================================================= */
-
-@media (
-  max-width: 820px
-) {
-  .necessidades-list {
-    gap: 18px;
-  }
-
-
-  .necessidade-card {
-    border-left-width: 4px;
-  }
-
-
-  .necessidade-card-header {
-    padding: 15px;
-  }
-
-
-  .necessidade-total {
-    min-width: 105px;
-  }
-
-
-  .necessidade-calculo {
-    padding: 14px;
-  }
-
-
-  .necessidade-capacidade {
-    margin:
-      14px
-      14px
-      0;
-  }
-
-
-  .necessidade-reservado {
-    margin:
-      12px
-      14px
-      0;
-  }
-
-
-  .necessidade-tempo {
-    margin:
-      12px
-      14px
-      14px;
-  }
-}
-
-
-@media (
-  max-width: 620px
-) {
-  .necessidade-total {
-    width: 100%;
-
-    min-width: 0;
-
-    box-sizing: border-box;
-
-    text-align: left;
-
-    border-top: 1px solid #fed7aa;
-  }
-}
-
-
-@media (
-  max-width: 520px
-) {
-  .necessidades-list {
-    gap: 15px;
-  }
-
-
-  .necessidade-card-header {
-    padding: 14px;
-  }
-
-
-  .necessidade-calculo {
-    padding: 12px;
-  }
-
-
-  .necessidade-capacidade {
-    margin:
-      12px
-      12px
-      0;
-  }
-
-
-  .necessidade-reservado {
-    margin:
-      10px
-      12px
-      0;
-  }
-
-
-  .necessidade-tempo {
-    margin:
-      10px
-      12px
-      12px;
+    transform: rotate(360deg);
   }
 }
 
@@ -1731,13 +1022,9 @@
    PAGINAÇÃO PADRÃO - NECESSIDADES
 ========================================================= */
 
-/*
-   O visual principal da paginação fica centralizado em:
-   src/components/paginacao/PaginacaoPadrao.css
-
-   Aqui controlamos somente o espaçamento dentro da
-   página de Necessidades.
-*/
+/* O visual principal da paginação fica centralizado em
+   src/components/paginacao/PaginacaoPadrao.css — aqui
+   controlamos somente o espaçamento dentro desta página. */
 
 .necessidades-page .paginacao-padrao {
   width: auto;
@@ -1747,72 +1034,210 @@
 
 
 /* =========================================================
-   RESPONSIVIDADE DA PAGINAÇÃO
+   RESPONSIVIDADE
 ========================================================= */
 
-@media (
-  max-width: 820px
-) {
+@media (max-width: 1180px) {
+  .necessidades-resumo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .necessidade-calculo {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .necessidade-calculo-item.resultado {
+    grid-column: span 2;
+  }
+}
+
+
+@media (max-width: 950px) {
+  .necessidade-maquina {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .necessidade-maquina > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .necessidade-tempo {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .necessidade-tempo small {
+    grid-column: 1 / -1;
+
+    max-width: none;
+
+    text-align: left;
+  }
+}
+
+
+@media (max-width: 820px) {
+  .necessidades-page {
+    padding: 26px 16px 44px;
+  }
+
+  .necessidades-header {
+    flex-direction: column;
+  }
+
+  .necessidades-refresh {
+    width: 100%;
+  }
+
+  .necessidades-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .necessidades-search {
+    width: 100%;
+  }
+
+  .necessidades-list {
+    gap: 18px;
+  }
+
+  .necessidade-card {
+    border-left-width: 4px;
+  }
+
+  .necessidade-card-header {
+    align-items: flex-start;
+
+    padding: 15px;
+  }
+
+  .necessidade-total {
+    min-width: 105px;
+  }
+
+  .necessidade-calculo {
+    padding: 14px;
+  }
+
+  .necessidade-capacidade {
+    margin: 14px 14px 0;
+  }
+
+  .necessidade-capacidade-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .necessidade-capacidade:last-child {
+    margin-bottom: 14px;
+  }
+
+  .necessidade-melhor {
+    width: 100%;
+
+    box-sizing: border-box;
+  }
+
+  .necessidade-reservado {
+    margin: 12px 14px 0;
+  }
+
+  .necessidade-tempo {
+    margin: 12px 14px 14px;
+  }
+
   .necessidades-page .paginacao-padrao {
     margin-top: 18px;
   }
 }
 
 
-@media (
-  max-width: 520px
-) {
-  .necessidades-page .paginacao-padrao {
-    margin-top: 15px;
+@media (max-width: 620px) {
+  .necessidades-resumo {
+    grid-template-columns: 1fr;
+  }
+
+  .necessidade-card-header {
+    flex-direction: column;
+  }
+
+  .necessidade-total {
+    width: 100%;
+    min-width: 0;
+
+    box-sizing: border-box;
+
+    padding-top: 10px;
+
+    border-top: 1px solid #fed7aa;
+
+    text-align: left;
+  }
+
+  .necessidade-calculo {
+    grid-template-columns: 1fr;
+  }
+
+  .necessidade-calculo-item.resultado {
+    grid-column: auto;
+  }
+
+  .necessidade-maquina {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .necessidade-maquina > div:first-child {
+    grid-column: 1 / -1;
   }
 }
 
 
-/* =========================================================
-   ESTOQUE DISPONÍVEL NEGATIVO
-========================================================= */
-
-/*
-   Valores positivos aparecem sem sinal.
-   Valores negativos mantêm o "-" da própria formatação
-   numérica e recebem destaque em vermelho.
-*/
-.necessidade-calculo-item
-.necessidade-valor-negativo {
-  color: #dc2626;
-
-  font-weight: 850;
-}
-
-
-/* =========================================================
-   ESPAÇO INFERIOR DO CARD DE NECESSIDADE
-========================================================= */
-
-/*
-   Quando não existe o bloco de tempo teórico, o bloco de
-   Injetoras disponíveis fica como último conteúdo do card.
-   Este ajuste cria uma folga inferior para que ele não fique
-   encostado no limite do card principal.
-*/
-.necessidade-capacidade:last-child {
-  margin-bottom: 18px;
-}
-
-
-@media (
-  max-width: 820px
-) {
-  .necessidade-capacidade:last-child {
-    margin-bottom: 14px;
+@media (max-width: 520px) {
+  .necessidades-page {
+    padding: 18px 12px 34px;
   }
-}
 
+  .necessidades-header h1 {
+    font-size: 1.6rem;
+  }
 
-@media (
-  max-width: 520px
-) {
+  .necessidades-list {
+    gap: 15px;
+  }
+
+  .necessidade-card-header {
+    padding: 14px;
+  }
+
+  .necessidade-calculo {
+    padding: 12px;
+  }
+
+  .necessidade-reservado {
+    margin: 10px 12px 0;
+  }
+
+  .necessidade-capacidade {
+    margin: 12px 12px 0;
+  }
+
   .necessidade-capacidade:last-child {
     margin-bottom: 12px;
+  }
+
+  .necessidade-tempo {
+    margin: 10px 12px 12px;
+  }
+
+  .necessidade-maquina {
+    grid-template-columns: 1fr;
+  }
+
+  .necessidade-maquina > div:first-child {
+    grid-column: auto;
+  }
+
+  .necessidades-page .paginacao-padrao {
+    margin-top: 15px;
   }
 }

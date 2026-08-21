@@ -11,37 +11,44 @@
 
   padding: 5px;
 
-  background: #f8fafc;
+  background: var(--color-surface-subtle);
 
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-border);
 
-  border-radius: 11px;
+  border-radius: var(--radius-lg);
 }
 
 
-.system-nav-button {
+/* =========================================================
+   GRUPO / DROPDOWN
+========================================================= */
+
+.system-nav-group {
+  position: relative;
+}
+
+
+.system-nav-group-button {
   min-height: 38px;
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  gap: 7px;
+  gap: 6px;
 
-  padding: 0 13px;
+  padding: 0 14px;
 
   background: transparent;
 
-  color: #64748b;
+  color: var(--color-text-secondary);
 
   border: 1px solid transparent;
 
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 
-  font-size: 0.76rem;
+  font-size: var(--font-size-sm);
   font-weight: 700;
-
-  text-decoration: none;
 
   cursor: pointer;
 
@@ -53,28 +60,101 @@
 }
 
 
-.system-nav-button:hover {
-  background: #ffffff;
-
-  color: #1d4ed8;
+.system-nav-group-button svg {
+  transition: transform 0.18s ease;
 }
 
 
-.system-nav-button.active {
-  background: #ffffff;
+.system-nav-group-button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
 
-  color: #1d4ed8;
 
-  border-color: #dbeafe;
+.system-nav-group-button:hover {
+  background: var(--color-surface);
 
-  box-shadow:
-    0 2px 6px
-    rgba(
-      15,
-      23,
-      42,
-      0.06
-    );
+  color: var(--color-primary-hover);
+}
+
+
+.system-nav-group-button.active {
+  background: var(--color-surface);
+
+  color: var(--color-primary-hover);
+
+  border-color: var(--color-primary-border);
+
+  box-shadow: var(--shadow-xs);
+}
+
+
+/* =========================================================
+   PAINEL DO DROPDOWN
+========================================================= */
+
+.system-nav-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 30;
+
+  min-width: 220px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 2px;
+
+  padding: 6px;
+
+  background: var(--color-surface);
+
+  border: 1px solid var(--color-border);
+
+  border-radius: var(--radius-md);
+
+  box-shadow: var(--shadow-sm);
+}
+
+
+.system-nav-dropdown-item {
+  min-height: 38px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 0 10px;
+
+  color: var(--color-text-secondary);
+
+  border-radius: 8px;
+
+  font-size: var(--font-size-sm);
+  font-weight: 650;
+
+  text-decoration: none;
+
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+
+.system-nav-dropdown-item:hover {
+  background: var(--color-primary-soft);
+
+  color: var(--color-primary-hover);
+}
+
+
+.system-nav-dropdown-item.active {
+  background: var(--color-primary-soft);
+
+  color: var(--color-primary-hover);
+
+  font-weight: 800;
 }
 
 
@@ -92,8 +172,21 @@
   }
 
 
-  .system-nav-button {
+  .system-nav-group {
     flex: 1;
+  }
+
+
+  .system-nav-group-button {
+    width: 100%;
+  }
+
+
+  .system-nav-dropdown {
+    left: 0;
+    right: 0;
+
+    min-width: 0;
   }
 }
 
@@ -102,47 +195,16 @@
   max-width: 620px
 ) {
   .system-navigation {
-    display: grid;
-
-    grid-template-columns:
-      repeat(
-        2,
-        minmax(
-          0,
-          1fr
-        )
-      );
-
-    gap: 5px;
+    flex-direction: column;
+    align-items: stretch;
   }
 
 
-  .system-nav-button {
-    width: 100%;
+  .system-nav-dropdown {
+    position: static;
 
-    min-width: 0;
+    margin-top: 4px;
 
-    padding:
-      0
-      7px;
-
-    font-size:
-      0.68rem;
+    box-shadow: none;
   }
-
-
-  .system-nav-button span {
-    overflow: hidden;
-
-    text-overflow: ellipsis;
-
-    white-space: nowrap;
-  }
-}
-
-
-.system-nav-button:nth-child(9) {
-  grid-column:
-    1 /
-    -1;
 }

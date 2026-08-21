@@ -28,10 +28,30 @@
   --color-danger: #dc2626;
   --color-danger-soft: #fef2f2;
 
+  /* Variantes "borda" e "forte" das cores semânticas, usadas em
+     badges, alertas e realces (evita repetir hex nas telas) */
+  --color-primary-border: #bfdbfe;
+  --color-success-strong: #047857;
+  --color-success-border: #a7f3d0;
+  --color-warning-strong: #b45309;
+  --color-warning-border: #fde68a;
+  --color-danger-strong: #b91c1c;
+  --color-danger-border: #fecaca;
+
   --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
   --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
 
   --radius-sm: 8px;
   --radius-md: 10px;
   --radius-lg: 14px;
+
+  /* Escala tipográfica — evita valores quase-idênticos
+     (0.6rem, 0.61rem, 0.62rem...) espalhados pelas telas */
+  --font-size-xs: 0.66rem;
+  --font-size-sm: 0.72rem;
+  --font-size-base: 0.8rem;
+  --font-size-md: 0.88rem;
+  --font-size-lg: 1rem;
+  --font-size-xl: 1.3rem;
+  --font-size-2xl: 2rem;
 }

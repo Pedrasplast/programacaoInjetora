@@ -15,12 +15,31 @@ import {
 } from "lucide-react";
 
 
+export const GRUPOS_NAVEGACAO = [
+  {
+    id: "cadastros",
+    nome: "Cadastros",
+  },
+
+  {
+    id: "producao",
+    nome: "Produção",
+  },
+
+  {
+    id: "sistema",
+    nome: "Sistema",
+  },
+];
+
+
 export const TELAS_NAVEGACAO = [
   {
     id: "injetoras",
     nome: "Injetoras",
     rota: "/injetoras",
     icone: Factory,
+    grupo: "cadastros",
   },
 
   {
@@ -28,6 +47,7 @@ export const TELAS_NAVEGACAO = [
     nome: "Produtos",
     rota: "/produtos",
     icone: Package,
+    grupo: "cadastros",
   },
 
   {
@@ -35,6 +55,7 @@ export const TELAS_NAVEGACAO = [
     nome: "Produto × Injetora",
     rota: "/produto-injetora",
     icone: Settings2,
+    grupo: "cadastros",
   },
 
   {
@@ -42,6 +63,7 @@ export const TELAS_NAVEGACAO = [
     nome: "Ciclos",
     rota: "/processo",
     icone: Gauge,
+    grupo: "cadastros",
   },
 
   {
@@ -49,6 +71,7 @@ export const TELAS_NAVEGACAO = [
     nome: "Turnos",
     rota: "/turnos",
     icone: Clock3,
+    grupo: "cadastros",
   },
 
   {
@@ -56,6 +79,7 @@ export const TELAS_NAVEGACAO = [
     nome: "Calendário",
     rota: "/calendario",
     icone: CalendarDays,
+    grupo: "cadastros",
   },
 
   {
@@ -63,6 +87,7 @@ export const TELAS_NAVEGACAO = [
     nome: "Estoque",
     rota: "/estoque",
     icone: Warehouse,
+    grupo: "cadastros",
   },
 
   {
@@ -70,6 +95,7 @@ export const TELAS_NAVEGACAO = [
     nome: "Pedidos",
     rota: "/pedidos",
     icone: ShoppingCart,
+    grupo: "producao",
   },
 
   {
@@ -77,6 +103,7 @@ export const TELAS_NAVEGACAO = [
     nome: "Necessidades",
     rota: "/necessidades",
     icone: ClipboardList,
+    grupo: "producao",
   },
 
   {
@@ -84,20 +111,7 @@ export const TELAS_NAVEGACAO = [
     nome: "Programação",
     rota: "/programacao",
     icone: Route,
-  },
-
-  {
-    id: "integracao-omie",
-    nome: "Integração Omie",
-    rota: "/integracao-omie",
-    icone: CloudCog,
-  },
-
-  {
-    id: "usuarios",
-    nome: "Usuários",
-    rota: "/usuarios",
-    icone: Users,
+    grupo: "producao",
   },
 
   {
@@ -105,7 +119,24 @@ export const TELAS_NAVEGACAO = [
     nome: "Decisão de Produção",
     rota: "/decisao-producao",
     icone: BarChart3,
-  }
+    grupo: "producao",
+  },
+
+  {
+    id: "integracao-omie",
+    nome: "Integração Omie",
+    rota: "/integracao-omie",
+    icone: CloudCog,
+    grupo: "sistema",
+  },
+
+  {
+    id: "usuarios",
+    nome: "Usuários",
+    rota: "/usuarios",
+    icone: Users,
+    grupo: "sistema",
+  },
 ];
 
 

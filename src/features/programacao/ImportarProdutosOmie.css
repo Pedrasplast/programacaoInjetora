@@ -5,10 +5,11 @@
 
   overflow: hidden;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  border: 1px solid var(--color-border);
+
+  border-radius: var(--radius-lg);
 }
 
 
@@ -24,9 +25,9 @@
 
   padding: 13px 14px;
 
-  background: #f8fafc;
+  background: var(--color-surface-subtle);
 
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--color-border);
 }
 
 
@@ -40,10 +41,11 @@
   align-items: center;
   justify-content: center;
 
-  background: #eff6ff;
-  color: #2563eb;
+  background: var(--color-primary-soft);
 
-  border-radius: 9px;
+  color: var(--color-primary);
+
+  border-radius: var(--radius-md);
 }
 
 
@@ -55,10 +57,11 @@
 .importar-omie-kicker {
   display: block;
 
-  color: #2563eb;
+  color: var(--color-primary);
 
-  font-size: 0.54rem;
+  font-size: var(--font-size-xs);
   font-weight: 800;
+
   letter-spacing: 0.06em;
 }
 
@@ -66,9 +69,9 @@
 .importar-omie-header h2 {
   margin: 2px 0 0;
 
-  color: #0f172a;
+  color: var(--color-text);
 
-  font-size: 0.88rem;
+  font-size: var(--font-size-md);
 }
 
 
@@ -77,9 +80,9 @@
 
   margin: 3px 0 0;
 
-  color: #94a3b8;
+  color: var(--color-text-light);
 
-  font-size: 0.57rem;
+  font-size: var(--font-size-xs);
   line-height: 1.45;
 }
 
@@ -110,25 +113,20 @@
 
   padding: 0 11px;
 
-  background: #ffffff;
-  color: #94a3b8;
+  background: var(--color-surface);
 
-  border: 1px solid #cbd5e1;
-  border-radius: 7px;
+  color: var(--color-text-light);
+
+  border: 1px solid var(--color-border-strong);
+
+  border-radius: var(--radius-sm);
 }
 
 
 .importar-omie-campo:focus-within {
-  border-color: #3b82f6;
+  border-color: var(--color-primary);
 
-  box-shadow:
-    0 0 0 2px
-    rgba(
-      59,
-      130,
-      246,
-      0.1
-    );
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
 }
 
 
@@ -140,17 +138,18 @@
   outline: none;
 
   background: transparent;
-  color: #0f172a;
+
+  color: var(--color-text);
 
   border: none;
 
   font-family: inherit;
-  font-size: 0.63rem;
+  font-size: var(--font-size-xs);
 }
 
 
 .importar-omie-campo input::placeholder {
-  color: #94a3b8;
+  color: var(--color-text-light);
 }
 
 
@@ -166,21 +165,24 @@
 
   padding: 0 14px;
 
-  background: #2563eb;
+  background: var(--color-primary);
+
   color: #ffffff;
 
   border: none;
-  border-radius: 7px;
+
+  border-radius: var(--radius-sm);
 
   cursor: pointer;
 
-  font-size: 0.61rem;
+  font-size: var(--font-size-xs);
   font-weight: 700;
 }
 
 
 .importar-omie-pesquisa > button:disabled {
   opacity: 0.55;
+
   cursor: not-allowed;
 }
 
@@ -196,9 +198,10 @@
   gap: 8px;
 
   margin: 0 14px 12px;
+
   padding: 9px 10px;
 
-  border-radius: 7px;
+  border-radius: var(--radius-sm);
 }
 
 
@@ -211,28 +214,30 @@
 
 
 .importar-omie-alerta strong {
-  font-size: 0.61rem;
+  font-size: var(--font-size-xs);
 }
 
 
 .importar-omie-alerta span {
-  font-size: 0.55rem;
+  font-size: var(--font-size-xs);
 }
 
 
 .importar-omie-alerta-erro {
-  background: #fef2f2;
-  color: #b91c1c;
+  background: var(--color-danger-soft);
 
-  border: 1px solid #fecaca;
+  color: var(--color-danger-strong);
+
+  border: 1px solid var(--color-danger-border);
 }
 
 
 .importar-omie-alerta-sucesso {
-  background: #f0fdf4;
-  color: #15803d;
+  background: var(--color-success-soft);
 
-  border: 1px solid #bbf7d0;
+  color: var(--color-success-strong);
+
+  border: 1px solid var(--color-success-border);
 }
 
 
@@ -253,23 +258,24 @@
 
   margin: 0 14px 14px;
 
-  color: #94a3b8;
+  color: var(--color-text-light);
 
-  border: 1px dashed #cbd5e1;
-  border-radius: 8px;
+  border: 1px dashed var(--color-border-strong);
+
+  border-radius: var(--radius-sm);
 }
 
 
 .importar-omie-carregando span,
 .importar-omie-vazio span {
-  font-size: 0.55rem;
+  font-size: var(--font-size-xs);
 }
 
 
 .importar-omie-vazio strong {
-  color: #64748b;
+  color: var(--color-text-muted);
 
-  font-size: 0.62rem;
+  font-size: var(--font-size-xs);
 }
 
 
@@ -282,8 +288,9 @@
 
   overflow: hidden;
 
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  border: 1px solid var(--color-border);
+
+  border-radius: var(--radius-sm);
 }
 
 
@@ -296,23 +303,23 @@
 
   padding: 8px 10px;
 
-  background: #f8fafc;
+  background: var(--color-surface-subtle);
 
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--color-border);
 }
 
 
 .importar-omie-resultados-topo strong {
-  color: #475569;
+  color: var(--color-text-secondary);
 
-  font-size: 0.59rem;
+  font-size: var(--font-size-xs);
 }
 
 
 .importar-omie-resultados-topo span {
-  color: #94a3b8;
+  color: var(--color-text-light);
 
-  font-size: 0.53rem;
+  font-size: var(--font-size-xs);
 }
 
 
@@ -323,13 +330,7 @@
 .importar-omie-produto {
   display: grid;
 
-  grid-template-columns:
-    90px
-    minmax(
-      0,
-      1fr
-    )
-    130px;
+  grid-template-columns: 90px minmax(0, 1fr) 130px;
 
   align-items: center;
 
@@ -337,9 +338,9 @@
 
   padding: 10px;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
-  border-bottom: 1px solid #edf2f7;
+  border-bottom: 1px solid var(--color-border);
 }
 
 
@@ -359,16 +360,16 @@
 
   margin-bottom: 2px;
 
-  color: #94a3b8;
+  color: var(--color-text-light);
 
-  font-size: 0.49rem;
+  font-size: var(--font-size-xs);
 }
 
 
 .importar-omie-produto-codigo strong {
-  color: #0f172a;
+  color: var(--color-text);
 
-  font-size: 0.65rem;
+  font-size: var(--font-size-xs);
 }
 
 
@@ -382,9 +383,9 @@
 
   overflow: hidden;
 
-  color: #334155;
+  color: var(--color-text-secondary);
 
-  font-size: 0.59rem;
+  font-size: var(--font-size-xs);
 
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -403,14 +404,14 @@
 
 
 .importar-omie-produto-meta span {
-  color: #94a3b8;
+  color: var(--color-text-light);
 
-  font-size: 0.49rem;
+  font-size: var(--font-size-xs);
 }
 
 
 .importar-omie-produto-meta b {
-  color: #64748b;
+  color: var(--color-text-muted);
 }
 
 
@@ -436,21 +437,24 @@
 
   padding: 0 11px;
 
-  background: #2563eb;
+  background: var(--color-primary);
+
   color: #ffffff;
 
   border: none;
-  border-radius: 6px;
+
+  border-radius: var(--radius-sm);
 
   cursor: pointer;
 
-  font-size: 0.57rem;
+  font-size: var(--font-size-xs);
   font-weight: 700;
 }
 
 
 .importar-omie-produto-acao button:disabled {
   opacity: 0.55;
+
   cursor: not-allowed;
 }
 
@@ -463,26 +467,28 @@
 
   padding: 6px 8px;
 
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
 
-  font-size: 0.54rem;
+  font-size: var(--font-size-xs);
   font-weight: 700;
 }
 
 
 .importar-omie-status-ok {
-  background: #f0fdf4;
-  color: #15803d;
+  background: var(--color-success-soft);
 
-  border: 1px solid #bbf7d0;
+  color: var(--color-success-strong);
+
+  border: 1px solid var(--color-success-border);
 }
 
 
 .importar-omie-status-inativo {
-  background: #fff7ed;
-  color: #c2410c;
+  background: var(--color-warning-soft);
 
-  border: 1px solid #fed7aa;
+  color: var(--color-warning-strong);
+
+  border: 1px solid var(--color-warning-border);
 }
 
 
@@ -491,11 +497,7 @@
 ========================================================= */
 
 .importar-omie-spinner {
-  animation:
-    importar-omie-girar
-    0.85s
-    linear
-    infinite;
+  animation: importar-omie-girar 0.85s linear infinite;
 }
 
 
@@ -510,56 +512,37 @@
    RESPONSIVO
 ========================================================= */
 
-@media (
-  max-width: 750px
-) {
+@media (max-width: 750px) {
   .importar-omie-produto {
-    grid-template-columns:
-      75px
-      minmax(
-        0,
-        1fr
-      );
+    grid-template-columns: 75px minmax(0, 1fr);
   }
 
-
   .importar-omie-produto-acao {
-    grid-column:
-      1 / -1;
+    grid-column: 1 / -1;
 
-    justify-content:
-      flex-end;
+    justify-content: flex-end;
   }
 }
 
 
-@media (
-  max-width: 550px
-) {
+@media (max-width: 550px) {
   .importar-omie-pesquisa {
     flex-direction: column;
   }
-
 
   .importar-omie-pesquisa > button {
     width: 100%;
   }
 
-
   .importar-omie-produto {
-    grid-template-columns:
-      1fr;
+    grid-template-columns: 1fr;
   }
-
 
   .importar-omie-produto-acao {
-    grid-column:
-      auto;
+    grid-column: auto;
 
-    justify-content:
-      flex-start;
+    justify-content: flex-start;
   }
-
 
   .importar-omie-produto-acao button {
     width: 100%;

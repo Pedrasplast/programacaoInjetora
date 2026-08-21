@@ -22,6 +22,7 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
+
   gap: 24px;
 
   margin-bottom: 24px;
@@ -33,9 +34,9 @@
 
   margin-bottom: 7px;
 
-  color: #2563eb;
+  color: var(--color-primary);
 
-  font-size: 0.72rem;
+  font-size: var(--font-size-sm);
   font-weight: 800;
 
   text-transform: uppercase;
@@ -47,9 +48,9 @@
 .turnos-header h1 {
   margin: 0;
 
-  color: #0f172a;
+  color: var(--color-text);
 
-  font-size: 2rem;
+  font-size: var(--font-size-2xl);
   line-height: 1.15;
 
   letter-spacing: -0.025em;
@@ -61,9 +62,9 @@
 
   margin: 10px 0 0;
 
-  color: #64748b;
+  color: var(--color-text-muted);
 
-  font-size: 0.9rem;
+  font-size: var(--font-size-md);
   line-height: 1.6;
 }
 
@@ -76,19 +77,20 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   gap: 8px;
 
   padding: 0 14px;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
-  color: #475569;
+  color: var(--color-text-secondary);
 
-  border: 1px solid #dbe3ec;
+  border: 1px solid var(--color-border-strong);
 
-  border-radius: 9px;
+  border-radius: var(--radius-md);
 
-  font-size: 0.78rem;
+  font-size: var(--font-size-base);
   font-weight: 700;
 
   cursor: pointer;
@@ -101,11 +103,11 @@
 
 
 .turnos-refresh:hover {
-  background: #f8fafc;
+  background: var(--color-surface-subtle);
 
-  color: #1d4ed8;
+  color: var(--color-primary-hover);
 
-  border-color: #bfdbfe;
+  border-color: var(--color-primary-border);
 }
 
 
@@ -116,11 +118,7 @@
 .turnos-resumo {
   display: grid;
 
-  grid-template-columns:
-    repeat(
-      3,
-      minmax(0, 1fr)
-    );
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 
   gap: 14px;
 
@@ -137,20 +135,13 @@
 
   padding: 19px 20px;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-border);
 
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
 
-  box-shadow:
-    0 4px 14px
-    rgba(
-      15,
-      23,
-      42,
-      0.035
-    );
+  box-shadow: var(--shadow-sm);
 }
 
 
@@ -165,7 +156,7 @@
   width: 4px;
   height: 100%;
 
-  background: #2563eb;
+  background: var(--color-primary);
 }
 
 
@@ -174,9 +165,9 @@
 
   margin-bottom: 7px;
 
-  color: #64748b;
+  color: var(--color-text-muted);
 
-  font-size: 0.72rem;
+  font-size: var(--font-size-sm);
   font-weight: 650;
 }
 
@@ -184,9 +175,9 @@
 .turnos-resumo-card strong {
   display: block;
 
-  color: #0f172a;
+  color: var(--color-text);
 
-  font-size: 1.45rem;
+  font-size: var(--font-size-xl);
   line-height: 1.15;
 }
 
@@ -196,9 +187,9 @@
 
   margin-top: 6px;
 
-  color: #94a3b8;
+  color: var(--color-text-light);
 
-  font-size: 0.68rem;
+  font-size: var(--font-size-xs);
 }
 
 
@@ -209,34 +200,35 @@
 .turnos-alert {
   display: flex;
   align-items: center;
+
   gap: 9px;
 
   margin-bottom: 18px;
 
   padding: 11px 13px;
 
-  border-radius: 9px;
+  border-radius: var(--radius-md);
 
-  font-size: 0.8rem;
+  font-size: var(--font-size-base);
   font-weight: 600;
 }
 
 
 .turnos-alert-error {
-  background: #fef2f2;
+  background: var(--color-danger-soft);
 
-  color: #991b1b;
+  color: var(--color-danger-strong);
 
-  border: 1px solid #fecaca;
+  border: 1px solid var(--color-danger-border);
 }
 
 
 .turnos-alert-success {
-  background: #ecfdf5;
+  background: var(--color-success-soft);
 
-  color: #047857;
+  color: var(--color-success-strong);
 
-  border: 1px solid #a7f3d0;
+  border: 1px solid var(--color-success-border);
 }
 
 
@@ -247,11 +239,7 @@
 .turnos-grid {
   display: grid;
 
-  grid-template-columns:
-    repeat(
-      3,
-      minmax(0, 1fr)
-    );
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 
   gap: 16px;
 }
@@ -266,20 +254,13 @@
 
   padding: 18px;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-border);
 
-  border-radius: 15px;
+  border-radius: var(--radius-lg);
 
-  box-shadow:
-    0 4px 14px
-    rgba(
-      15,
-      23,
-      42,
-      0.035
-    );
+  box-shadow: var(--shadow-sm);
 }
 
 
@@ -291,11 +272,12 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+
   gap: 14px;
 
   padding-bottom: 16px;
 
-  border-bottom: 1px solid #edf2f7;
+  border-bottom: 1px solid var(--color-border);
 }
 
 
@@ -304,6 +286,7 @@
 
   display: flex;
   align-items: center;
+
   gap: 11px;
 }
 
@@ -318,11 +301,11 @@
   align-items: center;
   justify-content: center;
 
-  background: #eff6ff;
+  background: var(--color-primary-soft);
 
-  color: #2563eb;
+  color: var(--color-primary);
 
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 
 
@@ -331,9 +314,9 @@
 
   margin-bottom: 3px;
 
-  color: #2563eb;
+  color: var(--color-primary);
 
-  font-size: 0.67rem;
+  font-size: var(--font-size-xs);
   font-weight: 800;
 
   letter-spacing: 0.04em;
@@ -343,9 +326,9 @@
 .turno-identificacao h2 {
   margin: 0;
 
-  color: #0f172a;
+  color: var(--color-text);
 
-  font-size: 0.92rem;
+  font-size: var(--font-size-md);
 }
 
 
@@ -361,17 +344,17 @@
 
   margin-bottom: 3px;
 
-  color: #94a3b8;
+  color: var(--color-text-light);
 
-  font-size: 0.63rem;
+  font-size: var(--font-size-xs);
   font-weight: 650;
 }
 
 
 .turno-total strong {
-  color: #0f172a;
+  color: var(--color-text);
 
-  font-size: 0.82rem;
+  font-size: var(--font-size-base);
 }
 
 
@@ -382,6 +365,7 @@
 .turno-periodos {
   display: flex;
   flex-direction: column;
+
   gap: 13px;
 
   margin-top: 16px;
@@ -391,11 +375,11 @@
 .turno-periodo {
   padding: 14px;
 
-  background: #f8fafc;
+  background: var(--color-surface-subtle);
 
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-border);
 
-  border-radius: 11px;
+  border-radius: var(--radius-md);
 }
 
 
@@ -403,6 +387,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+
   gap: 10px;
 
   margin-bottom: 12px;
@@ -410,9 +395,9 @@
 
 
 .turno-periodo-top strong {
-  color: #334155;
+  color: var(--color-text-secondary);
 
-  font-size: 0.73rem;
+  font-size: var(--font-size-sm);
 }
 
 
@@ -426,13 +411,13 @@
 
   padding: 0;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
-  color: #dc2626;
+  color: var(--color-danger);
 
-  border: 1px solid #fecaca;
+  border: 1px solid var(--color-danger-border);
 
-  border-radius: 7px;
+  border-radius: var(--radius-sm);
 
   cursor: pointer;
 
@@ -443,7 +428,7 @@
 
 
 .turno-remove:hover {
-  background: #fef2f2;
+  background: var(--color-danger-soft);
 
   border-color: #fca5a5;
 }
@@ -456,11 +441,7 @@
 .turno-periodo-grid {
   display: grid;
 
-  grid-template-columns:
-    repeat(
-      2,
-      minmax(0, 1fr)
-    );
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 
   gap: 10px;
 }
@@ -471,9 +452,9 @@
 
   margin-bottom: 6px;
 
-  color: #475569;
+  color: var(--color-text-secondary);
 
-  font-size: 0.67rem;
+  font-size: var(--font-size-xs);
   font-weight: 700;
 }
 
@@ -486,15 +467,15 @@
 
   box-sizing: border-box;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
-  color: #0f172a;
+  color: var(--color-text);
 
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--color-border-strong);
 
-  border-radius: 7px;
+  border-radius: var(--radius-sm);
 
-  font-size: 0.76rem;
+  font-size: var(--font-size-base);
 
   outline: none;
 
@@ -505,19 +486,9 @@
 
 
 .turno-field input:focus {
-  border-color: #3b82f6;
+  border-color: var(--color-primary);
 
-  box-shadow:
-    0
-    0
-    0
-    3px
-    rgba(
-      59,
-      130,
-      246,
-      0.1
-    );
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 
 
@@ -528,6 +499,7 @@
 .turno-dia-seguinte {
   display: flex;
   align-items: center;
+
   gap: 8px;
 
   margin-top: 12px;
@@ -542,14 +514,14 @@
 
   margin: 0;
 
-  accent-color: #2563eb;
+  accent-color: var(--color-primary);
 }
 
 
 .turno-dia-seguinte span {
-  color: #64748b;
+  color: var(--color-text-muted);
 
-  font-size: 0.68rem;
+  font-size: var(--font-size-xs);
   font-weight: 650;
 }
 
@@ -562,27 +534,28 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+
   gap: 10px;
 
   margin-top: 12px;
 
   padding-top: 10px;
 
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--color-border);
 }
 
 
 .turno-periodo-duracao span {
-  color: #94a3b8;
+  color: var(--color-text-light);
 
-  font-size: 0.65rem;
+  font-size: var(--font-size-xs);
 }
 
 
 .turno-periodo-duracao strong {
-  color: #0f172a;
+  color: var(--color-text);
 
-  font-size: 0.7rem;
+  font-size: var(--font-size-sm);
 }
 
 
@@ -597,19 +570,20 @@
   display: flex;
   align-items: center;
   justify-content: center;
+
   gap: 7px;
 
   margin-top: 14px;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
-  color: #2563eb;
+  color: var(--color-primary);
 
-  border: 1px dashed #bfdbfe;
+  border: 1px dashed var(--color-primary-border);
 
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 
-  font-size: 0.72rem;
+  font-size: var(--font-size-sm);
   font-weight: 700;
 
   cursor: pointer;
@@ -621,7 +595,7 @@
 
 
 .turno-add:hover {
-  background: #eff6ff;
+  background: var(--color-primary-soft);
 
   border-color: #93c5fd;
 }
@@ -641,48 +615,33 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+
   gap: 24px;
 
   margin-top: 22px;
 
   padding: 17px 18px;
 
-  background:
-    rgba(
-      255,
-      255,
-      255,
-      0.96
-    );
+  background: rgba(255, 255, 255, 0.96);
 
-  border: 1px solid #dbe3ec;
+  border: 1px solid var(--color-border-strong);
 
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
 
-  box-shadow:
-    0
-    14px
-    34px
-    rgba(
-      15,
-      23,
-      42,
-      0.12
-    );
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.12);
 
   backdrop-filter: blur(10px);
 
-  -webkit-backdrop-filter:
-    blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 
 .turnos-footer strong {
   display: block;
 
-  color: #0f172a;
+  color: var(--color-text);
 
-  font-size: 0.8rem;
+  font-size: var(--font-size-base);
 }
 
 
@@ -691,9 +650,9 @@
 
   margin-top: 4px;
 
-  color: #64748b;
+  color: var(--color-text-muted);
 
-  font-size: 0.7rem;
+  font-size: var(--font-size-sm);
 }
 
 
@@ -705,19 +664,20 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   gap: 8px;
 
   padding: 0 16px;
 
-  background: #1d4ed8;
+  background: var(--color-primary-hover);
 
   color: #ffffff;
 
-  border: 1px solid #1d4ed8;
+  border: 1px solid var(--color-primary-hover);
 
-  border-radius: 9px;
+  border-radius: var(--radius-sm);
 
-  font-size: 0.78rem;
+  font-size: var(--font-size-base);
   font-weight: 750;
 
   cursor: pointer;
@@ -759,21 +719,18 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
+
   gap: 10px;
 
-  color: #64748b;
+  color: var(--color-text-muted);
 
-  font-size: 0.82rem;
+  font-size: var(--font-size-base);
   font-weight: 600;
 }
 
 
 .turnos-spinner {
-  animation:
-    turnos-girar
-    0.85s
-    linear
-    infinite;
+  animation: turnos-girar 0.85s linear infinite;
 }
 
 
@@ -788,42 +745,29 @@
    RESPONSIVIDADE
 ========================================================= */
 
-@media (
-  max-width: 1080px
-) {
+@media (max-width: 1080px) {
   .turnos-grid {
-    grid-template-columns:
-      1fr;
+    grid-template-columns: 1fr;
   }
 }
 
 
-@media (
-  max-width: 820px
-) {
+@media (max-width: 820px) {
   .turnos-page {
-    padding:
-      26px
-      16px
-      44px;
+    padding: 26px 16px 44px;
   }
-
 
   .turnos-header {
     flex-direction: column;
   }
 
-
   .turnos-refresh {
     width: 100%;
   }
 
-
   .turnos-resumo {
-    grid-template-columns:
-      1fr;
+    grid-template-columns: 1fr;
   }
-
 
   .turnos-footer {
     flex-direction: column;
@@ -832,44 +776,32 @@
     bottom: 10px;
   }
 
-
   .turnos-save {
     width: 100%;
   }
 }
 
 
-@media (
-  max-width: 520px
-) {
+@media (max-width: 520px) {
   .turnos-page {
-    padding:
-      18px
-      12px
-      34px;
+    padding: 18px 12px 34px;
   }
-
 
   .turnos-header h1 {
     font-size: 1.6rem;
   }
 
-
   .turno-card {
     padding: 16px;
   }
-
 
   .turno-card-header {
     align-items: flex-start;
   }
 
-
   .turno-periodo-grid {
-    grid-template-columns:
-      1fr;
+    grid-template-columns: 1fr;
   }
-
 
   .turnos-footer {
     padding: 15px;

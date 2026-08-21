@@ -34,9 +34,9 @@
 
   margin-bottom: 7px;
 
-  color: #2563eb;
+  color: var(--color-primary);
 
-  font-size: 0.72rem;
+  font-size: var(--font-size-sm);
   font-weight: 800;
 
   text-transform: uppercase;
@@ -48,9 +48,9 @@
 .pedidos-header h1 {
   margin: 0;
 
-  color: #0f172a;
+  color: var(--color-text);
 
-  font-size: 2rem;
+  font-size: var(--font-size-2xl);
   line-height: 1.15;
 
   letter-spacing: -0.025em;
@@ -62,9 +62,9 @@
 
   margin: 10px 0 0;
 
-  color: #64748b;
+  color: var(--color-text-muted);
 
-  font-size: 0.9rem;
+  font-size: var(--font-size-md);
   line-height: 1.6;
 }
 
@@ -82,15 +82,15 @@
 
   padding: 0 14px;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
-  color: #475569;
+  color: var(--color-text-secondary);
 
-  border: 1px solid #dbe3ec;
+  border: 1px solid var(--color-border-strong);
 
-  border-radius: 9px;
+  border-radius: var(--radius-md);
 
-  font-size: 0.78rem;
+  font-size: var(--font-size-sm);
   font-weight: 700;
 
   cursor: pointer;
@@ -103,11 +103,11 @@
 
 
 .pedidos-refresh:hover {
-  background: #f8fafc;
+  background: var(--color-surface-subtle);
 
-  color: #1d4ed8;
+  color: var(--color-primary-hover);
 
-  border-color: #bfdbfe;
+  border-color: var(--color-primary-border);
 }
 
 
@@ -118,11 +118,7 @@
 .pedidos-resumo {
   display: grid;
 
-  grid-template-columns:
-    repeat(
-      4,
-      minmax(0, 1fr)
-    );
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 
   gap: 14px;
 
@@ -139,35 +135,14 @@
 
   padding: 19px 20px;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-primary);
 
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
 
-  box-shadow:
-    0 4px 14px
-    rgba(
-      15,
-      23,
-      42,
-      0.035
-    );
-}
-
-
-.pedidos-resumo-card::before {
-  content: "";
-
-  position: absolute;
-
-  top: 0;
-  left: 0;
-
-  width: 4px;
-  height: 100%;
-
-  background: #2563eb;
+  box-shadow: var(--shadow-xs);
 }
 
 
@@ -176,9 +151,9 @@
 
   margin-bottom: 7px;
 
-  color: #64748b;
+  color: var(--color-text-muted);
 
-  font-size: 0.72rem;
+  font-size: var(--font-size-sm);
   font-weight: 650;
 }
 
@@ -186,9 +161,9 @@
 .pedidos-resumo-card strong {
   display: block;
 
-  color: #0f172a;
+  color: var(--color-text);
 
-  font-size: 1.35rem;
+  font-size: var(--font-size-xl);
   line-height: 1.15;
 }
 
@@ -198,9 +173,24 @@
 
   margin-top: 6px;
 
-  color: #94a3b8;
+  color: var(--color-text-light);
 
-  font-size: 0.68rem;
+  font-size: var(--font-size-xs);
+}
+
+
+.pedidos-resumo-card-atrasados {
+  border-left-color: var(--color-danger);
+}
+
+
+.pedidos-resumo-card-atrasados strong {
+  color: var(--color-danger-strong);
+}
+
+
+.pedidos-resumo-card-atrasados small {
+  color: var(--color-danger);
 }
 
 
@@ -218,33 +208,33 @@
 
   padding: 11px 13px;
 
-  border-radius: 9px;
+  border-radius: var(--radius-md);
 
-  font-size: 0.8rem;
+  font-size: var(--font-size-base);
   font-weight: 600;
 }
 
 
 .pedidos-alert-error {
-  background: #fef2f2;
+  background: var(--color-danger-soft);
 
-  color: #991b1b;
+  color: var(--color-danger-strong);
 
-  border: 1px solid #fecaca;
+  border: 1px solid var(--color-danger-border);
 }
 
 
 .pedidos-alert-success {
-  background: #ecfdf5;
+  background: var(--color-success-soft);
 
-  color: #047857;
+  color: var(--color-success-strong);
 
-  border: 1px solid #a7f3d0;
+  border: 1px solid var(--color-success-border);
 }
 
 
 /* =========================================================
-   FORMULÁRIO
+   FORMULÁRIO DE PLANEJAMENTO
 ========================================================= */
 
 .pedido-form-card {
@@ -252,26 +242,15 @@
 
   margin-bottom: 24px;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-border);
 
-  border-radius: 15px;
+  border-radius: var(--radius-lg);
 
-  box-shadow:
-    0 5px 18px
-    rgba(
-      15,
-      23,
-      42,
-      0.04
-    );
+  box-shadow: var(--shadow-sm);
 }
 
-
-/* =========================================================
-   CABEÇALHO DO FORMULÁRIO
-========================================================= */
 
 .pedido-form-header {
   display: flex;
@@ -282,9 +261,9 @@
 
   padding: 18px 20px;
 
-  background: #f8fafc;
+  background: var(--color-surface-subtle);
 
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--color-border);
 }
 
 
@@ -294,16 +273,16 @@
 
   gap: 11px;
 
-  color: #2563eb;
+  color: var(--color-primary);
 }
 
 
 .pedido-form-header h2 {
   margin: 0;
 
-  color: #0f172a;
+  color: var(--color-text);
 
-  font-size: 0.95rem;
+  font-size: var(--font-size-md);
 }
 
 
@@ -312,9 +291,9 @@
 
   margin-top: 3px;
 
-  color: #94a3b8;
+  color: var(--color-text-light);
 
-  font-size: 0.67rem;
+  font-size: var(--font-size-xs);
 }
 
 
@@ -331,15 +310,15 @@
 
   padding: 0 12px;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
-  color: #475569;
+  color: var(--color-text-secondary);
 
-  border: 1px solid #dbe3ec;
+  border: 1px solid var(--color-border-strong);
 
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 
-  font-size: 0.7rem;
+  font-size: var(--font-size-sm);
   font-weight: 700;
 
   cursor: pointer;
@@ -347,26 +326,18 @@
 
 
 .pedido-cancel-edit:hover {
-  background: #f8fafc;
+  background: var(--color-surface-subtle);
 
-  color: #dc2626;
+  color: var(--color-danger);
 
-  border-color: #fecaca;
+  border-color: var(--color-danger-border);
 }
 
-
-/* =========================================================
-   GRID DE CAMPOS
-========================================================= */
 
 .pedido-form-grid {
   display: grid;
 
-  grid-template-columns:
-    repeat(
-      4,
-      minmax(0, 1fr)
-    );
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 
   gap: 14px;
 
@@ -380,8 +351,7 @@
 
 
 .pedido-field-wide {
-  grid-column:
-    span 2;
+  grid-column: span 2;
 }
 
 
@@ -390,9 +360,9 @@
 
   margin-bottom: 6px;
 
-  color: #475569;
+  color: var(--color-text-secondary);
 
-  font-size: 0.68rem;
+  font-size: var(--font-size-xs);
   font-weight: 700;
 }
 
@@ -406,15 +376,15 @@
 
   box-sizing: border-box;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
-  color: #0f172a;
+  color: var(--color-text);
 
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--color-border-strong);
 
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 
-  font-size: 0.75rem;
+  font-size: var(--font-size-base);
 
   outline: none;
 
@@ -426,323 +396,11 @@
 
 .pedido-field input:focus,
 .pedido-field select:focus {
-  border-color: #3b82f6;
+  border-color: var(--color-primary);
 
-  box-shadow:
-    0
-    0
-    0
-    3px
-    rgba(
-      59,
-      130,
-      246,
-      0.1
-    );
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 
-
-/* =========================================================
-   SEÇÃO DE ITENS
-========================================================= */
-
-.pedido-itens-section {
-  margin: 0 20px 20px;
-
-  border: 1px solid #e2e8f0;
-
-  border-radius: 12px;
-
-  overflow: hidden;
-}
-
-
-.pedido-itens-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  gap: 18px;
-
-  padding: 14px 16px;
-
-  background: #f8fafc;
-
-  border-bottom: 1px solid #e2e8f0;
-}
-
-
-.pedido-itens-header > div {
-  display: flex;
-  align-items: center;
-
-  gap: 10px;
-
-  color: #2563eb;
-}
-
-
-.pedido-itens-header h3 {
-  margin: 0;
-
-  color: #0f172a;
-
-  font-size: 0.82rem;
-}
-
-
-.pedido-itens-header span {
-  display: block;
-
-  margin-top: 3px;
-
-  color: #94a3b8;
-
-  font-size: 0.64rem;
-}
-
-
-.pedido-add-item {
-  min-height: 36px;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  gap: 7px;
-
-  padding: 0 12px;
-
-  background: #eff6ff;
-
-  color: #1d4ed8;
-
-  border: 1px solid #bfdbfe;
-
-  border-radius: 8px;
-
-  font-size: 0.7rem;
-  font-weight: 750;
-
-  cursor: pointer;
-}
-
-
-.pedido-add-item:hover {
-  background: #dbeafe;
-
-  border-color: #93c5fd;
-}
-
-
-/* =========================================================
-   LISTA DE ITENS
-========================================================= */
-
-.pedido-itens-list {
-  display: flex;
-  flex-direction: column;
-
-  gap: 12px;
-
-  padding: 14px;
-}
-
-
-.pedido-item-card {
-  display: grid;
-
-  grid-template-columns:
-    55px
-    minmax(0, 1fr)
-    36px;
-
-  gap: 12px;
-
-  align-items: start;
-
-  padding: 14px;
-
-  background: #f8fafc;
-
-  border: 1px solid #e2e8f0;
-
-  border-radius: 10px;
-}
-
-
-/* =========================================================
-   NÚMERO DO ITEM
-========================================================= */
-
-.pedido-item-number {
-  min-height: 54px;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-
-  background: #ffffff;
-
-  border: 1px solid #dbe3ec;
-
-  border-radius: 8px;
-}
-
-
-.pedido-item-number span {
-  color: #94a3b8;
-
-  font-size: 0.58rem;
-  font-weight: 700;
-
-  text-transform: uppercase;
-}
-
-
-.pedido-item-number strong {
-  margin-top: 2px;
-
-  color: #2563eb;
-
-  font-size: 1rem;
-}
-
-
-/* =========================================================
-   CAMPOS DO ITEM
-========================================================= */
-
-.pedido-item-fields {
-  display: grid;
-
-  grid-template-columns:
-    minmax(220px, 2fr)
-    minmax(110px, 0.75fr)
-    minmax(110px, 0.75fr)
-    minmax(100px, 0.7fr);
-
-  gap: 11px;
-
-  align-items: end;
-}
-
-
-.pedido-item-produto {
-  min-width: 0;
-}
-
-
-.pedido-item-observacao {
-  grid-column:
-    1 /
-    -1;
-}
-
-
-.pedido-select-wrapper {
-  position: relative;
-}
-
-
-.pedido-select-wrapper select {
-  padding-right: 32px;
-
-  appearance: none;
-}
-
-
-.pedido-select-wrapper svg {
-  position: absolute;
-
-  top: 50%;
-  right: 10px;
-
-  transform:
-    translateY(-50%);
-
-  color: #94a3b8;
-
-  pointer-events: none;
-}
-
-
-/* =========================================================
-   PENDENTE
-========================================================= */
-
-.pedido-item-pendente {
-  min-height: 40px;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-
-  padding: 0 10px;
-
-  box-sizing: border-box;
-
-  background: #ffffff;
-
-  border: 1px solid #dbe3ec;
-
-  border-radius: 8px;
-}
-
-
-.pedido-item-pendente span {
-  color: #94a3b8;
-
-  font-size: 0.59rem;
-}
-
-
-.pedido-item-pendente strong {
-  margin-top: 2px;
-
-  color: #b45309;
-
-  font-size: 0.76rem;
-}
-
-
-/* =========================================================
-   REMOVER ITEM
-========================================================= */
-
-.pedido-remove-item {
-  width: 36px;
-  height: 36px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 0;
-
-  background: #ffffff;
-
-  color: #dc2626;
-
-  border: 1px solid #fecaca;
-
-  border-radius: 8px;
-
-  cursor: pointer;
-}
-
-
-.pedido-remove-item:hover {
-  background: #fef2f2;
-
-  border-color: #fca5a5;
-}
-
-
-/* =========================================================
-   AÇÕES DO FORMULÁRIO
-========================================================= */
 
 .pedido-form-actions {
   display: flex;
@@ -753,7 +411,7 @@
 
   padding: 16px 20px;
 
-  border-top: 1px solid #edf2f7;
+  border-top: 1px solid var(--color-border);
 }
 
 
@@ -769,9 +427,9 @@
 
   padding: 0 14px;
 
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 
-  font-size: 0.73rem;
+  font-size: var(--font-size-base);
   font-weight: 750;
 
   cursor: pointer;
@@ -779,25 +437,25 @@
 
 
 .pedido-clear-button {
-  background: #ffffff;
+  background: var(--color-surface);
 
-  color: #475569;
+  color: var(--color-text-secondary);
 
-  border: 1px solid #dbe3ec;
+  border: 1px solid var(--color-border-strong);
 }
 
 
 .pedido-clear-button:hover {
-  background: #f8fafc;
+  background: var(--color-surface-subtle);
 }
 
 
 .pedido-save-button {
-  background: #1d4ed8;
+  background: var(--color-primary-hover);
 
   color: #ffffff;
 
-  border: 1px solid #1d4ed8;
+  border: 1px solid var(--color-primary-hover);
 }
 
 
@@ -816,26 +474,19 @@
 
 
 /* =========================================================
-   LISTA DE PEDIDOS
+   LISTA DE PEDIDOS — CABEÇALHO E FILTROS
 ========================================================= */
 
 .pedidos-list-card {
   overflow: hidden;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-border);
 
-  border-radius: 15px;
+  border-radius: var(--radius-lg);
 
-  box-shadow:
-    0 4px 14px
-    rgba(
-      15,
-      23,
-      42,
-      0.035
-    );
+  box-shadow: var(--shadow-xs);
 }
 
 
@@ -848,31 +499,27 @@
 
   padding: 18px 20px;
 
-  border-bottom: 1px solid #edf2f7;
+  border-bottom: 1px solid var(--color-border);
 }
 
 
 .pedidos-list-header h2 {
   margin: 0;
 
-  color: #0f172a;
+  color: var(--color-text);
 
-  font-size: 0.95rem;
+  font-size: var(--font-size-md);
 }
 
 
 .pedidos-list-header p {
   margin: 5px 0 0;
 
-  color: #94a3b8;
+  color: var(--color-text-light);
 
-  font-size: 0.68rem;
+  font-size: var(--font-size-xs);
 }
 
-
-/* =========================================================
-   FILTROS
-========================================================= */
 
 .pedidos-filtros {
   display: flex;
@@ -895,13 +542,13 @@
 
   box-sizing: border-box;
 
-  background: #f8fafc;
+  background: var(--color-surface-subtle);
 
-  color: #64748b;
+  color: var(--color-text-muted);
 
-  border: 1px solid #dbe3ec;
+  border: 1px solid var(--color-border-strong);
 
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 
@@ -916,14 +563,14 @@
 
   outline: none;
 
-  color: #0f172a;
+  color: var(--color-text);
 
-  font-size: 0.72rem;
+  font-size: var(--font-size-sm);
 }
 
 
 .pedidos-search input::placeholder {
-  color: #94a3b8;
+  color: var(--color-text-light);
 }
 
 
@@ -932,15 +579,15 @@
 
   padding: 0 10px;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
-  color: #334155;
+  color: var(--color-text-secondary);
 
-  border: 1px solid #dbe3ec;
+  border: 1px solid var(--color-border-strong);
 
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 
-  font-size: 0.72rem;
+  font-size: var(--font-size-sm);
 
   outline: none;
 }
@@ -962,25 +609,25 @@
 
   padding: 30px;
 
-  color: #94a3b8;
+  color: var(--color-text-light);
 
   text-align: center;
 }
 
 
 .pedidos-empty strong {
-  color: #334155;
+  color: var(--color-text-secondary);
 
-  font-size: 0.82rem;
+  font-size: var(--font-size-md);
 }
 
 
 .pedidos-empty span {
   max-width: 370px;
 
-  color: #94a3b8;
+  color: var(--color-text-light);
 
-  font-size: 0.7rem;
+  font-size: var(--font-size-sm);
   line-height: 1.5;
 }
 
@@ -993,22 +640,75 @@
   display: flex;
   flex-direction: column;
 
-  gap: 14px;
+  gap: 18px;
 
-  padding: 16px;
+  padding: 20px;
 }
 
 
 .pedido-card {
-  padding: 16px;
+  position: relative;
 
-  background: #ffffff;
+  overflow: hidden;
 
-  border: 1px solid #e2e8f0;
+  padding: 0;
 
-  border-radius: 12px;
+  background: var(--color-surface);
+
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-text-light);
+
+  border-radius: var(--radius-lg);
+
+  box-shadow: var(--shadow-xs);
+
+  transition:
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
 }
 
+
+.pedido-card:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+
+/* A cor da borda esquerda acompanha o status do pedido. */
+
+.pedido-card:has(.status-aberto) {
+  border-left-color: var(--color-primary);
+}
+
+
+.pedido-card:has(.status-parcial) {
+  border-left-color: var(--color-warning);
+}
+
+
+.pedido-card:has(.status-atendido) {
+  border-left-color: var(--color-success);
+}
+
+
+.pedido-card:has(.status-cancelado) {
+  border-left-color: var(--color-text-light);
+}
+
+
+.pedido-card.pedido-card-atrasado {
+  border-color: var(--color-danger-border);
+  border-left-color: var(--color-danger);
+}
+
+
+.pedido-card.pedido-card-atrasado:hover {
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.1);
+}
+
+
+/* =========================================================
+   CABEÇALHO DO CARD
+========================================================= */
 
 .pedido-card-top {
   display: flex;
@@ -1016,6 +716,12 @@
   justify-content: space-between;
 
   gap: 16px;
+
+  padding: 16px 18px;
+
+  background: var(--color-surface-subtle);
+
+  border-bottom: 1px solid var(--color-border);
 }
 
 
@@ -1024,30 +730,33 @@
 
   margin-bottom: 3px;
 
-  color: #94a3b8;
+  color: var(--color-text-light);
 
-  font-size: 0.6rem;
+  font-size: var(--font-size-xs);
   font-weight: 750;
 
   text-transform: uppercase;
+
+  letter-spacing: 0.06em;
 }
 
 
 .pedido-card h3 {
   margin: 0;
 
-  color: #0f172a;
+  color: var(--color-text);
 
-  font-size: 0.95rem;
+  font-size: var(--font-size-lg);
+  font-weight: 800;
 }
 
 
 .pedido-card-top p {
   margin: 4px 0 0;
 
-  color: #64748b;
+  color: var(--color-text-secondary);
 
-  font-size: 0.72rem;
+  font-size: var(--font-size-sm);
 }
 
 
@@ -1067,18 +776,21 @@
 
 
 .pedido-prioridade,
-.pedido-status {
-  min-height: 24px;
+.pedido-status,
+.pedido-atrasado-badge {
+  min-height: 25px;
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  padding: 0 8px;
+  gap: 5px;
+
+  padding: 0 9px;
 
   border-radius: 999px;
 
-  font-size: 0.61rem;
+  font-size: var(--font-size-xs);
   font-weight: 800;
 
   text-transform: capitalize;
@@ -1088,83 +800,86 @@
 
 
 .pedido-prioridade.urgente {
-  background: #fef2f2;
+  background: var(--color-danger-soft);
 
-  color: #b91c1c;
+  color: var(--color-danger-strong);
 
-  border: 1px solid #fecaca;
+  border: 1px solid var(--color-danger-border);
 }
 
 
 .pedido-prioridade.alta {
-  background: #fff7ed;
+  background: var(--color-warning-soft);
 
-  color: #c2410c;
+  color: var(--color-warning-strong);
 
-  border: 1px solid #fed7aa;
+  border: 1px solid var(--color-warning-border);
 }
 
 
 .pedido-prioridade.normal {
-  background: #eff6ff;
+  background: var(--color-primary-soft);
 
-  color: #1d4ed8;
+  color: var(--color-primary-hover);
 
-  border: 1px solid #bfdbfe;
+  border: 1px solid var(--color-primary-border);
 }
 
 
-.pedido-prioridade.baixa {
-  background: #f8fafc;
-
-  color: #64748b;
-
-  border: 1px solid #e2e8f0;
-}
-
-
+.pedido-prioridade.baixa,
 .pedido-prioridade.muito-baixa {
-  background: #f8fafc;
+  background: var(--color-surface-subtle);
 
-  color: #94a3b8;
+  color: var(--color-text-muted);
 
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-border);
 }
 
 
 .pedido-status.status-aberto {
-  background: #eff6ff;
+  background: var(--color-primary-soft);
 
-  color: #1d4ed8;
+  color: var(--color-primary-hover);
 
-  border: 1px solid #bfdbfe;
+  border: 1px solid var(--color-primary-border);
 }
 
 
 .pedido-status.status-parcial {
-  background: #fffbeb;
+  background: var(--color-warning-soft);
 
-  color: #b45309;
+  color: var(--color-warning-strong);
 
-  border: 1px solid #fde68a;
+  border: 1px solid var(--color-warning-border);
 }
 
 
 .pedido-status.status-atendido {
-  background: #ecfdf5;
+  background: var(--color-success-soft);
 
-  color: #047857;
+  color: var(--color-success-strong);
 
-  border: 1px solid #a7f3d0;
+  border: 1px solid var(--color-success-border);
 }
 
 
 .pedido-status.status-cancelado {
-  background: #f1f5f9;
+  background: var(--color-surface-subtle);
 
-  color: #64748b;
+  color: var(--color-text-muted);
 
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--color-border-strong);
+}
+
+
+.pedido-atrasado-badge {
+  background: var(--color-danger-soft);
+
+  color: var(--color-danger-strong);
+
+  border: 1px solid var(--color-danger-border);
+
+  text-transform: none;
 }
 
 
@@ -1175,21 +890,34 @@
 .pedido-card-info {
   display: grid;
 
-  grid-template-columns:
-    repeat(
-      4,
-      minmax(0, 1fr)
-    );
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 
-  gap: 10px;
+  gap: 0;
 
-  margin-top: 15px;
+  padding: 12px 16px;
 
-  padding: 12px;
+  background: var(--color-surface-subtle);
 
-  background: #f8fafc;
+  border-bottom: 1px solid var(--color-border);
+}
 
-  border-radius: 9px;
+
+.pedido-card-info > div {
+  min-width: 0;
+
+  padding: 5px 12px;
+
+  border-right: 1px solid var(--color-border);
+}
+
+
+.pedido-card-info > div:first-child {
+  padding-left: 0;
+}
+
+
+.pedido-card-info > div:last-child {
+  border-right: 0;
 }
 
 
@@ -1198,42 +926,62 @@
 
   margin-bottom: 3px;
 
-  color: #94a3b8;
+  color: var(--color-text-muted);
 
-  font-size: 0.6rem;
+  font-size: var(--font-size-xs);
 }
 
 
 .pedido-card-info > div strong {
-  color: #334155;
+  display: block;
 
-  font-size: 0.71rem;
+  color: var(--color-text);
+
+  font-size: var(--font-size-sm);
+  font-weight: 800;
+}
+
+
+.pedido-entrega-atrasada > span {
+  color: var(--color-danger-strong);
+}
+
+
+.pedido-entrega-atrasada > strong {
+  color: var(--color-danger-strong);
+}
+
+
+.pedido-entrega-atrasada > small {
+  display: block;
+
+  margin-top: 3px;
+
+  color: var(--color-danger);
+
+  font-size: var(--font-size-xs);
+  font-weight: 750;
 }
 
 
 /* =========================================================
-   ITENS DO PEDIDO CADASTRADO
+   ITENS DO PEDIDO
 ========================================================= */
 
 .pedido-card-itens {
   display: flex;
   flex-direction: column;
 
-  gap: 7px;
+  gap: 8px;
 
-  margin-top: 12px;
+  padding: 14px 16px;
 }
 
 
 .pedido-card-item {
   display: grid;
 
-  grid-template-columns:
-    minmax(220px, 2fr)
-    repeat(
-      3,
-      minmax(90px, 0.7fr)
-    );
+  grid-template-columns: minmax(220px, 2fr) repeat(3, minmax(90px, 0.7fr));
 
   gap: 12px;
 
@@ -1241,20 +989,28 @@
 
   padding: 10px 12px;
 
-  background: #ffffff;
+  background: var(--color-surface-subtle);
 
-  border: 1px solid #edf2f7;
+  border: 1px solid var(--color-border);
 
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
+
+  transition: border-color 0.15s ease;
+}
+
+
+.pedido-card-item:hover {
+  border-color: var(--color-border-strong);
 }
 
 
 .pedido-card-item > div:first-child strong {
   display: block;
 
-  color: #0f172a;
+  color: var(--color-text);
 
-  font-size: 0.7rem;
+  font-size: var(--font-size-sm);
+  font-weight: 800;
 }
 
 
@@ -1263,18 +1019,18 @@
 
   margin-top: 3px;
 
-  color: #64748b;
+  color: var(--color-text-secondary);
 
-  font-size: 0.65rem;
+  font-size: var(--font-size-xs);
 }
 
 
 .pedido-card-item > div:not(:first-child) span {
   display: block;
 
-  color: #94a3b8;
+  color: var(--color-text-light);
 
-  font-size: 0.58rem;
+  font-size: var(--font-size-xs);
 }
 
 
@@ -1283,14 +1039,14 @@
 
   margin-top: 2px;
 
-  color: #334155;
+  color: var(--color-text-secondary);
 
-  font-size: 0.69rem;
+  font-size: var(--font-size-sm);
 }
 
 
 .pedido-pendente-value {
-  color: #b45309 !important;
+  color: var(--color-warning-strong);
 }
 
 
@@ -1299,19 +1055,20 @@
 ========================================================= */
 
 .pedido-card-observacao {
-  margin-top: 10px;
+  margin: 0 16px 14px;
 
-  padding: 9px 11px;
+  padding: 10px 12px;
 
-  background: #fffbeb;
+  background: var(--color-warning-soft);
 
   color: #92400e;
 
-  border: 1px solid #fde68a;
+  border: 1px solid var(--color-warning-border);
+  border-left: 3px solid var(--color-warning);
 
-  border-radius: 7px;
+  border-radius: var(--radius-sm);
 
-  font-size: 0.68rem;
+  font-size: var(--font-size-sm);
 }
 
 
@@ -1326,17 +1083,14 @@
 
   gap: 8px;
 
-  margin-top: 13px;
+  padding: 12px 16px 15px;
 
-  padding-top: 12px;
-
-  border-top: 1px solid #edf2f7;
+  border-top: 1px solid var(--color-border);
 }
 
 
-.pedido-edit-button,
-.pedido-delete-button {
-  min-height: 34px;
+.pedido-edit-button {
+  min-height: 35px;
 
   display: inline-flex;
   align-items: center;
@@ -1344,49 +1098,27 @@
 
   gap: 6px;
 
-  padding: 0 11px;
+  padding: 0 12px;
 
-  border-radius: 7px;
+  background: var(--color-surface);
 
-  font-size: 0.68rem;
+  color: var(--color-primary-hover);
+
+  border: 1px solid var(--color-primary-border);
+
+  border-radius: var(--radius-sm);
+
+  font-size: var(--font-size-sm);
   font-weight: 700;
 
   cursor: pointer;
-}
 
-
-.pedido-edit-button {
-  background: #ffffff;
-
-  color: #2563eb;
-
-  border: 1px solid #bfdbfe;
+  transition: background 0.15s ease;
 }
 
 
 .pedido-edit-button:hover {
-  background: #eff6ff;
-}
-
-
-.pedido-delete-button {
-  background: #ffffff;
-
-  color: #dc2626;
-
-  border: 1px solid #fecaca;
-}
-
-
-.pedido-delete-button:hover:not(:disabled) {
-  background: #fef2f2;
-}
-
-
-.pedido-delete-button:disabled {
-  opacity: 0.6;
-
-  cursor: wait;
+  background: var(--color-primary-soft);
 }
 
 
@@ -1404,26 +1136,21 @@
 
   gap: 10px;
 
-  color: #64748b;
+  color: var(--color-text-secondary);
 
-  font-size: 0.82rem;
+  font-size: var(--font-size-md);
   font-weight: 600;
 }
 
 
 .pedidos-spinner {
-  animation:
-    pedidos-girar
-    0.85s
-    linear
-    infinite;
+  animation: pedidos-girar 0.85s linear infinite;
 }
 
 
 @keyframes pedidos-girar {
   to {
-    transform:
-      rotate(360deg);
+    transform: rotate(360deg);
   }
 }
 
@@ -1432,58 +1159,26 @@
    RESPONSIVIDADE
 ========================================================= */
 
-@media (
-  max-width: 1180px
-) {
+@media (max-width: 1180px) {
   .pedidos-resumo {
-    grid-template-columns:
-      repeat(
-        2,
-        minmax(0, 1fr)
-      );
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
 
   .pedido-form-grid {
-    grid-template-columns:
-      repeat(
-        2,
-        minmax(0, 1fr)
-      );
-  }
-
-
-  .pedido-item-fields {
-    grid-template-columns:
-      repeat(
-        2,
-        minmax(0, 1fr)
-      );
-  }
-
-
-  .pedido-item-produto,
-  .pedido-item-observacao {
-    grid-column:
-      1 /
-      -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 
-@media (
-  max-width: 900px
-) {
+@media (max-width: 900px) {
   .pedidos-list-header {
     flex-direction: column;
     align-items: stretch;
   }
 
-
   .pedidos-filtros {
     width: 100%;
   }
-
 
   .pedidos-search {
     flex: 1;
@@ -1491,201 +1186,110 @@
     width: auto;
   }
 
-
   .pedido-card-item {
-    grid-template-columns:
-      repeat(
-        3,
-        minmax(0, 1fr)
-      );
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-
   .pedido-card-item > div:first-child {
-    grid-column:
-      1 /
-      -1;
+    grid-column: 1 / -1;
   }
 }
 
 
-@media (
-  max-width: 820px
-) {
+@media (max-width: 820px) {
   .pedidos-page {
-    padding:
-      26px
-      16px
-      44px;
+    padding: 26px 16px 44px;
   }
-
 
   .pedidos-header {
     flex-direction: column;
   }
 
-
   .pedidos-refresh {
     width: 100%;
   }
-
 
   .pedido-form-header {
     align-items: flex-start;
   }
 
-
-  .pedido-item-card {
-    grid-template-columns:
-      1fr;
-  }
-
-
-  .pedido-item-number {
-    width: 60px;
-  }
-
-
-  .pedido-remove-item {
-    width: 100%;
-
-    height: 36px;
-  }
-
-
   .pedido-card-info {
-    grid-template-columns:
-      repeat(
-        2,
-        minmax(0, 1fr)
-      );
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pedidos-list {
+    gap: 14px;
+
+    padding: 14px;
   }
 }
 
 
-@media (
-  max-width: 620px
-) {
+@media (max-width: 620px) {
   .pedidos-resumo {
-    grid-template-columns:
-      1fr;
+    grid-template-columns: 1fr;
   }
-
 
   .pedido-form-grid {
-    grid-template-columns:
-      1fr;
+    grid-template-columns: 1fr;
   }
-
 
   .pedido-field-wide {
-    grid-column:
-      auto;
+    grid-column: auto;
   }
-
-
-  .pedido-itens-section {
-    margin:
-      0
-      14px
-      16px;
-  }
-
-
-  .pedido-itens-header {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-
-  .pedido-add-item {
-    width: 100%;
-  }
-
-
-  .pedido-item-fields {
-    grid-template-columns:
-      1fr;
-  }
-
-
-  .pedido-item-produto,
-  .pedido-item-observacao {
-    grid-column:
-      auto;
-  }
-
 
   .pedido-form-actions {
     flex-direction: column;
   }
-
 
   .pedido-clear-button,
   .pedido-save-button {
     width: 100%;
   }
 
-
   .pedidos-filtros {
     flex-direction: column;
   }
-
 
   .pedidos-search,
   .pedidos-status-filter {
     width: 100%;
   }
 
-
   .pedido-card-top {
     flex-direction: column;
   }
-
 
   .pedido-card-badges {
     justify-content: flex-start;
   }
 
-
   .pedido-card-info {
-    grid-template-columns:
-      1fr;
+    grid-template-columns: 1fr;
   }
 
+  .pedido-card-info > div {
+    border-right: 0;
+  }
 
   .pedido-card-item {
-    grid-template-columns:
-      repeat(
-        2,
-        minmax(0, 1fr)
-      );
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-
   .pedido-card-item > div:first-child {
-    grid-column:
-      1 /
-      -1;
+    grid-column: 1 / -1;
   }
 }
 
 
-@media (
-  max-width: 520px
-) {
+@media (max-width: 520px) {
   .pedidos-page {
-    padding:
-      18px
-      12px
-      34px;
+    padding: 18px 12px 34px;
   }
-
 
   .pedidos-header h1 {
     font-size: 1.6rem;
   }
-
 
   .pedido-form-header {
     padding: 16px;
@@ -1693,827 +1297,30 @@
     flex-direction: column;
   }
 
-
   .pedido-cancel-edit {
     width: 100%;
   }
-
 
   .pedido-form-grid {
     padding: 16px;
   }
 
-
-  .pedido-card {
-    padding: 14px;
-  }
-
-
   .pedido-card-item {
-    grid-template-columns:
-      1fr;
+    grid-template-columns: 1fr;
   }
-
 
   .pedido-card-item > div:first-child {
-    grid-column:
-      auto;
+    grid-column: auto;
   }
-
 
   .pedido-card-actions {
     flex-direction: column;
   }
 
-
-  .pedido-edit-button,
-  .pedido-delete-button {
+  .pedido-edit-button {
     width: 100%;
   }
-}
 
-/* =========================================================
-   AJUSTE VISUAL FINAL - SEPARAÇÃO ENTRE CARDS
-========================================================= */
-
-/*
-   Mais espaço entre um pedido e outro.
-   Isso evita que a lista pareça um único bloco contínuo.
-*/
-.pedidos-list {
-  gap: 24px;
-  padding: 20px;
-}
-
-
-/*
-   Card com mais profundidade, borda lateral e sombra.
-*/
-.pedido-card {
-  position: relative;
-  overflow: hidden;
-
-  padding: 0;
-
-  background: #ffffff;
-
-  border: 1px solid #d7dee8;
-  border-left: 5px solid #64748b;
-
-  border-radius: 14px;
-
-  box-shadow:
-    0 4px 10px rgba(15, 23, 42, 0.07),
-    0 12px 28px rgba(15, 23, 42, 0.055);
-
-  transition:
-    transform 0.18s ease,
-    box-shadow 0.18s ease,
-    border-color 0.18s ease;
-}
-
-
-/*
-   Alternância muito leve de fundo.
-*/
-.pedidos-list .pedido-card:nth-child(even) {
-  background: #fbfcfe;
-}
-
-
-.pedidos-list .pedido-card:nth-child(odd) {
-  background: #ffffff;
-}
-
-
-/*
-   Barra lateral do card acompanha o status do pedido.
-   Navegadores modernos suportam :has().
-*/
-.pedido-card:has(.status-aberto) {
-  border-left-color: #2563eb;
-}
-
-
-.pedido-card:has(.status-parcial) {
-  border-left-color: #d97706;
-}
-
-
-.pedido-card:has(.status-atendido) {
-  border-left-color: #059669;
-}
-
-
-.pedido-card:has(.status-cancelado) {
-  border-left-color: #94a3b8;
-}
-
-
-/*
-   Hover discreto para facilitar a leitura visual.
-*/
-.pedido-card:hover {
-  transform: translateY(-2px);
-
-  border-color: #b8c4d2;
-
-  box-shadow:
-    0 7px 16px rgba(15, 23, 42, 0.10),
-    0 18px 38px rgba(15, 23, 42, 0.08);
-}
-
-
-/* =========================================================
-   CABEÇALHO DO CARD
-========================================================= */
-
-.pedido-card-top {
-  min-height: 76px;
-
-  padding: 17px 19px;
-
-  background:
-    linear-gradient(
-      180deg,
-      #f8fafc 0%,
-      #ffffff 100%
-    );
-
-  border-bottom: 1px solid #dfe6ee;
-}
-
-
-.pedidos-list .pedido-card:nth-child(even)
-.pedido-card-top {
-  background:
-    linear-gradient(
-      180deg,
-      #f4f7fb 0%,
-      #fbfcfe 100%
-    );
-}
-
-
-.pedido-card-label {
-  margin-bottom: 4px;
-
-  color: #64748b;
-
-  font-size: 0.61rem;
-  font-weight: 850;
-
-  letter-spacing: 0.08em;
-}
-
-
-.pedido-card h3 {
-  font-size: 1.02rem;
-  font-weight: 850;
-
-  letter-spacing: -0.01em;
-}
-
-
-.pedido-card-top p {
-  margin-top: 5px;
-
-  color: #475569;
-
-  font-size: 0.73rem;
-  font-weight: 600;
-}
-
-
-/* =========================================================
-   BLOCO DE INFORMAÇÕES DO PEDIDO
-========================================================= */
-
-.pedido-card-info {
-  gap: 0;
-
-  margin-top: 0;
-
-  padding: 12px 16px;
-
-  background: #f8fafc;
-
-  border-bottom: 1px solid #e2e8f0;
-
-  border-radius: 0;
-}
-
-
-.pedido-card-info > div {
-  min-width: 0;
-
-  padding: 5px 12px;
-
-  border-right: 1px solid #dfe6ee;
-}
-
-
-.pedido-card-info > div:first-child {
-  padding-left: 4px;
-}
-
-
-.pedido-card-info > div:last-child {
-  border-right: 0;
-}
-
-
-.pedido-card-info > div span {
-  color: #64748b;
-
-  font-size: 0.59rem;
-  font-weight: 650;
-}
-
-
-.pedido-card-info > div strong {
-  color: #0f172a;
-
-  font-size: 0.72rem;
-  font-weight: 800;
-}
-
-
-/* =========================================================
-   ÁREA DOS ITENS
-========================================================= */
-
-.pedido-card-itens {
-  gap: 8px;
-
-  margin-top: 0;
-
-  padding: 14px 16px 15px;
-
-  background: #ffffff;
-}
-
-
-.pedidos-list .pedido-card:nth-child(even)
-.pedido-card-itens {
-  background: #fbfcfe;
-}
-
-
-/*
-   Cada produto também vira um pequeno bloco interno,
-   melhorando a leitura quando o pedido possui vários itens.
-*/
-.pedido-card-item {
-  padding: 11px 13px;
-
-  background: #f8fafc;
-
-  border: 1px solid #dfe6ee;
-
-  border-radius: 9px;
-
-  box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.025);
-
-  transition:
-    background 0.15s ease,
-    border-color 0.15s ease;
-}
-
-
-.pedido-card-item:hover {
-  background: #f1f5f9;
-
-  border-color: #cbd5e1;
-}
-
-
-.pedido-card-item > div:first-child strong {
-  font-size: 0.72rem;
-  font-weight: 800;
-}
-
-
-.pedido-card-item > div:first-child span {
-  color: #475569;
-}
-
-
-/* =========================================================
-   OBSERVAÇÃO
-========================================================= */
-
-.pedido-card-observacao {
-  margin: 0 16px 14px;
-
-  padding: 10px 12px;
-
-  background: #fffbeb;
-
-  border: 1px solid #fde68a;
-  border-left: 4px solid #f59e0b;
-
-  border-radius: 8px;
-
-  font-size: 0.69rem;
-}
-
-
-/* =========================================================
-   RODAPÉ / AÇÕES
-========================================================= */
-
-.pedido-card-actions {
-  margin-top: 0;
-
-  padding: 12px 16px 15px;
-
-  background: #ffffff;
-
-  border-top: 1px solid #e2e8f0;
-}
-
-
-.pedidos-list .pedido-card:nth-child(even)
-.pedido-card-actions {
-  background: #fbfcfe;
-}
-
-
-.pedido-edit-button {
-  min-height: 35px;
-
-  border-radius: 8px;
-
-  font-weight: 750;
-
-  transition:
-    transform 0.15s ease,
-    background 0.15s ease,
-    box-shadow 0.15s ease;
-}
-
-
-.pedido-edit-button:hover:not(:disabled) {
-  transform: translateY(-1px);
-
-  box-shadow:
-    0 3px 8px rgba(37, 99, 235, 0.12);
-}
-
-
-/* =========================================================
-   STATUS MAIS VISÍVEL
-========================================================= */
-
-.pedido-prioridade,
-.pedido-status {
-  min-height: 25px;
-
-  padding: 0 9px;
-
-  font-size: 0.61rem;
-
-  box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.05);
-}
-
-
-/* =========================================================
-   RESPONSIVO DOS NOVOS CARDS
-========================================================= */
-
-@media (
-  max-width: 820px
-) {
-  .pedidos-list {
-    gap: 18px;
-    padding: 14px;
-  }
-
-
-  .pedido-card {
-    border-left-width: 4px;
-  }
-
-
-  .pedido-card-top {
-    padding: 15px;
-  }
-
-
-  .pedido-card-info {
-    padding: 10px 12px;
-  }
-
-
-  .pedido-card-info > div {
-    border-right: 0;
-  }
-
-
-  .pedido-card-itens {
-    padding: 12px;
-  }
-
-
-  .pedido-card-actions {
-    padding: 11px 12px 13px;
-  }
-}
-
-
-@media (
-  max-width: 520px
-) {
-  .pedido-card {
-    padding: 0;
-  }
-
-
-  .pedidos-list {
-    gap: 15px;
-    padding: 10px;
-  }
-
-
-  .pedido-card-top {
-    padding: 14px;
-  }
-
-
-  .pedido-card-info {
-    padding: 10px;
-  }
-
-
-  .pedido-card-itens {
-    padding: 10px;
-  }
-
-
-  .pedido-card-observacao {
-    margin:
-      0
-      10px
-      10px;
-  }
-
-
-  .pedido-card-actions {
-    padding:
-      10px
-      10px
-      12px;
-  }
-}
-
-/* =========================================================
-   PAGINAÇÃO - MESMO PADRÃO DA TELA NECESSIDADES
-========================================================= */
-
-/*
-   O JSX atual da paginação cria um <div> diretamente dentro
-   de .pedidos-list-card e os botões usam .pedido-edit-button.
-
-   Este seletor atua somente nesse bloco de paginação e não
-   interfere no botão "Planejamento" existente dentro dos cards.
-*/
-.pedidos-list-card
-> div:has(> .pedido-edit-button) {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-
-  gap: 16px !important;
-
-  margin:
-    4px
-    20px
-    20px !important;
-
-  padding:
-    14px
-    16px !important;
-
-  background: #f8fafc;
-
-  border: 1px solid #dbe3ec;
-
-  border-radius: 12px;
-}
-
-
-/* =========================================================
-   BOTÕES DA PAGINAÇÃO
-========================================================= */
-
-.pedidos-list-card
-> div:has(> .pedido-edit-button)
-> .pedido-edit-button {
-  flex: 0 0 auto;
-
-  min-width: 40px;
-  min-height: 40px;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  gap: 8px;
-
-  padding:
-    0
-    14px;
-
-  background: #ffffff;
-
-  color: #475569;
-
-  border: 1px solid #dbe3ec;
-
-  border-radius: 9px;
-
-  font-size: 0.78rem;
-  font-weight: 700;
-
-  text-decoration: none !important;
-
-  box-shadow: none;
-
-  cursor: pointer;
-
-  transition:
-    background 0.18s ease,
-    color 0.18s ease,
-    border-color 0.18s ease,
-    transform 0.18s ease;
-}
-
-
-.pedidos-list-card
-> div:has(> .pedido-edit-button)
-> .pedido-edit-button:hover:not(:disabled) {
-  background: #f8fafc;
-
-  color: #1d4ed8;
-
-  border-color: #bfdbfe;
-
-  transform: none;
-
-  box-shadow: none;
-}
-
-
-/*
-   O botão da página atual já chega como o botão visualmente
-   marcado pelo JSX. Mantemos o mesmo destaque usado em
-   Necessidades para os estados disabled.
-*/
-.pedidos-list-card
-> div:has(> .pedido-edit-button)
-> .pedido-edit-button:disabled {
-  background: #dbeafe;
-
-  color: #1d4ed8;
-
-  border-color: #93c5fd;
-
-  opacity: 1;
-
-  cursor: default;
-
-  text-decoration: none !important;
-}
-
-
-/* =========================================================
-   PRIMEIRO / ÚLTIMO BOTÃO
-========================================================= */
-
-.pedidos-list-card
-> div:has(> .pedido-edit-button)
-> .pedido-edit-button:first-child,
-.pedidos-list-card
-> div:has(> .pedido-edit-button)
-> .pedido-edit-button:last-child {
-  min-width: 88px;
-}
-
-
-/* =========================================================
-   RESPONSIVIDADE DA PAGINAÇÃO
-========================================================= */
-
-@media (
-  max-width: 820px
-) {
-  .pedidos-list-card
-  > div:has(> .pedido-edit-button) {
-    justify-content: center !important;
-
-    margin:
-      4px
-      14px
-      14px !important;
-
-    padding:
-      12px !important;
-
-    gap: 8px !important;
-
-    flex-wrap: wrap !important;
-  }
-
-
-  .pedidos-list-card
-  > div:has(> .pedido-edit-button)
-  > .pedido-edit-button {
-    min-width: 38px;
-    min-height: 38px;
-
-    padding:
-      0
-      11px;
-  }
-}
-
-
-@media (
-  max-width: 520px
-) {
-  .pedidos-list-card
-  > div:has(> .pedido-edit-button) {
-    margin:
-      4px
-      10px
-      10px !important;
-
-    padding:
-      10px !important;
-  }
-
-
-  .pedidos-list-card
-  > div:has(> .pedido-edit-button)
-  > .pedido-edit-button:first-child,
-  .pedidos-list-card
-  > div:has(> .pedido-edit-button)
-  > .pedido-edit-button:last-child {
-    min-width: 76px;
-  }
-}
-
-
-/* =========================================================
-   ENTREGA ATRASADA
-========================================================= */
-
-/*
-   Quando o pedido ainda está aberto/parcial e a data de
-   entrega já venceu, o card recebe um destaque vermelho.
-*/
-.pedido-card.pedido-card-atrasado {
-  border-color: #fecaca !important;
-  border-left-color: #dc2626 !important;
-
-  box-shadow:
-    0 4px 12px rgba(220, 38, 38, 0.08),
-    0 14px 30px rgba(15, 23, 42, 0.055);
-}
-
-
-.pedido-card.pedido-card-atrasado:hover {
-  border-color: #fca5a5 !important;
-  border-left-color: #b91c1c !important;
-
-  box-shadow:
-    0 7px 16px rgba(220, 38, 38, 0.12),
-    0 18px 38px rgba(15, 23, 42, 0.07);
-}
-
-
-/*
-   Cabeçalho levemente avermelhado para o atraso ficar
-   perceptível mesmo em listas longas.
-*/
-.pedido-card.pedido-card-atrasado
-.pedido-card-top {
-  background:
-    linear-gradient(
-      180deg,
-      #fff7f7 0%,
-      #ffffff 100%
-    );
-}
-
-
-/* =========================================================
-   BADGE DE ATRASO
-========================================================= */
-
-.pedido-atrasado-badge {
-  min-height: 26px;
-
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  gap: 5px;
-
-  padding:
-    0
-    9px;
-
-  background: #fef2f2;
-
-  color: #b91c1c;
-
-  border: 1px solid #fca5a5;
-
-  border-radius: 999px;
-
-  font-size: 0.61rem;
-  font-weight: 850;
-
-  white-space: nowrap;
-
-  box-shadow:
-    0 1px 2px rgba(185, 28, 28, 0.08);
-}
-
-
-/* =========================================================
-   DATA DE ENTREGA VENCIDA
-========================================================= */
-
-.pedido-entrega-atrasada {
-  position: relative;
-}
-
-
-.pedido-entrega-atrasada > span {
-  color: #991b1b !important;
-}
-
-
-.pedido-entrega-atrasada > strong {
-  color: #b91c1c !important;
-}
-
-
-.pedido-entrega-atrasada > small {
-  display: block;
-
-  margin-top: 3px;
-
-  color: #dc2626;
-
-  font-size: 0.57rem;
-  font-weight: 750;
-}
-
-
-/* =========================================================
-   CARD DE RESUMO - PEDIDOS ATRASADOS
-========================================================= */
-
-.pedidos-resumo-card-atrasados {
-  background:
-    linear-gradient(
-      180deg,
-      #fffafa 0%,
-      #ffffff 100%
-    );
-
-  border-color: #fecaca;
-}
-
-
-.pedidos-resumo-card-atrasados::before {
-  background: #dc2626;
-}
-
-
-.pedidos-resumo-card-atrasados > strong {
-  color: #b91c1c;
-}
-
-
-.pedidos-resumo-card-atrasados > small {
-  color: #dc2626;
-}
-
-
-/* =========================================================
-   RESPONSIVO - ATRASOS
-========================================================= */
-
-@media (
-  max-width: 620px
-) {
   .pedido-atrasado-badge {
     white-space: normal;
 

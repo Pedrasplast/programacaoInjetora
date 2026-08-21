@@ -7,20 +7,13 @@
 
   padding: 18px;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
-  border: 1px solid #dbe3ec;
+  border: 1px solid var(--color-border);
 
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
 
-  box-shadow:
-    0 4px 14px
-    rgba(
-      15,
-      23,
-      42,
-      0.035
-    );
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.035);
 }
 
 
@@ -57,20 +50,20 @@
   align-items: center;
   justify-content: center;
 
-  background: #eff6ff;
+  background: var(--color-primary-soft);
 
-  color: #2563eb;
+  color: var(--color-primary);
 
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 
 
 .aprovacao-header span {
   display: block;
 
-  color: #2563eb;
+  color: var(--color-primary);
 
-  font-size: 0.61rem;
+  font-size: var(--font-size-xs);
   font-weight: 800;
 
   text-transform: uppercase;
@@ -82,18 +75,18 @@
 .aprovacao-header h2 {
   margin: 2px 0 0;
 
-  color: #0f172a;
+  color: var(--color-text);
 
-  font-size: 0.88rem;
+  font-size: var(--font-size-md);
 }
 
 
 .aprovacao-header p {
   margin: 4px 0 0;
 
-  color: #94a3b8;
+  color: var(--color-text-light);
 
-  font-size: 0.65rem;
+  font-size: var(--font-size-xs);
   line-height: 1.4;
 }
 
@@ -112,20 +105,20 @@
 
   padding: 8px 10px;
 
-  background: #f8fafc;
+  background: var(--color-surface-subtle);
 
-  color: #475569;
+  color: var(--color-text-secondary);
 
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-border);
 
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 
 .aprovacao-seguranca span {
-  color: #475569;
+  color: var(--color-text-secondary);
 
-  font-size: 0.6rem;
+  font-size: var(--font-size-xs);
   font-weight: 700;
 
   text-transform: none;
@@ -149,28 +142,28 @@
 
   padding: 10px 12px;
 
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 
-  font-size: 0.66rem;
+  font-size: var(--font-size-xs);
   font-weight: 600;
 }
 
 
 .aprovacao-bloqueada {
-  background: #fffbeb;
+  background: var(--color-warning-soft);
 
-  color: #92400e;
+  color: var(--color-warning-strong);
 
-  border: 1px solid #fde68a;
+  border: 1px solid var(--color-warning-border);
 }
 
 
 .aprovacao-erro {
-  background: #fef2f2;
+  background: var(--color-danger-soft);
 
-  color: #991b1b;
+  color: var(--color-danger-strong);
 
-  border: 1px solid #fecaca;
+  border: 1px solid var(--color-danger-border);
 }
 
 
@@ -181,11 +174,7 @@
 .aprovacao-resumo {
   display: grid;
 
-  grid-template-columns:
-    repeat(
-      3,
-      minmax(0, 1fr)
-    );
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 
   gap: 10px;
 
@@ -196,20 +185,20 @@
 .aprovacao-resumo > div {
   padding: 11px 12px;
 
-  background: #f8fafc;
+  background: var(--color-surface-subtle);
 
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--color-border);
 
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 
 .aprovacao-resumo span {
   display: block;
 
-  color: #94a3b8;
+  color: var(--color-text-light);
 
-  font-size: 0.58rem;
+  font-size: var(--font-size-xs);
 }
 
 
@@ -218,9 +207,9 @@
 
   margin-top: 3px;
 
-  color: #0f172a;
+  color: var(--color-text);
 
-  font-size: 0.82rem;
+  font-size: var(--font-size-base);
 }
 
 
@@ -231,11 +220,7 @@
 .aprovacao-campos {
   display: grid;
 
-  grid-template-columns:
-    repeat(
-      2,
-      minmax(0, 1fr)
-    );
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 
   gap: 12px;
 
@@ -248,17 +233,17 @@
 
   margin-bottom: 6px;
 
-  color: #475569;
+  color: var(--color-text-secondary);
 
-  font-size: 0.62rem;
+  font-size: var(--font-size-xs);
   font-weight: 700;
 }
 
 
 .aprovacao-field label small {
-  color: #94a3b8;
+  color: var(--color-text-light);
 
-  font-size: 0.57rem;
+  font-size: var(--font-size-xs);
   font-weight: 500;
 }
 
@@ -271,15 +256,15 @@
 
   box-sizing: border-box;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
-  color: #0f172a;
+  color: var(--color-text);
 
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--color-border-strong);
 
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 
-  font-size: 0.68rem;
+  font-size: var(--font-size-xs);
 
   outline: none;
 
@@ -290,19 +275,9 @@
 
 
 .aprovacao-field input:focus {
-  border-color: #3b82f6;
+  border-color: var(--color-primary);
 
-  box-shadow:
-    0
-    0
-    0
-    3px
-    rgba(
-      59,
-      130,
-      246,
-      0.1
-    );
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
 
@@ -319,16 +294,16 @@
 
   padding-top: 14px;
 
-  border-top: 1px solid #edf2f7;
+  border-top: 1px solid var(--color-border);
 }
 
 
 .aprovacao-footer > div span {
   display: block;
 
-  color: #94a3b8;
+  color: var(--color-text-light);
 
-  font-size: 0.58rem;
+  font-size: var(--font-size-xs);
 }
 
 
@@ -337,9 +312,9 @@
 
   margin-top: 3px;
 
-  color: #047857;
+  color: var(--color-success-strong);
 
-  font-size: 0.67rem;
+  font-size: var(--font-size-xs);
 }
 
 
@@ -354,15 +329,15 @@
 
   padding: 0 14px;
 
-  background: #059669;
+  background: var(--color-success);
 
-  color: #ffffff;
+  color: var(--color-surface);
 
-  border: 1px solid #059669;
+  border: 1px solid var(--color-success);
 
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 
-  font-size: 0.68rem;
+  font-size: var(--font-size-xs);
   font-weight: 750;
 
   cursor: pointer;
@@ -374,9 +349,9 @@
 
 
 .aprovacao-footer button:hover:not(:disabled) {
-  background: #047857;
+  background: var(--color-success-strong);
 
-  border-color: #047857;
+  border-color: var(--color-success-strong);
 }
 
 
@@ -403,9 +378,9 @@
 
   align-items: center;
 
-  background: #ecfdf5;
+  background: var(--color-success-soft);
 
-  border-color: #a7f3d0;
+  border-color: var(--color-success-border);
 }
 
 
@@ -419,18 +394,18 @@
 
   background: #d1fae5;
 
-  color: #047857;
+  color: var(--color-success-strong);
 
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 
 
 .aprovacao-sucesso-texto span {
   display: block;
 
-  color: #047857;
+  color: var(--color-success-strong);
 
-  font-size: 0.59rem;
+  font-size: var(--font-size-xs);
   font-weight: 800;
 
   text-transform: uppercase;
@@ -446,7 +421,7 @@
 
   color: #065f46;
 
-  font-size: 0.78rem;
+  font-size: var(--font-size-base);
 }
 
 
@@ -455,9 +430,9 @@
 
   margin-top: 3px;
 
-  color: #047857;
+  color: var(--color-success-strong);
 
-  font-size: 0.6rem;
+  font-size: var(--font-size-xs);
 }
 
 
@@ -466,11 +441,11 @@
 
   padding: 8px 10px;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
-  border: 1px solid #a7f3d0;
+  border: 1px solid var(--color-success-border);
 
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 
@@ -479,9 +454,9 @@
 
   margin-bottom: 3px;
 
-  color: #64748b;
+  color: var(--color-text-muted);
 
-  font-size: 0.55rem;
+  font-size: var(--font-size-xs);
 }
 
 
@@ -492,7 +467,7 @@
 
   color: #065f46;
 
-  font-size: 0.58rem;
+  font-size: var(--font-size-xs);
 
   text-overflow: ellipsis;
 
@@ -505,18 +480,13 @@
 ========================================================= */
 
 .aprovacao-spinner {
-  animation:
-    aprovacao-girar
-    0.85s
-    linear
-    infinite;
+  animation: aprovacao-girar 0.85s linear infinite;
 }
 
 
 @keyframes aprovacao-girar {
   to {
-    transform:
-      rotate(360deg);
+    transform: rotate(360deg);
   }
 }
 
@@ -525,9 +495,7 @@
    RESPONSIVIDADE
 ========================================================= */
 
-@media (
-  max-width: 820px
-) {
+@media (max-width: 820px) {
   .aprovacao-header {
     flex-direction: column;
   }
@@ -541,8 +509,7 @@
 
 
   .aprovacao-campos {
-    grid-template-columns:
-      1fr;
+    grid-template-columns: 1fr;
   }
 
 
@@ -554,19 +521,14 @@
 
 
   .aprovacao-id {
-    grid-column:
-      1 /
-      -1;
+    grid-column: 1 / -1;
   }
 }
 
 
-@media (
-  max-width: 620px
-) {
+@media (max-width: 620px) {
   .aprovacao-resumo {
-    grid-template-columns:
-      1fr;
+    grid-template-columns: 1fr;
   }
 
 
@@ -583,17 +545,14 @@
 }
 
 
-@media (
-  max-width: 520px
-) {
+@media (max-width: 520px) {
   .aprovacao-programacao {
     padding: 14px;
   }
 
 
   .aprovacao-programacao.aprovada {
-    grid-template-columns:
-      1fr;
+    grid-template-columns: 1fr;
   }
 
 
@@ -604,7 +563,6 @@
 
 
   .aprovacao-id {
-    grid-column:
-      auto;
+    grid-column: auto;
   }
 }

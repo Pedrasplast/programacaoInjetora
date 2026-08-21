@@ -2,282 +2,8 @@
    INJETORAS
 ========================================================= */
 
-.injetoras-title {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-
-  gap: 20px;
-}
-
-.machines-grid {
-  display:
-    grid;
-
-  grid-template-columns:
-    repeat(
-      4,
-      minmax(
-        0,
-        1fr
-      )
-    );
-
-  gap:
-    16px;
-
-  margin-top:
-    30px;
-}
-
-
-.machine-card {
-  padding:
-    20px;
-
-  background:
-    white;
-
-  border:
-    1px
-    solid
-    #e2e8f0;
-
-  border-radius:
-    14px;
-
-  box-shadow:
-    0
-    4px
-    14px
-    rgba(
-      15,
-      23,
-      42,
-      0.035
-    );
-}
-
-
-.machine-card-top {
-  display: flex;
-
-  align-items:
-    center;
-
-  justify-content:
-    space-between;
-
-  gap:
-    12px;
-
-  margin-bottom:
-    18px;
-}
-
-
-.machine-icon {
-  width:
-    42px;
-
-  height:
-    42px;
-
-  display:
-    flex;
-
-  align-items:
-    center;
-
-  justify-content:
-    center;
-
-  background:
-    #eff6ff;
-
-  color:
-    #2563eb;
-
-  border-radius:
-    10px;
-}
-
-
-.machine-status {
-  padding:
-    5px
-    8px;
-
-  border-radius:
-    999px;
-
-  font-size:
-    0.68rem;
-
-  font-weight:
-    750;
-}
-
-
-.machine-status.active {
-  background:
-    #ecfdf5;
-
-  color:
-    #047857;
-}
-
-
-.machine-status.inactive {
-  background:
-    #f1f5f9;
-
-  color:
-    #64748b;
-}
-
-
-.machine-code {
-  display:
-    block;
-
-  margin-bottom:
-    5px;
-
-  color:
-    #2563eb;
-
-  font-size:
-    0.7rem;
-
-  font-weight:
-    800;
-}
-
-
-.machine-card h2 {
-  margin:
-    0;
-
-  color:
-    #0f172a;
-
-  font-size:
-    1rem;
-}
-
-
-.status-card {
-  margin-top:
-    30px;
-
-  display:
-    flex;
-
-  align-items:
-    center;
-
-  gap:
-    10px;
-
-  padding:
-    18px;
-
-  background:
-    white;
-
-  border:
-    1px
-    solid
-    #e2e8f0;
-
-  border-radius:
-    12px;
-}
-
-
-.status-error {
-  border-color:
-    #fecaca;
-
-  background:
-    #fef2f2;
-
-  color:
-    #991b1b;
-}
-
-
-.success-message {
-  margin-top:
-    20px;
-
-  padding:
-    14px
-    16px;
-
-  background:
-    #ecfdf5;
-
-  border:
-    1px
-    solid
-    #a7f3d0;
-
-  border-radius:
-    10px;
-
-  color:
-    #047857;
-
-  font-weight:
-    700;
-}
-
-
 /* =========================================================
-   RESPONSIVO
-========================================================= */
-
-@media (
-  max-width: 950px
-) {
-  .machines-grid {
-    grid-template-columns:
-      repeat(
-        2,
-        minmax(
-          0,
-          1fr
-        )
-      );
-  }
-}
-
-
-@media (
-  max-width: 620px
-) {
-  .injetoras-title {
-    flex-direction:
-      column;
-  }
-
-
-  .injetoras-refresh {
-    width:
-      100%;
-  }
-
-
-  .machines-grid {
-    grid-template-columns:
-      1fr;
-  }
-}
-
-/* =========================================================
-   BOTÃO ATUALIZAR
+   CABEÇALHO / BOTÃO ATUALIZAR
 ========================================================= */
 
 .injetoras-title {
@@ -300,14 +26,14 @@
 
   padding: 0 12px;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
-  color: #475569;
+  color: var(--color-text-secondary);
 
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
 
-  font-size: 0.72rem;
+  font-size: var(--font-size-sm);
   font-weight: 750;
 
   cursor: pointer;
@@ -315,11 +41,142 @@
 
 
 .injetoras-refresh:hover:not(:disabled) {
-  color: #1d4ed8;
+  color: var(--color-primary-hover);
 
-  border-color: #93c5fd;
+  border-color: var(--color-primary-border);
 
-  background: #eff6ff;
+  background: var(--color-primary-soft);
+}
+
+
+/* =========================================================
+   GRID DE MÁQUINAS
+========================================================= */
+
+.machines-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  gap: 16px;
+
+  margin-top: 30px;
+}
+
+
+.machine-card {
+  padding: 20px;
+
+  background: var(--color-surface);
+
+  border: 1px solid var(--color-border);
+
+  border-radius: var(--radius-lg);
+
+  box-shadow: var(--shadow-sm);
+}
+
+
+.machine-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  margin-bottom: 18px;
+}
+
+
+.machine-icon {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--color-primary-soft);
+
+  color: var(--color-primary);
+
+  border-radius: var(--radius-md);
+}
+
+
+.machine-status {
+  padding: 5px 8px;
+
+  border-radius: 999px;
+
+  font-size: var(--font-size-xs);
+  font-weight: 750;
+}
+
+
+.machine-status.active {
+  background: var(--color-success-soft);
+
+  color: var(--color-success-strong);
+}
+
+
+.machine-status.inactive {
+  background: var(--color-surface-subtle);
+
+  color: var(--color-text-muted);
+}
+
+
+.machine-code {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: var(--color-primary);
+
+  font-size: var(--font-size-sm);
+  font-weight: 800;
+}
+
+
+.machine-card h2 {
+  margin: 0;
+
+  color: var(--color-text);
+
+  font-size: var(--font-size-lg);
+}
+
+
+/* =========================================================
+   ESTADO / ERRO / SUCESSO
+========================================================= */
+
+.status-card {
+  margin-top: 30px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 18px;
+
+  background: var(--color-surface);
+
+  border: 1px solid var(--color-border);
+
+  border-radius: var(--radius-lg);
+}
+
+
+.status-error {
+  border-color: var(--color-danger-border);
+
+  background: var(--color-danger-soft);
+
+  color: var(--color-danger-strong);
 }
 
 
@@ -332,7 +189,7 @@
 
   padding-top: 13px;
 
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--color-border);
 }
 
 
@@ -342,9 +199,9 @@
 
   gap: 6px;
 
-  color: #2563eb;
+  color: var(--color-primary);
 
-  font-size: 0.68rem;
+  font-size: var(--font-size-xs);
   font-weight: 800;
 
   text-transform: uppercase;
@@ -359,9 +216,9 @@
 .machine-programacao-produto strong {
   display: block;
 
-  color: #0f172a;
+  color: var(--color-text);
 
-  font-size: 0.88rem;
+  font-size: var(--font-size-md);
   font-weight: 800;
 }
 
@@ -371,9 +228,9 @@
 
   margin-top: 3px;
 
-  color: #64748b;
+  color: var(--color-text-muted);
 
-  font-size: 0.68rem;
+  font-size: var(--font-size-xs);
   line-height: 1.35;
 }
 
@@ -381,14 +238,7 @@
 .machine-programacao-datas {
   display: grid;
 
-  grid-template-columns:
-    repeat(
-      2,
-      minmax(
-        0,
-        1fr
-      )
-    );
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 
   gap: 8px;
 
@@ -399,15 +249,15 @@
 .machine-programacao-datas > div {
   padding: 9px;
 
-  background: #f8fafc;
+  background: var(--color-surface-subtle);
 
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
 }
 
 
 .machine-programacao-datas svg {
-  color: #64748b;
+  color: var(--color-text-muted);
 }
 
 
@@ -416,9 +266,9 @@
 
   margin-top: 4px;
 
-  color: #64748b;
+  color: var(--color-text-muted);
 
-  font-size: 0.61rem;
+  font-size: var(--font-size-xs);
   font-weight: 700;
 }
 
@@ -428,9 +278,9 @@
 
   margin-top: 3px;
 
-  color: #0f172a;
+  color: var(--color-text);
 
-  font-size: 0.69rem;
+  font-size: var(--font-size-xs);
   font-weight: 800;
 }
 
@@ -450,14 +300,14 @@
   margin-top: 15px;
   padding: 11px;
 
-  background: #f8fafc;
+  background: var(--color-surface-subtle);
 
-  color: #94a3b8;
+  color: var(--color-text-light);
 
-  border: 1px dashed #cbd5e1;
-  border-radius: 8px;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-sm);
 
-  font-size: 0.68rem;
+  font-size: var(--font-size-xs);
   font-weight: 700;
 }
 
@@ -466,12 +316,26 @@
    RESPONSIVO
 ========================================================= */
 
+@media (max-width: 950px) {
+  .machines-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
 @media (max-width: 620px) {
   .injetoras-title {
     align-items: flex-start;
     flex-direction: column;
   }
 
+  .injetoras-refresh {
+    width: 100%;
+  }
+
+  .machines-grid {
+    grid-template-columns: 1fr;
+  }
 
   .machine-programacao-datas {
     grid-template-columns: 1fr;
