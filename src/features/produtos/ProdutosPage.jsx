@@ -20,6 +20,11 @@ import {
   supabase,
 } from "../../lib/supabaseClient";
 
+import PaginacaoPadrao
+  from "../../components/paginacao/PaginacaoPadrao";
+
+  
+
 import "./ProdutosPage.css";
 
 
@@ -27,6 +32,10 @@ const FORMULARIO_INICIAL = {
   estoque_minimo: "",
   lote_minimo: "",
 };
+
+
+const PRODUTOS_POR_PAGINA =
+  10;
 
 
 function ProdutosPage() {
@@ -51,6 +60,11 @@ function ProdutosPage() {
     busca,
     setBusca,
   ] = useState("");
+
+  const [
+    paginaAtual,
+    setPaginaAtual,
+  ] = useState(1);
 
   const [
     carregando,
@@ -458,6 +472,80 @@ function ProdutosPage() {
 
 
   /* =====================================================
+     PAGINAÇÃO
+  ===================================================== */
+
+  const totalPaginas =
+    useMemo(
+      () =>
+        Math.max(
+          1,
+          Math.ceil(
+            produtosFiltrados.length /
+            PRODUTOS_POR_PAGINA,
+          ),
+        ),
+      [
+        produtosFiltrados.length,
+      ],
+    );
+
+
+  const produtosPaginados =
+    useMemo(
+      () => {
+        const inicio =
+          (
+            paginaAtual -
+            1
+          ) *
+          PRODUTOS_POR_PAGINA;
+
+
+        return produtosFiltrados.slice(
+          inicio,
+          inicio +
+          PRODUTOS_POR_PAGINA,
+        );
+      },
+      [
+        produtosFiltrados,
+        paginaAtual,
+      ],
+    );
+
+
+  useEffect(
+    () => {
+      setPaginaAtual(
+        1,
+      );
+    },
+    [
+      busca,
+    ],
+  );
+
+
+  useEffect(
+    () => {
+      if (
+        paginaAtual >
+        totalPaginas
+      ) {
+        setPaginaAtual(
+          totalPaginas,
+        );
+      }
+    },
+    [
+      paginaAtual,
+      totalPaginas,
+    ],
+  );
+
+
+  /* =====================================================
      INDICADORES
   ===================================================== */
 
@@ -636,8 +724,6 @@ function ProdutosPage() {
 
       {/* =================================================
           EDIÇÃO DE PARÂMETROS
-
-          Só aparece quando o usuário clicar em editar.
       ================================================= */}
 
       {produtoEditando && (
@@ -904,156 +990,180 @@ function ProdutosPage() {
 
           </div>
         ) : (
-          <div className="produtos-table-wrapper">
+          <>
 
-            <table className="produtos-table">
+            <div className="produtos-table-wrapper">
 
-              <thead>
-                <tr>
-                  <th>
-                    Código
-                  </th>
+              <table className="produtos-table">
 
-                  <th>
-                    Descrição
-                  </th>
+                <thead>
+                  <tr>
+                    <th>
+                      Código
+                    </th>
 
-                  <th>
-                    Unidade
-                  </th>
+                    <th>
+                      Descrição
+                    </th>
 
-                  <th>
-                    Estoque mínimo
-                  </th>
+                    <th>
+                      Unidade
+                    </th>
 
-                  <th>
-                    Lote mínimo
-                  </th>
+                    <th>
+                      Estoque mínimo
+                    </th>
 
-                  <th>
-                    Configuração
-                  </th>
+                    <th>
+                      Lote mínimo
+                    </th>
 
-                  <th>
-                    Ações
-                  </th>
-                </tr>
-              </thead>
+                    <th>
+                      Configuração
+                    </th>
+
+                    <th>
+                      Ações
+                    </th>
+                  </tr>
+                </thead>
 
 
-              <tbody>
+                <tbody>
 
-                {produtosFiltrados.map(
-                  (
-                    produto,
-                  ) => (
-                    <tr
-                      key={
-                        produto.id
-                      }
-                    >
+                  {produtosPaginados.map(
+                    (
+                      produto,
+                    ) => (
+                      <tr
+                        key={
+                          produto.id
+                        }
+                      >
 
-                      <td>
-                        <strong className="produto-codigo">
-                          {
-                            produto.codigo
-                          }
-                        </strong>
-
-                        {produto.codigo_omie && (
-                          <span className="produto-omie">
-                            Omie: {
-                              produto.codigo_omie
+                        <td>
+                          <strong className="produto-codigo">
+                            {
+                              produto.codigo
                             }
-                          </span>
-                        )}
-                      </td>
+                          </strong>
+
+                          {produto.codigo_omie && (
+                            <span className="produto-omie">
+                              Omie: {
+                                produto.codigo_omie
+                              }
+                            </span>
+                          )}
+                        </td>
 
 
-                      <td>
-                        {
-                          produto.descricao
-                        }
-                      </td>
-
-
-                      <td>
-                        {
-                          produto.unidade
-                        }
-                      </td>
-
-
-                      <td>
-                        {Number(
-                          produto.estoque_minimo ||
-                            0,
-                        ).toLocaleString(
-                          "pt-BR",
-                        )}
-                      </td>
-
-
-                      <td>
-                        {Number(
-                          produto.lote_minimo ||
-                            0,
-                        ).toLocaleString(
-                          "pt-BR",
-                        )}
-                      </td>
-
-
-                      <td>
-                        <span
-                          className={
-                            produto
-                              .configuracao_producao_pendente
-                              ? "produto-status inativo"
-                              : "produto-status ativo"
-                          }
-                        >
+                        <td>
                           {
-                            produto
-                              .configuracao_producao_pendente
-                              ? "Pendente"
-                              : "Configurado"
+                            produto.descricao
                           }
-                        </span>
-                      </td>
+                        </td>
 
 
-                      <td>
-                        <div className="produto-table-actions">
+                        <td>
+                          {
+                            produto.unidade
+                          }
+                        </td>
 
-                          <button
-                            type="button"
-                            className="produto-action-edit"
-                            title="Editar parâmetros de planejamento"
-                            onClick={
-                              () =>
-                                editarProduto(
-                                  produto,
-                                )
+
+                        <td>
+                          {Number(
+                            produto.estoque_minimo ||
+                              0,
+                          ).toLocaleString(
+                            "pt-BR",
+                          )}
+                        </td>
+
+
+                        <td>
+                          {Number(
+                            produto.lote_minimo ||
+                              0,
+                          ).toLocaleString(
+                            "pt-BR",
+                          )}
+                        </td>
+
+
+                        <td>
+                          <span
+                            className={
+                              produto
+                                .configuracao_producao_pendente
+                                ? "produto-status inativo"
+                                : "produto-status ativo"
                             }
                           >
-                            <Edit3
-                              size={16}
-                            />
-                          </button>
+                            {
+                              produto
+                                .configuracao_producao_pendente
+                                ? "Pendente"
+                                : "Configurado"
+                            }
+                          </span>
+                        </td>
 
-                        </div>
-                      </td>
 
-                    </tr>
-                  ),
-                )}
+                        <td>
+                          <div className="produto-table-actions">
 
-              </tbody>
+                            <button
+                              type="button"
+                              className="produto-action-edit"
+                              title="Editar parâmetros de planejamento"
+                              onClick={
+                                () =>
+                                  editarProduto(
+                                    produto,
+                                  )
+                              }
+                            >
+                              <Edit3
+                                size={16}
+                              />
+                            </button>
 
-            </table>
+                          </div>
+                        </td>
 
-          </div>
+                      </tr>
+                    ),
+                  )}
+
+                </tbody>
+
+              </table>
+
+            </div>
+
+
+            <PaginacaoPadrao
+              paginaAtual={
+                paginaAtual
+              }
+              totalPaginas={
+                totalPaginas
+              }
+              totalItens={
+                produtosFiltrados.length
+              }
+              itensPorPagina={
+                PRODUTOS_POR_PAGINA
+              }
+              onPaginaChange={
+                setPaginaAtual
+              }
+              textoItem="produto"
+            />
+
+          </>
         )}
 
       </section>

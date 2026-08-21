@@ -25,7 +25,14 @@ import ProgramacoesSalvas from "./ProgramacoesSalvas";
 
 import GanttProgramacao from "./GanttProgramacao";
 
+import PaginacaoPadrao
+  from "../../components/paginacao/PaginacaoPadrao";
+
 import "./ProgramacaoPage.css";
+
+const BLOCOS_POR_PAGINA =
+  10;
+
 
 /* =========================================================
    DATA LOCAL
@@ -255,6 +262,12 @@ function ProgramacaoPage({
   const [erro, setErro] = useState("");
 
   const [simulacao, setSimulacao] = useState(null);
+
+  const [
+    paginaBlocos,
+    setPaginaBlocos,
+  ] =
+    useState(1);
 
   const [dadosBase, setDadosBase] = useState(null);
 
@@ -495,6 +508,23 @@ function ProgramacaoPage({
 
       return;
     }
+
+
+    const hoje =
+      obterDataHojeLocal();
+
+
+    if (
+      dataInicio <
+      hoje
+    ) {
+      setErro(
+        "Não é permitido gerar uma programação com data inicial anterior à data de hoje.",
+      );
+
+      return;
+    }
+
 
     const horizonte = Number(horizonteDias);
 
@@ -1005,7 +1035,104 @@ function ProgramacaoPage({
     [simulacao],
   );
 
-  const blocosPorMaquina = useMemo(() => agruparBlocos(blocos), [blocos]);
+
+  const blocosPorMaquina =
+    useMemo(
+      () =>
+        agruparBlocos(
+          blocos,
+        ),
+      [
+        blocos,
+      ],
+    );
+
+
+  /* =====================================================
+     PAGINAÇÃO DOS BLOCOS CALCULADOS
+  ===================================================== */
+
+  const totalPaginasBlocos =
+    useMemo(
+      () =>
+        Math.max(
+          Math.ceil(
+            blocos.length /
+            BLOCOS_POR_PAGINA,
+          ),
+          1,
+        ),
+      [
+        blocos.length,
+      ],
+    );
+
+
+  const blocosPaginados =
+    useMemo(
+      () => {
+        const inicio =
+          (
+            paginaBlocos -
+            1
+          ) *
+          BLOCOS_POR_PAGINA;
+
+
+        return blocos.slice(
+          inicio,
+          inicio +
+          BLOCOS_POR_PAGINA,
+        );
+      },
+      [
+        blocos,
+        paginaBlocos,
+      ],
+    );
+
+
+  const blocosPorMaquinaPaginados =
+    useMemo(
+      () =>
+        agruparBlocos(
+          blocosPaginados,
+        ),
+      [
+        blocosPaginados,
+      ],
+    );
+
+
+  useEffect(
+    () => {
+      setPaginaBlocos(
+        1,
+      );
+    },
+    [
+      simulacao,
+    ],
+  );
+
+
+  useEffect(
+    () => {
+      if (
+        paginaBlocos >
+        totalPaginasBlocos
+      ) {
+        setPaginaBlocos(
+          totalPaginasBlocos,
+        );
+      }
+    },
+    [
+      paginaBlocos,
+      totalPaginasBlocos,
+    ],
+  );
+
 
   /* =====================================================
      RESUMO DA SIMULAÇÃO
@@ -1110,14 +1237,65 @@ function ProgramacaoPage({
 
             <input
               type="date"
-              value={dataInicio}
-              disabled={simulando}
-              onChange={(event) => {
-                setDataInicio(event.target.value);
+              min={
+                obterDataHojeLocal()
+              }
+              value={
+                dataInicio
+              }
+              disabled={
+                simulando
+              }
+              onChange={(
+                event,
+              ) => {
+                const novaData =
+                  event.target.value;
 
-                setSimulacao(null);
+                const hoje =
+                  obterDataHojeLocal();
 
-                setDadosBase(null);
+
+                if (
+                  novaData &&
+                  novaData <
+                  hoje
+                ) {
+                  setDataInicio(
+                    hoje,
+                  );
+
+                  setErro(
+                    "A data inicial não pode ser anterior à data de hoje.",
+                  );
+
+                  setSimulacao(
+                    null,
+                  );
+
+                  setDadosBase(
+                    null,
+                  );
+
+                  return;
+                }
+
+
+                setDataInicio(
+                  novaData,
+                );
+
+                setErro(
+                  "",
+                );
+
+                setSimulacao(
+                  null,
+                );
+
+                setDadosBase(
+                  null,
+                );
               }}
             />
           </div>
@@ -1613,15 +1791,42 @@ function ProgramacaoPage({
                 {injetoras
                   .filter(
                     (injetora) =>
-                      (blocosPorMaquina.get(injetora.id) || []).length > 0,
+                      (
+                        blocosPorMaquinaPaginados.get(
+                          injetora.id,
+                        ) ||
+                        []
+                      ).length >
+                      0,
                   )
                   .map((injetora) => {
-                    const lista = blocosPorMaquina.get(injetora.id) || [];
+                    const lista =
+                      blocosPorMaquinaPaginados.get(
+                        injetora.id,
+                      ) ||
+                      [];
 
-                    const totalMaquina = lista.reduce(
-                      (total, bloco) => total + Number(bloco.quantidade || 0),
-                      0,
-                    );
+
+                    const listaCompleta =
+                      blocosPorMaquina.get(
+                        injetora.id,
+                      ) ||
+                      [];
+
+
+                    const totalMaquina =
+                      listaCompleta.reduce(
+                        (
+                          total,
+                          bloco,
+                        ) =>
+                          total +
+                          Number(
+                            bloco.quantidade ||
+                            0,
+                          ),
+                        0,
+                      );
 
                     return (
                       <article
@@ -1714,6 +1919,28 @@ function ProgramacaoPage({
                     );
                   })}
               </div>
+
+
+              <PaginacaoPadrao
+                paginaAtual={
+                  paginaBlocos
+                }
+                totalPaginas={
+                  totalPaginasBlocos
+                }
+                totalItens={
+                  blocos.length
+                }
+                itensPorPagina={
+                  BLOCOS_POR_PAGINA
+                }
+                onPaginaChange={
+                  setPaginaBlocos
+                }
+                textoItem="bloco"
+                className="programacao-blocos-paginacao"
+              />
+
             </section>
           )}
 
@@ -1746,6 +1973,9 @@ function ProgramacaoPage({
             }
             podeAprovar={
               podeAprovar
+            }
+            dataInicio={
+              dataInicio
             }
           />
         </>

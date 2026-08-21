@@ -1,0 +1,189 @@
+/* =========================================================
+   HEADER PRINCIPAL
+========================================================= */
+
+.system-header {
+  min-height: 72px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding:
+    0
+    28px;
+
+  background:
+    white;
+
+  border-bottom:
+    1px
+    solid
+    #e2e8f0;
+}
+
+
+/* =========================================================
+   MARCA
+========================================================= */
+
+.system-brand {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  flex:
+    0
+    0
+    auto;
+}
+
+
+.system-brand-icon {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    #1d4ed8;
+
+  color:
+    white;
+
+  border-radius: 10px;
+}
+
+
+.system-brand strong,
+.system-brand span {
+  display: block;
+}
+
+
+.system-brand strong {
+  color:
+    #0f172a;
+
+  font-size:
+    0.94rem;
+}
+
+
+.system-brand span {
+  margin-top:
+    2px;
+
+  color:
+    #94a3b8;
+
+  font-size:
+    0.7rem;
+}
+
+
+/* =========================================================
+   USUÁRIO
+========================================================= */
+
+.system-user {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  flex:
+    0
+    0
+    auto;
+
+  color:
+    #64748b;
+
+  font-size:
+    0.78rem;
+}
+
+
+.system-user button {
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
+  padding:
+    8px
+    11px;
+
+  background:
+    white;
+
+  color:
+    #475569;
+
+  border:
+    1px
+    solid
+    #e2e8f0;
+
+  border-radius:
+    8px;
+}
+
+
+.system-user button:hover {
+  background:
+    #f8fafc;
+
+  color:
+    #1d4ed8;
+}
+
+
+/* =========================================================
+   RESPONSIVO
+========================================================= */
+
+@media (
+  max-width: 850px
+) {
+  .system-header {
+    flex-wrap: wrap;
+
+    height: auto;
+
+    padding:
+      14px
+      16px;
+  }
+}
+
+
+@media (
+  max-width: 620px
+) {
+  .system-header {
+    align-items:
+      flex-start;
+
+    flex-direction:
+      column;
+
+    padding:
+      16px;
+  }
+
+
+  .system-user {
+    width:
+      100%;
+
+    justify-content:
+      space-between;
+  }
+}

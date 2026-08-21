@@ -1,13 +1,41 @@
 import React, {
+  useEffect,
   useMemo,
+  useRef,
+  useState,
 } from "react";
 
 import {
   CalendarDays,
   Factory,
+  Maximize2,
+  Minimize2,
+  Minus,
+  Plus,
+  ScanLine,
 } from "lucide-react";
 
 import "./GanttProgramacao.css";
+
+
+/* =========================================================
+   CONFIGURAÇÃO VISUAL
+========================================================= */
+
+const LARGURA_MAQUINA =
+  125;
+
+const LARGURA_DIA_INICIAL =
+  170;
+
+const LARGURA_DIA_MINIMA =
+  90;
+
+const LARGURA_DIA_MAXIMA =
+  320;
+
+const PASSO_ZOOM =
+  20;
 
 
 /* =========================================================
@@ -349,17 +377,6 @@ function normalizarPeriodoTurno(
 
 /* =========================================================
    MESCLAR INTERVALOS
-
-   Une períodos sobrepostos.
-
-   Exemplo:
-
-   12:00 → 14:48
-   14:30 → 19:00
-
-   Resultado:
-
-   12:00 → 19:00
 ========================================================= */
 
 function mesclarFaixas(
@@ -416,13 +433,6 @@ function mesclarFaixas(
           1
         ];
 
-
-      /*
-       * Se o início da próxima faixa
-       * for menor ou igual ao término
-       * da anterior, há sobreposição
-       * ou continuidade.
-       */
 
       if (
         faixa.inicio.getTime() <=
@@ -499,6 +509,87 @@ function GanttProgramacao({
   periodosPadrao = [],
   titulo = "Cronograma das injetoras",
 }) {
+  const scrollRef =
+    useRef(
+      null,
+    );
+
+
+  const [
+    larguraDia,
+    setLarguraDia,
+  ] =
+    useState(
+      LARGURA_DIA_INICIAL,
+    );
+
+
+  const [
+    telaCheia,
+    setTelaCheia,
+  ] =
+    useState(
+      false,
+    );
+
+
+  /* =====================================================
+     TELA CHEIA / ESC
+  ===================================================== */
+
+  useEffect(
+    () => {
+      if (
+        !telaCheia
+      ) {
+        return undefined;
+      }
+
+
+      const overflowAnterior =
+        document.body.style.overflow;
+
+
+      document.body.style.overflow =
+        "hidden";
+
+
+      function aoPressionarTecla(
+        event,
+      ) {
+        if (
+          event.key ===
+          "Escape"
+        ) {
+          setTelaCheia(
+            false,
+          );
+        }
+      }
+
+
+      window.addEventListener(
+        "keydown",
+        aoPressionarTecla,
+      );
+
+
+      return () => {
+        document.body.style.overflow =
+          overflowAnterior;
+
+
+        window.removeEventListener(
+          "keydown",
+          aoPressionarTecla,
+        );
+      };
+    },
+    [
+      telaCheia,
+    ],
+  );
+
 
   /* =====================================================
      MAPA DOS PRODUTOS
@@ -763,6 +854,30 @@ function GanttProgramacao({
 
 
   /* =====================================================
+     LARGURA REAL DO GANTT
+  ===================================================== */
+
+  const larguraLinhaTempo =
+    useMemo(
+      () =>
+        Math.max(
+          dias.length *
+            larguraDia,
+          720,
+        ),
+      [
+        dias.length,
+        larguraDia,
+      ],
+    );
+
+
+  const larguraTotal =
+    LARGURA_MAQUINA +
+    larguraLinhaTempo;
+
+
+  /* =====================================================
      MARCAÇÕES HORÁRIAS
   ===================================================== */
 
@@ -843,11 +958,6 @@ function GanttProgramacao({
 
   /* =====================================================
      FAIXAS BRUTAS DE DISPONIBILIDADE
-
-     Incluímos o dia anterior porque o
-     Turno III pode começar antes da meia-noite
-     e terminar dentro do primeiro dia
-     exibido no Gantt.
   ===================================================== */
 
   const faixasBrutas =
@@ -923,13 +1033,6 @@ function GanttProgramacao({
               }
 
 
-              /*
-               * Período atravessa meia-noite.
-               *
-               * Exemplo:
-               * 23:45 → 05:10
-               */
-
               if (
                 fim.getTime() <=
                 inicio.getTime()
@@ -983,29 +1086,6 @@ function GanttProgramacao({
 
   /* =====================================================
      DISPONIBILIDADE EFETIVA
-
-     Aqui acontece a união das sobreposições.
-
-     Exemplos:
-
-     Turno I
-     12:00 → 14:48
-
-     Turno II
-     14:30 → 19:00
-
-     Resultado:
-     12:00 → 19:00
-
-
-     Turno II
-     20:00 → 23:55
-
-     Turno III
-     23:45 → 05:10
-
-     Resultado:
-     20:00 → 05:10
   ===================================================== */
 
   const faixasDisponibilidade =
@@ -1289,6 +1369,153 @@ function GanttProgramacao({
 
 
   /* =====================================================
+     CONTROLES DE VISUALIZAÇÃO
+  ===================================================== */
+
+  function diminuirZoom() {
+    setLarguraDia(
+      (
+        atual,
+      ) =>
+        Math.max(
+          atual -
+            PASSO_ZOOM,
+          LARGURA_DIA_MINIMA,
+        ),
+    );
+  }
+
+
+  function aumentarZoom() {
+    setLarguraDia(
+      (
+        atual,
+      ) =>
+        Math.min(
+          atual +
+            PASSO_ZOOM,
+          LARGURA_DIA_MAXIMA,
+        ),
+    );
+  }
+
+
+  function ajustarNaTela() {
+    const larguraDisponivel =
+      (
+        scrollRef.current
+          ?.clientWidth ||
+        0
+      ) -
+      LARGURA_MAQUINA;
+
+
+    if (
+      larguraDisponivel <=
+        0 ||
+      dias.length ===
+        0
+    ) {
+      return;
+    }
+
+
+    const novaLargura =
+      Math.floor(
+        larguraDisponivel /
+        dias.length,
+      );
+
+
+    setLarguraDia(
+      Math.min(
+        Math.max(
+          novaLargura,
+          LARGURA_DIA_MINIMA,
+        ),
+        LARGURA_DIA_MAXIMA,
+      ),
+    );
+
+
+    requestAnimationFrame(
+      () => {
+        if (
+          scrollRef.current
+        ) {
+          scrollRef.current.scrollLeft =
+            0;
+        }
+      },
+    );
+  }
+
+
+  function irParaHoje() {
+    if (
+      !periodo ||
+      !scrollRef.current
+    ) {
+      return;
+    }
+
+
+    const hoje =
+      inicioDoDia(
+        new Date(),
+      );
+
+
+    if (
+      !hoje
+    ) {
+      return;
+    }
+
+
+    if (
+      hoje.getTime() <
+        periodo.inicio ||
+      hoje.getTime() >=
+        periodo.fim
+    ) {
+      scrollRef.current.scrollLeft =
+        0;
+
+      return;
+    }
+
+
+    const percentual =
+      (
+        (
+          hoje.getTime() -
+          periodo.inicio
+        ) /
+        periodo.duracao
+      );
+
+
+    const posicao =
+      percentual *
+      larguraLinhaTempo;
+
+
+    scrollRef.current.scrollTo({
+      left:
+        Math.max(
+          posicao -
+            80,
+          0,
+        ),
+
+      behavior:
+        "smooth",
+    });
+  }
+
+
+  /* =====================================================
      SEM BLOCOS
   ===================================================== */
 
@@ -1300,6 +1527,69 @@ function GanttProgramacao({
       <section className="gantt-programacao">
 
         <div className="gantt-programacao-header">
+
+          <div className="gantt-programacao-header-principal">
+
+            <div className="gantt-programacao-icon">
+
+              <CalendarDays
+                size={20}
+              />
+
+            </div>
+
+
+            <div>
+
+              <span>
+                VISUALIZAÇÃO
+              </span>
+
+              <h2>
+                {titulo}
+              </h2>
+
+              <p>
+                Gere ou abra uma programação
+                para visualizar o cronograma.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div className="gantt-programacao-vazio">
+          Nenhum bloco disponível para o Gantt.
+        </div>
+
+      </section>
+    );
+  }
+
+
+  /* =====================================================
+     RENDER
+  ===================================================== */
+
+  return (
+    <section
+      className={
+        telaCheia
+          ? "gantt-programacao gantt-programacao-fullscreen"
+          : "gantt-programacao"
+      }
+    >
+
+      {/* =================================================
+          CABEÇALHO + CONTROLES
+      ================================================= */}
+
+      <div className="gantt-programacao-header">
+
+        <div className="gantt-programacao-header-principal">
 
           <div className="gantt-programacao-icon">
 
@@ -1321,8 +1611,23 @@ function GanttProgramacao({
             </h2>
 
             <p>
-              Gere ou abra uma programação
-              para visualizar o cronograma.
+              {
+                formatarDia(
+                  periodo.inicio,
+                )
+              }
+              {" até "}
+              {
+                formatarDia(
+                  periodo.fim -
+                  1,
+                )
+              }
+              {" • "}
+              {
+                blocosNormalizados.length
+              }
+              {" blocos programados"}
             </p>
 
           </div>
@@ -1330,66 +1635,101 @@ function GanttProgramacao({
         </div>
 
 
-        <div className="gantt-programacao-vazio">
-          Nenhum bloco disponível para o Gantt.
-        </div>
+        <div className="gantt-programacao-acoes">
 
-      </section>
-    );
-  }
-
-
-  /* =====================================================
-     RENDER
-  ===================================================== */
-
-  return (
-    <section className="gantt-programacao">
-
-      {/* =================================================
-          CABEÇALHO
-      ================================================= */}
-
-      <div className="gantt-programacao-header">
-
-        <div className="gantt-programacao-icon">
-
-          <CalendarDays
-            size={20}
-          />
-
-        </div>
-
-
-        <div>
-
-          <span>
-            VISUALIZAÇÃO
-          </span>
-
-          <h2>
-            {titulo}
-          </h2>
-
-          <p>
-            {
-              formatarDia(
-                periodo.inicio,
-              )
+          <button
+            type="button"
+            onClick={
+              diminuirZoom
             }
-            {" até "}
-            {
-              formatarDia(
-                periodo.fim -
-                1,
-              )
+            disabled={
+              larguraDia <=
+              LARGURA_DIA_MINIMA
             }
-            {" • "}
-            {
-              blocosNormalizados.length
+            title="Diminuir zoom"
+          >
+            <Minus
+              size={15}
+            />
+          </button>
+
+
+          <button
+            type="button"
+            className="gantt-acao-texto"
+            onClick={
+              ajustarNaTela
             }
-            {" blocos programados"}
-          </p>
+            title="Ajustar os dias à largura disponível"
+          >
+            Ajustar
+          </button>
+
+
+          <button
+            type="button"
+            onClick={
+              aumentarZoom
+            }
+            disabled={
+              larguraDia >=
+              LARGURA_DIA_MAXIMA
+            }
+            title="Aumentar zoom"
+          >
+            <Plus
+              size={15}
+            />
+          </button>
+
+
+          <button
+            type="button"
+            className="gantt-acao-texto"
+            onClick={
+              irParaHoje
+            }
+            title="Ir para o dia atual"
+          >
+            <ScanLine
+              size={14}
+            />
+
+            Hoje
+          </button>
+
+
+          <button
+            type="button"
+            onClick={
+              () =>
+                setTelaCheia(
+                  (
+                    atual,
+                  ) =>
+                    !atual,
+                )
+            }
+            title={
+              telaCheia
+                ? "Sair da tela cheia"
+                : "Abrir em tela cheia"
+            }
+          >
+            {
+              telaCheia
+                ? (
+                  <Minimize2
+                    size={15}
+                  />
+                )
+                : (
+                  <Maximize2
+                    size={15}
+                  />
+                )
+            }
+          </button>
 
         </div>
 
@@ -1400,19 +1740,22 @@ function GanttProgramacao({
           SCROLL
       ================================================= */}
 
-      <div className="gantt-programacao-scroll">
+      <div
+        ref={
+          scrollRef
+        }
+        className="gantt-programacao-scroll"
+      >
 
         <div
           className="gantt-programacao-grid"
 
           style={{
-            minWidth:
-              `${Math.max(
-                dias.length *
-                  170 +
-                  125,
-                900,
-              )}px`,
+            width:
+              `${larguraTotal}px`,
+
+            gridTemplateColumns:
+              `${LARGURA_MAQUINA}px ${larguraLinhaTempo}px`,
           }}
         >
 
@@ -1545,10 +1888,6 @@ function GanttProgramacao({
 
                   <div className="gantt-linha">
 
-                    {/* ===================================
-                        DISPONIBILIDADE EFETIVA
-                    =================================== */}
-
                     {faixasDisponibilidade.map(
                       (
                         faixa,
@@ -1589,10 +1928,6 @@ function GanttProgramacao({
                     )}
 
 
-                    {/* ===================================
-                        MARCAÇÕES DE HORÁRIO
-                    =================================== */}
-
                     {marcacoesHoras.map(
                       (
                         marcacao,
@@ -1617,10 +1952,6 @@ function GanttProgramacao({
                       ),
                     )}
 
-
-                    {/* ===================================
-                        PRODUÇÃO PROGRAMADA
-                    =================================== */}
 
                     {lista.map(
                       (

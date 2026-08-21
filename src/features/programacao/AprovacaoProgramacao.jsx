@@ -112,6 +112,155 @@ function normalizarPrioridade(
 
 
 /* =========================================================
+   DATA LOCAL PARA VALIDAÇÃO
+========================================================= */
+
+function obterDataHojeLocal() {
+  const agora =
+    new Date();
+
+
+  const ano =
+    agora.getFullYear();
+
+
+  const mes =
+    String(
+      agora.getMonth() +
+      1,
+    ).padStart(
+      2,
+      "0",
+    );
+
+
+  const dia =
+    String(
+      agora.getDate(),
+    ).padStart(
+      2,
+      "0",
+    );
+
+
+  return `${ano}-${mes}-${dia}`;
+}
+
+
+function obterDataLocalDoValor(
+  valor,
+) {
+  if (
+    !valor
+  ) {
+    return null;
+  }
+
+
+  if (
+    typeof valor ===
+      "string" &&
+    /^\d{4}-\d{2}-\d{2}$/.test(
+      valor,
+    )
+  ) {
+    return valor;
+  }
+
+
+  const data =
+    valor instanceof Date
+      ? valor
+      : new Date(
+          valor,
+        );
+
+
+  if (
+    Number.isNaN(
+      data.getTime(),
+    )
+  ) {
+    return null;
+  }
+
+
+  const ano =
+    data.getFullYear();
+
+
+  const mes =
+    String(
+      data.getMonth() +
+      1,
+    ).padStart(
+      2,
+      "0",
+    );
+
+
+  const dia =
+    String(
+      data.getDate(),
+    ).padStart(
+      2,
+      "0",
+    );
+
+
+  return `${ano}-${mes}-${dia}`;
+}
+
+
+function simulacaoPossuiDataPassada(
+  simulacao,
+  dataInicio,
+) {
+  const hoje =
+    obterDataHojeLocal();
+
+
+  if (
+    dataInicio &&
+    dataInicio <
+      hoje
+  ) {
+    return true;
+  }
+
+
+  const blocos =
+    simulacao?.blocos ||
+    [];
+
+
+  return blocos.some(
+    (
+      bloco,
+    ) => {
+      const inicio =
+        bloco.inicio_previsto ||
+        bloco.inicio ||
+        null;
+
+
+      const dataBloco =
+        obterDataLocalDoValor(
+          inicio,
+        );
+
+
+      return Boolean(
+        dataBloco &&
+        dataBloco <
+          hoje,
+      );
+    },
+  );
+}
+
+
+/* =========================================================
    COMPONENTE
 ========================================================= */
 
@@ -120,6 +269,7 @@ function AprovacaoProgramacao({
   simulando = false,
   perfilUsuario = "consulta",
   podeAprovar = false,
+  dataInicio = "",
 }) {
   const [
     nome,
@@ -199,12 +349,20 @@ function AprovacaoProgramacao({
     [];
 
 
+  const simulacaoExpirada =
+    simulacaoPossuiDataPassada(
+      simulacao,
+      dataInicio,
+    );
+
+
   const aprovacaoPermitida =
     Boolean(
       podeAprovar &&
       simulacao &&
       blocos.length > 0 &&
       quantidadeNaoProgramada <= 0 &&
+      !simulacaoExpirada &&
       nome.trim() &&
       !simulando &&
       !aprovando &&
@@ -325,6 +483,20 @@ function AprovacaoProgramacao({
     ) {
       setErro(
         "Ainda existe quantidade não programada. Ajuste a programação antes de aprovar.",
+      );
+
+      return;
+    }
+
+
+    if (
+      simulacaoPossuiDataPassada(
+        simulacao,
+        dataInicio,
+      )
+    ) {
+      setErro(
+        "Esta simulação possui data inicial ou blocos anteriores à data de hoje. Gere uma nova programação antes de aprovar.",
       );
 
       return;
@@ -620,6 +792,23 @@ function AprovacaoProgramacao({
           <span>
             Não é possível aprovar enquanto
             existir quantidade não programada.
+          </span>
+
+        </div>
+      )}
+
+
+      {simulacaoExpirada && (
+        <div className="aprovacao-bloqueada">
+
+          <TriangleAlert
+            size={18}
+          />
+
+          <span>
+            Esta simulação ficou desatualizada porque possui data inicial
+            ou blocos anteriores à data de hoje. Gere uma nova programação
+            para poder aprovar.
           </span>
 
         </div>

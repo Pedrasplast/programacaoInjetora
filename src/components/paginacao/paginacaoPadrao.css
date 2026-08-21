@@ -1,0 +1,303 @@
+/* =========================================================
+   PAGINAÇÃO PADRÃO DO SISTEMA
+========================================================= */
+
+.paginacao-padrao {
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(180px, 1fr)
+    auto
+    minmax(150px, 1fr);
+
+  align-items: center;
+
+  gap: 16px;
+
+  margin-top: 22px;
+
+  padding:
+    12px
+    14px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #f8fafc 100%
+    );
+
+  border: 1px solid #dbe3ec;
+
+  border-radius: 14px;
+
+  box-shadow:
+    0 3px 10px rgba(15, 23, 42, 0.035);
+}
+
+
+.paginacao-padrao-info {
+  min-width: 0;
+
+  display: flex;
+  align-items: baseline;
+
+  gap: 5px;
+
+  color: #64748b;
+
+  font-size: 0.66rem;
+  font-weight: 650;
+}
+
+
+.paginacao-padrao-info strong {
+  color: #0f172a;
+
+  font-size: 0.72rem;
+  font-weight: 850;
+}
+
+
+.paginacao-padrao-controles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  min-width: 0;
+}
+
+
+.paginacao-padrao-paginas {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  padding:
+    4px;
+
+  background: #f1f5f9;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 10px;
+}
+
+
+.paginacao-padrao-nav,
+.paginacao-padrao-pagina {
+  height: 36px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid transparent;
+
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-weight: 750;
+
+  cursor: pointer;
+
+  transition:
+    background 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease,
+    transform 0.16s ease;
+}
+
+
+.paginacao-padrao-nav {
+  min-width: 94px;
+
+  gap: 5px;
+
+  padding:
+    0
+    11px;
+
+  background: #ffffff;
+
+  color: #475569;
+
+  border-color: #dbe3ec;
+
+  border-radius: 9px;
+}
+
+
+.paginacao-padrao-nav:hover:not(:disabled) {
+  background: #eff6ff;
+
+  color: #1d4ed8;
+
+  border-color: #bfdbfe;
+
+  box-shadow:
+    0 3px 8px rgba(37, 99, 235, 0.08);
+}
+
+
+.paginacao-padrao-nav:disabled {
+  background: #f8fafc;
+
+  color: #cbd5e1;
+
+  border-color: #e2e8f0;
+
+  box-shadow: none;
+
+  cursor: default;
+}
+
+
+.paginacao-padrao-pagina {
+  min-width: 36px;
+
+  padding:
+    0
+    9px;
+
+  background: transparent;
+
+  color: #64748b;
+
+  border-radius: 8px;
+}
+
+
+.paginacao-padrao-pagina:hover {
+  background: #ffffff;
+
+  color: #1d4ed8;
+
+  border-color: #dbeafe;
+
+  box-shadow:
+    0 2px 5px rgba(15, 23, 42, 0.05);
+}
+
+
+.paginacao-padrao-pagina.active {
+  background: #2563eb;
+
+  color: #ffffff;
+
+  border-color: #2563eb;
+
+  box-shadow:
+    0 4px 10px rgba(37, 99, 235, 0.22);
+}
+
+
+.paginacao-padrao-nav:active:not(:disabled),
+.paginacao-padrao-pagina:active {
+  transform:
+    translateY(1px);
+}
+
+
+.paginacao-padrao-ellipsis {
+  width: 28px;
+  height: 36px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #94a3b8;
+}
+
+
+.paginacao-padrao-pagina-atual {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+
+  gap: 5px;
+
+  color: #64748b;
+
+  font-size: 0.64rem;
+}
+
+
+.paginacao-padrao-pagina-atual strong {
+  color: #334155;
+
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+
+@media (
+  max-width: 920px
+) {
+  .paginacao-padrao {
+    grid-template-columns:
+      1fr;
+
+    justify-items: center;
+
+    gap: 10px;
+  }
+
+
+  .paginacao-padrao-info,
+  .paginacao-padrao-pagina-atual {
+    justify-content: center;
+  }
+}
+
+
+@media (
+  max-width: 620px
+) {
+  .paginacao-padrao {
+    padding:
+      11px;
+
+    border-radius: 12px;
+  }
+
+
+  .paginacao-padrao-controles {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+      1fr
+      1fr;
+
+    gap: 8px;
+  }
+
+
+  .paginacao-padrao-paginas {
+    grid-column:
+      1 /
+      -1;
+
+    order: -1;
+
+    width: 100%;
+
+    justify-content: flex-start;
+
+    overflow-x: auto;
+  }
+
+
+  .paginacao-padrao-nav {
+    width: 100%;
+    min-width: 0;
+  }
+}
